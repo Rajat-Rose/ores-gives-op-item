@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "oresgivesop",
+  "version": "${version}",
+  "name": "Ores Gives OP Item",
+  "description": "Custom ore gear, tools, foods, ore bones, hostile ore mobs with boss bars, and tameable ore dogs.",
+  "authors": [
+    "Rajat-Rose"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.oresgivesop.OresGivesOpMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "fabric-api": "*"
+  }
+}
