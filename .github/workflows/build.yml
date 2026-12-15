@@ -1,0 +1,31 @@
+name: Build Fabric Mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build mod jar
+        run: ./gradlew build
+
+      - name: Upload built mod jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: ores-gives-op-item-jar
+          path: build/libs/*.jar
