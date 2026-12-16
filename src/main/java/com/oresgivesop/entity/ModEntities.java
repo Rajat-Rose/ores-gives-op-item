@@ -169,6 +169,38 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<LapisDogEntity> LAPIS_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "lapis_dog"),
+            EntityType.Builder.of(LapisDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 0.85f)
+                    .build(null)
+    );
+
+    public static final EntityType<ArcaneAcolyteEntity> ARCANE_ACOLYTE = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "arcane_acolyte"),
+            EntityType.Builder.of(ArcaneAcolyteEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<RunicStalkerEntity> RUNIC_STALKER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "runic_stalker"),
+            EntityType.Builder.of(RunicStalkerEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<SapphireGuardianEntity> SAPPHIRE_GUARDIAN = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "sapphire_guardian"),
+            EntityType.Builder.of(SapphireGuardianEntity::new, MobCategory.MONSTER)
+                    .sized(0.8f, 2.2f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
@@ -194,6 +226,11 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(OVERCLOCK_CHARGER, OverclockChargerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(PULSE_CASTER, PulseCasterEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CIRCUIT_CRAWLER, CircuitCrawlerEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(LAPIS_DOG, LapisDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ARCANE_ACOLYTE, ArcaneAcolyteEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(RUNIC_STALKER, RunicStalkerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SAPPHIRE_GUARDIAN, SapphireGuardianEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
