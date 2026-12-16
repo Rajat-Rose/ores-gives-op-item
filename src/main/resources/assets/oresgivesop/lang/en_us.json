@@ -145,5 +145,26 @@
   "entity.oresgivesop.emerald_dog": "Emerald Dog",
   "entity.oresgivesop.emerald_zealot": "Emerald Zealot",
   "entity.oresgivesop.trade_warden": "Trade Warden",
-  "entity.oresgivesop.jade_ravager": "Jade Ravager"
+  "entity.oresgivesop.jade_ravager": "Jade Ravager",
+
+  "item.oresgivesop.diamond_helmet": "Diamond Helmet",
+  "item.oresgivesop.diamond_chestplate": "Diamond Chestplate",
+  "item.oresgivesop.diamond_leggings": "Diamond Leggings",
+  "item.oresgivesop.diamond_boots": "Diamond Boots",
+  "item.oresgivesop.diamond_sword": "Diamond Sword",
+  "item.oresgivesop.diamond_pickaxe": "Diamond Pickaxe",
+  "item.oresgivesop.diamond_axe": "Diamond Axe",
+  "item.oresgivesop.diamond_hoe": "Diamond Hoe",
+  "item.oresgivesop.diamond_shovel": "Diamond Shovel",
+  "item.oresgivesop.diamond_spear": "Diamond Spear",
+  "item.oresgivesop.diamond_shield": "Diamond Shield",
+  "item.oresgivesop.diamond_mace": "Diamond Mace",
+  "item.oresgivesop.diamond_totem": "Diamond Totem",
+  "item.oresgivesop.diamond_wind_charge": "Diamond Wind Charge",
+  "item.oresgivesop.brilliant_diamond_fruit": "Brilliant Diamond Fruit",
+  "item.oresgivesop.diamond_bone": "Diamond Bone",
+  "entity.oresgivesop.diamond_dog": "Diamond Dog",
+  "entity.oresgivesop.diamond_stalker": "Diamond Stalker",
+  "entity.oresgivesop.facet_warden": "Facet Warden",
+  "entity.oresgivesop.prism_colossus": "Prism Colossus"
 }
