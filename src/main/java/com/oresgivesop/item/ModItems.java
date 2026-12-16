@@ -47,6 +47,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties EMERALD_BLESSING_FRUIT_FOOD = new FoodProperties.Builder()
+            .nutrition(10)
+            .saturationModifier(1.0f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -173,6 +179,27 @@ public class ModItems {
             new Item(new Item.Properties().food(ARCANE_LAPIS_TART_FOOD)));
     public static final Item LAPIS_BONE = register("lapis_bone", new Item(new Item.Properties()));
 
+    // Tier 7: Emerald Ore
+    public static final Item EMERALD_HELMET = register("emerald_helmet", new Item(new Item.Properties()));
+    public static final Item EMERALD_CHESTPLATE = register("emerald_chestplate", new Item(new Item.Properties()));
+    public static final Item EMERALD_LEGGINGS = register("emerald_leggings", new Item(new Item.Properties()));
+    public static final Item EMERALD_BOOTS = register("emerald_boots", new Item(new Item.Properties()));
+
+    public static final Item EMERALD_SWORD = register("emerald_sword", new Item(new Item.Properties()));
+    public static final Item EMERALD_PICKAXE = register("emerald_pickaxe", new Item(new Item.Properties()));
+    public static final Item EMERALD_AXE = register("emerald_axe", new Item(new Item.Properties()));
+    public static final Item EMERALD_HOE = register("emerald_hoe", new Item(new Item.Properties()));
+    public static final Item EMERALD_SHOVEL = register("emerald_shovel", new Item(new Item.Properties()));
+    public static final Item EMERALD_SPEAR = register("emerald_spear", new Item(new Item.Properties()));
+    public static final Item EMERALD_SHIELD = register("emerald_shield", new Item(new Item.Properties()));
+    public static final Item EMERALD_MACE = register("emerald_mace", new Item(new Item.Properties()));
+    public static final Item EMERALD_TOTEM = register("emerald_totem", new Item(new Item.Properties()));
+    public static final Item VERDANT_WIND_CHARGE = register("verdant_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item EMERALD_BLESSING_FRUIT = register("emerald_blessing_fruit",
+            new Item(new Item.Properties().food(EMERALD_BLESSING_FRUIT_FOOD)));
+    public static final Item EMERALD_BONE = register("emerald_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -281,6 +308,23 @@ public class ModItems {
                         output.accept(ARCANE_WIND_CHARGE);
                         output.accept(ARCANE_LAPIS_TART);
                         output.accept(LAPIS_BONE);
+
+                        output.accept(EMERALD_HELMET);
+                        output.accept(EMERALD_CHESTPLATE);
+                        output.accept(EMERALD_LEGGINGS);
+                        output.accept(EMERALD_BOOTS);
+                        output.accept(EMERALD_SWORD);
+                        output.accept(EMERALD_PICKAXE);
+                        output.accept(EMERALD_AXE);
+                        output.accept(EMERALD_HOE);
+                        output.accept(EMERALD_SHOVEL);
+                        output.accept(EMERALD_SPEAR);
+                        output.accept(EMERALD_SHIELD);
+                        output.accept(EMERALD_MACE);
+                        output.accept(EMERALD_TOTEM);
+                        output.accept(VERDANT_WIND_CHARGE);
+                        output.accept(EMERALD_BLESSING_FRUIT);
+                        output.accept(EMERALD_BONE);
                     })
                     .build()
     );
