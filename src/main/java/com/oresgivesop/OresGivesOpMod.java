@@ -1,5 +1,7 @@
 package com.oresgivesop;
 
+import com.oresgivesop.entity.ModEntities;
+import com.oresgivesop.event.ModEvents;
 import com.oresgivesop.item.ModItems;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
@@ -12,6 +14,8 @@ public class OresGivesOpMod implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.registerModItems();
+        ModEntities.registerEntities();
+        ModEvents.registerEvents();
         LOGGER.info("Ores Gives OP Item initialized!");
     }
 }
