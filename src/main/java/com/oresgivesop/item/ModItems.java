@@ -29,6 +29,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties GILDED_HONEY_BREAD_FOOD = new FoodProperties.Builder()
+            .nutrition(10)
+            .saturationModifier(1.0f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -92,6 +98,27 @@ public class ModItems {
             new Item(new Item.Properties().food(IRONCLAD_BERRY_FOOD)));
     public static final Item IRON_BONE = register("iron_bone", new Item(new Item.Properties()));
 
+    // Tier 4: Gold Ore
+    public static final Item GOLD_HELMET = register("gold_helmet", new Item(new Item.Properties()));
+    public static final Item GOLD_CHESTPLATE = register("gold_chestplate", new Item(new Item.Properties()));
+    public static final Item GOLD_LEGGINGS = register("gold_leggings", new Item(new Item.Properties()));
+    public static final Item GOLD_BOOTS = register("gold_boots", new Item(new Item.Properties()));
+
+    public static final Item GOLD_SWORD = register("gold_sword", new Item(new Item.Properties()));
+    public static final Item GOLD_PICKAXE = register("gold_pickaxe", new Item(new Item.Properties()));
+    public static final Item GOLD_AXE = register("gold_axe", new Item(new Item.Properties()));
+    public static final Item GOLD_HOE = register("gold_hoe", new Item(new Item.Properties()));
+    public static final Item GOLD_SHOVEL = register("gold_shovel", new Item(new Item.Properties()));
+    public static final Item GOLD_SPEAR = register("gold_spear", new Item(new Item.Properties()));
+    public static final Item GOLD_SHIELD = register("gold_shield", new Item(new Item.Properties()));
+    public static final Item GOLD_MACE = register("gold_mace", new Item(new Item.Properties()));
+    public static final Item GOLD_TOTEM = register("gold_totem", new Item(new Item.Properties()));
+    public static final Item GILDED_WIND_CHARGE = register("gilded_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item GILDED_HONEY_BREAD = register("gilded_honey_bread",
+            new Item(new Item.Properties().food(GILDED_HONEY_BREAD_FOOD)));
+    public static final Item GOLD_BONE = register("gold_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -149,6 +176,23 @@ public class ModItems {
                         output.accept(STEEL_WIND_CHARGE);
                         output.accept(IRONCLAD_BERRY);
                         output.accept(IRON_BONE);
+
+                        output.accept(GOLD_HELMET);
+                        output.accept(GOLD_CHESTPLATE);
+                        output.accept(GOLD_LEGGINGS);
+                        output.accept(GOLD_BOOTS);
+                        output.accept(GOLD_SWORD);
+                        output.accept(GOLD_PICKAXE);
+                        output.accept(GOLD_AXE);
+                        output.accept(GOLD_HOE);
+                        output.accept(GOLD_SHOVEL);
+                        output.accept(GOLD_SPEAR);
+                        output.accept(GOLD_SHIELD);
+                        output.accept(GOLD_MACE);
+                        output.accept(GOLD_TOTEM);
+                        output.accept(GILDED_WIND_CHARGE);
+                        output.accept(GILDED_HONEY_BREAD);
+                        output.accept(GOLD_BONE);
                     })
                     .build()
     );
