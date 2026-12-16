@@ -19,5 +19,26 @@
   "entity.oresgivesop.coal_dog": "Coal Dog",
   "entity.oresgivesop.ember_stalker": "Ember Stalker",
   "entity.oresgivesop.cinder_brute": "Cinder Brute",
-  "entity.oresgivesop.ash_spitter": "Ash Spitter"
+  "entity.oresgivesop.ash_spitter": "Ash Spitter",
+
+  "item.oresgivesop.copper_helmet": "Copper Helmet",
+  "item.oresgivesop.copper_chestplate": "Copper Chestplate",
+  "item.oresgivesop.copper_leggings": "Copper Leggings",
+  "item.oresgivesop.copper_boots": "Copper Boots",
+  "item.oresgivesop.copper_sword": "Copper Sword",
+  "item.oresgivesop.copper_pickaxe": "Copper Pickaxe",
+  "item.oresgivesop.copper_axe": "Copper Axe",
+  "item.oresgivesop.copper_hoe": "Copper Hoe",
+  "item.oresgivesop.copper_shovel": "Copper Shovel",
+  "item.oresgivesop.copper_spear": "Copper Spear",
+  "item.oresgivesop.copper_shield": "Copper Shield",
+  "item.oresgivesop.copper_mace": "Copper Mace",
+  "item.oresgivesop.copper_totem": "Copper Totem",
+  "item.oresgivesop.storm_wind_charge": "Storm Wind Charge",
+  "item.oresgivesop.charged_copper_apple": "Charged Copper Apple",
+  "item.oresgivesop.copper_bone": "Copper Bone",
+  "entity.oresgivesop.copper_dog": "Copper Dog",
+  "entity.oresgivesop.spark_hound": "Spark Hound",
+  "entity.oresgivesop.volt_golem": "Volt Golem",
+  "entity.oresgivesop.static_wisp": "Static Wisp"
 }
