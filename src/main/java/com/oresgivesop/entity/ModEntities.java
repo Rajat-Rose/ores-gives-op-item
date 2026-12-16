@@ -233,6 +233,38 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<DiamondDogEntity> DIAMOND_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "diamond_dog"),
+            EntityType.Builder.of(DiamondDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 0.85f)
+                    .build(null)
+    );
+
+    public static final EntityType<DiamondStalkerEntity> DIAMOND_STALKER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "diamond_stalker"),
+            EntityType.Builder.of(DiamondStalkerEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<FacetWardenEntity> FACET_WARDEN = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "facet_warden"),
+            EntityType.Builder.of(FacetWardenEntity::new, MobCategory.MONSTER)
+                    .sized(0.75f, 2.1f)
+                    .build(null)
+    );
+
+    public static final EntityType<PrismColossusEntity> PRISM_COLOSSUS = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "prism_colossus"),
+            EntityType.Builder.of(PrismColossusEntity::new, MobCategory.MONSTER)
+                    .sized(0.9f, 2.4f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
@@ -268,6 +300,11 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(EMERALD_ZEALOT, EmeraldZealotEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(TRADE_WARDEN, TradeWardenEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(JADE_RAVAGER, JadeRavagerEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(DIAMOND_DOG, DiamondDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(DIAMOND_STALKER, DiamondStalkerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(FACET_WARDEN, FacetWardenEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PRISM_COLOSSUS, PrismColossusEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
