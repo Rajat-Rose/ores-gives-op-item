@@ -16,6 +16,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -77,6 +78,16 @@ public class ModEvents {
             } else if (held.is(ModItems.IRON_SPEAR) && entity instanceof LivingEntity target) {
                 Vec3 push = target.position().subtract(player.position()).normalize().scale(1.9);
                 target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.35, push.z));
+            } else if (held.is(ModItems.GOLD_SWORD) || held.is(ModItems.GOLD_MACE)) {
+                if (entity instanceof LivingEntity target) {
+                    target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.GOLD_MACE) ? 6.0f : 4.0f);
+                    if (player.getRandom().nextFloat() < 0.45f) {
+                        Block.popResource(serverLevel, target.blockPosition(), new ItemStack(Items.GOLD_NUGGET, 2));
+                    }
+                    serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, target.getX(), target.getY() + 0.5, target.getZ(), 5));
+                }
+            } else if (held.is(ModItems.GOLD_SPEAR) && entity instanceof LivingEntity target) {
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
             }
             return InteractionResult.PASS;
         });
@@ -110,6 +121,15 @@ public class ModEvents {
                 breakArea(serverLevel, player, pos, 1, tool);
             } else if (tool.is(ModItems.IRON_SHOVEL) && !miningArea && isSoftBlock(block)) {
                 breakArea(serverLevel, player, pos, 1, tool);
+            } else if (tool.is(ModItems.GOLD_PICKAXE)) {
+                ItemStack bonus = getBonusOreDrop(block);
+                if (!bonus.isEmpty()) {
+                    Block.popResource(serverLevel, pos, bonus);
+                }
+            } else if (tool.is(ModItems.GOLD_SHOVEL) && isSoftBlock(block)) {
+                if (player.getRandom().nextFloat() < 0.3f) {
+                    Block.popResource(serverLevel, pos, new ItemStack(Items.GOLD_NUGGET));
+                }
             }
         });
     }
@@ -150,6 +170,10 @@ public class ModEvents {
             } else if (stack.is(ModItems.IRONCLAD_BERRY)) {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 45, 0));
+            } else if (stack.is(ModItems.GILDED_HONEY_BREAD)) {
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 45, 1));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
@@ -213,6 +237,30 @@ public class ModEvents {
 
                     serverLevel.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1.0, player.getZ(), 28, 1.3, 0.6, 1.3, 0.06);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 0.85f);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.getCooldowns().addCooldown(stack, 25);
+                return InteractionResult.SUCCESS;
+            } else if (stack.is(ModItems.GILDED_WIND_CHARGE)) {
+                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                    Vec3 look = player.getLookAngle();
+                    player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.65, 1.05, look.z * 1.65));
+                    player.hurtMarked = true;
+
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 push = living.position().subtract(player.position()).normalize().scale(2.0);
+                            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.7, push.z));
+                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+                        }
+                    }
+
+                    serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, player.getX(), player.getY() + 1.0, player.getZ(), 8));
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 25, 1.3, 0.7, 1.3, 0.05);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.3f);
                 }
                 if (!player.isCreative()) {
                     stack.shrink(1);
@@ -296,6 +344,25 @@ public class ModEvents {
                 }
                 return false;
             }
+
+            ItemStack goldTotem = findItemInInventory(player, ModItems.GOLD_TOTEM);
+            if (!goldTotem.isEmpty()) {
+                goldTotem.shrink(1);
+                player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.75f));
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 30, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 1));
+
+                Level level = player.level();
+                if (level instanceof ServerLevel serverLevel) {
+                    Block.popResource(serverLevel, player.blockPosition(), new ItemStack(Items.GOLD_INGOT, 3));
+                    serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, player.getX(), player.getY() + 1.0, player.getZ(), 20));
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.25f);
+                }
+                return false;
+            }
             return true;
         });
     }
@@ -319,6 +386,19 @@ public class ModEvents {
         }
         if (block == Blocks.COPPER_ORE || block == Blocks.DEEPSLATE_COPPER_ORE) {
             return new ItemStack(Items.COPPER_INGOT);
+        }
+        return ItemStack.EMPTY;
+    }
+
+    private static ItemStack getBonusOreDrop(Block block) {
+        if (block == Blocks.GOLD_ORE || block == Blocks.DEEPSLATE_GOLD_ORE || block == Blocks.NETHER_GOLD_ORE) {
+            return new ItemStack(Items.RAW_GOLD, 2);
+        }
+        if (block == Blocks.IRON_ORE || block == Blocks.DEEPSLATE_IRON_ORE) {
+            return new ItemStack(Items.RAW_IRON, 2);
+        }
+        if (block == Blocks.COPPER_ORE || block == Blocks.DEEPSLATE_COPPER_ORE) {
+            return new ItemStack(Items.RAW_COPPER, 3);
         }
         return ItemStack.EMPTY;
     }
