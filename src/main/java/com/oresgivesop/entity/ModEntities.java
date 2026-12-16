@@ -73,6 +73,38 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<IronDogEntity> IRON_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "iron_dog"),
+            EntityType.Builder.of(IronDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.65f, 0.9f)
+                    .build(null)
+    );
+
+    public static final EntityType<RivetBruiserEntity> RIVET_BRUISER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "rivet_bruiser"),
+            EntityType.Builder.of(RivetBruiserEntity::new, MobCategory.MONSTER)
+                    .sized(0.75f, 2.1f)
+                    .build(null)
+    );
+
+    public static final EntityType<ScrapRunnerEntity> SCRAP_RUNNER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "scrap_runner"),
+            EntityType.Builder.of(ScrapRunnerEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<AnvilWardenEntity> ANVIL_WARDEN = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "anvil_warden"),
+            EntityType.Builder.of(AnvilWardenEntity::new, MobCategory.MONSTER)
+                    .sized(0.9f, 2.4f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
@@ -83,6 +115,11 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(SPARK_HOUND, SparkHoundEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(VOLT_GOLEM, VoltGolemEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(STATIC_WISP, StaticWispEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(IRON_DOG, IronDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(RIVET_BRUISER, RivetBruiserEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SCRAP_RUNNER, ScrapRunnerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ANVIL_WARDEN, AnvilWardenEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
