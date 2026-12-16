@@ -59,6 +59,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties QUARTZ_SOUL_CANDY_FOOD = new FoodProperties.Builder()
+            .nutrition(8)
+            .saturationModifier(0.95f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -227,6 +233,27 @@ public class ModItems {
             new Item(new Item.Properties().food(BRILLIANT_DIAMOND_FRUIT_FOOD)));
     public static final Item DIAMOND_BONE = register("diamond_bone", new Item(new Item.Properties()));
 
+    // Tier 9: Nether Quartz Ore
+    public static final Item QUARTZ_HELMET = register("quartz_helmet", new Item(new Item.Properties()));
+    public static final Item QUARTZ_CHESTPLATE = register("quartz_chestplate", new Item(new Item.Properties()));
+    public static final Item QUARTZ_LEGGINGS = register("quartz_leggings", new Item(new Item.Properties()));
+    public static final Item QUARTZ_BOOTS = register("quartz_boots", new Item(new Item.Properties()));
+
+    public static final Item QUARTZ_SWORD = register("quartz_sword", new Item(new Item.Properties()));
+    public static final Item QUARTZ_PICKAXE = register("quartz_pickaxe", new Item(new Item.Properties()));
+    public static final Item QUARTZ_AXE = register("quartz_axe", new Item(new Item.Properties()));
+    public static final Item QUARTZ_HOE = register("quartz_hoe", new Item(new Item.Properties()));
+    public static final Item QUARTZ_SHOVEL = register("quartz_shovel", new Item(new Item.Properties()));
+    public static final Item QUARTZ_SPEAR = register("quartz_spear", new Item(new Item.Properties()));
+    public static final Item QUARTZ_SHIELD = register("quartz_shield", new Item(new Item.Properties()));
+    public static final Item QUARTZ_MACE = register("quartz_mace", new Item(new Item.Properties()));
+    public static final Item QUARTZ_TOTEM = register("quartz_totem", new Item(new Item.Properties()));
+    public static final Item RIFT_WIND_CHARGE = register("rift_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item QUARTZ_SOUL_CANDY = register("quartz_soul_candy",
+            new Item(new Item.Properties().food(QUARTZ_SOUL_CANDY_FOOD)));
+    public static final Item QUARTZ_BONE = register("quartz_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -369,6 +396,23 @@ public class ModItems {
                         output.accept(DIAMOND_WIND_CHARGE);
                         output.accept(BRILLIANT_DIAMOND_FRUIT);
                         output.accept(DIAMOND_BONE);
+
+                        output.accept(QUARTZ_HELMET);
+                        output.accept(QUARTZ_CHESTPLATE);
+                        output.accept(QUARTZ_LEGGINGS);
+                        output.accept(QUARTZ_BOOTS);
+                        output.accept(QUARTZ_SWORD);
+                        output.accept(QUARTZ_PICKAXE);
+                        output.accept(QUARTZ_AXE);
+                        output.accept(QUARTZ_HOE);
+                        output.accept(QUARTZ_SHOVEL);
+                        output.accept(QUARTZ_SPEAR);
+                        output.accept(QUARTZ_SHIELD);
+                        output.accept(QUARTZ_MACE);
+                        output.accept(QUARTZ_TOTEM);
+                        output.accept(RIFT_WIND_CHARGE);
+                        output.accept(QUARTZ_SOUL_CANDY);
+                        output.accept(QUARTZ_BONE);
                     })
                     .build()
     );
