@@ -82,5 +82,26 @@
   "entity.oresgivesop.gold_dog": "Gold Dog",
   "entity.oresgivesop.gilded_thief": "Gilded Thief",
   "entity.oresgivesop.avarice_knight": "Avarice Knight",
-  "entity.oresgivesop.midas_phantom": "Midas Phantom"
+  "entity.oresgivesop.midas_phantom": "Midas Phantom",
+
+  "item.oresgivesop.redstone_helmet": "Redstone Helmet",
+  "item.oresgivesop.redstone_chestplate": "Redstone Chestplate",
+  "item.oresgivesop.redstone_leggings": "Redstone Leggings",
+  "item.oresgivesop.redstone_boots": "Redstone Boots",
+  "item.oresgivesop.redstone_sword": "Redstone Sword",
+  "item.oresgivesop.redstone_pickaxe": "Redstone Pickaxe",
+  "item.oresgivesop.redstone_axe": "Redstone Axe",
+  "item.oresgivesop.redstone_hoe": "Redstone Hoe",
+  "item.oresgivesop.redstone_shovel": "Redstone Shovel",
+  "item.oresgivesop.redstone_spear": "Redstone Spear",
+  "item.oresgivesop.redstone_shield": "Redstone Shield",
+  "item.oresgivesop.redstone_mace": "Redstone Mace",
+  "item.oresgivesop.redstone_totem": "Redstone Totem",
+  "item.oresgivesop.pulse_wind_charge": "Pulse Wind Charge",
+  "item.oresgivesop.redstone_energy_crystal": "Redstone Energy Crystal",
+  "item.oresgivesop.redstone_bone": "Redstone Bone",
+  "entity.oresgivesop.redstone_dog": "Redstone Dog",
+  "entity.oresgivesop.overclock_charger": "Overclock Charger",
+  "entity.oresgivesop.pulse_caster": "Pulse Caster",
+  "entity.oresgivesop.circuit_crawler": "Circuit Crawler"
 }
