@@ -115,6 +115,14 @@ public class ModEvents {
                     serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, target.getX(), target.getY() + 0.5, target.getZ(), 8));
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + 1.0, target.getZ(), 18, 0.5, 0.5, 0.5, 0.05);
                 }
+            } else if (held.is(ModItems.DIAMOND_SWORD) || held.is(ModItems.DIAMOND_MACE) || held.is(ModItems.DIAMOND_SPEAR)) {
+                if (entity instanceof LivingEntity target) {
+                    target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.DIAMOND_MACE) ? 9.0f : 6.5f);
+                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+                    Vec3 push = target.position().subtract(player.position()).normalize().scale(1.6);
+                    target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.45, push.z));
+                    serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1.0, target.getZ(), 24, 0.5, 0.5, 0.5, 0.12);
+                }
             }
             return InteractionResult.PASS;
         });
@@ -168,6 +176,9 @@ public class ModEvents {
                     Block.popResource(serverLevel, pos, new ItemStack(Items.EMERALD));
                 }
                 serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5));
+            } else if (tool.is(ModItems.DIAMOND_PICKAXE) || tool.is(ModItems.DIAMOND_AXE) || tool.is(ModItems.DIAMOND_SHOVEL) || tool.is(ModItems.DIAMOND_HOE)) {
+                serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8));
+                serverLevel.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.06);
             }
         });
     }
@@ -222,6 +233,10 @@ public class ModEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 20 * 60, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
+            } else if (stack.is(ModItems.BRILLIANT_DIAMOND_FRUIT)) {
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 60, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 45, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 1));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
@@ -386,6 +401,29 @@ public class ModEvents {
                 }
                 player.getCooldowns().addCooldown(stack, 20);
                 return InteractionResult.SUCCESS;
+            } else if (stack.is(ModItems.DIAMOND_WIND_CHARGE)) {
+                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                    Vec3 look = player.getLookAngle();
+                    player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.0, 1.2, look.z * 2.0));
+                    player.hurtMarked = true;
+
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.5));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 push = living.position().subtract(player.position()).normalize().scale(2.3);
+                            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.8, push.z));
+                            living.hurt(serverLevel.damageSources().playerAttack(player), 5.0f);
+                        }
+                    }
+
+                    serverLevel.sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1.0, player.getZ(), 35, 1.5, 0.8, 1.5, 0.14);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.1f);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.getCooldowns().addCooldown(stack, 20);
+                return InteractionResult.SUCCESS;
             }
 
             return InteractionResult.PASS;
@@ -531,6 +569,23 @@ public class ModEvents {
                     Block.popResource(serverLevel, player.blockPosition(), new ItemStack(Items.EMERALD, 2));
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 50, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.2f);
+                }
+                return false;
+            }
+
+            ItemStack diamondTotem = findItemInInventory(player, ModItems.DIAMOND_TOTEM);
+            if (!diamondTotem.isEmpty()) {
+                diamondTotem.shrink(1);
+                player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.85f));
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 35, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 40, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 25, 1));
+
+                Level level = player.level();
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1.0, player.getZ(), 55, 2.0, 1.0, 2.0, 0.14);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.35f);
                 }
                 return false;
             }
