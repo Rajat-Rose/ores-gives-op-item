@@ -124,5 +124,26 @@
   "entity.oresgivesop.lapis_dog": "Lapis Dog",
   "entity.oresgivesop.arcane_acolyte": "Arcane Acolyte",
   "entity.oresgivesop.runic_stalker": "Runic Stalker",
-  "entity.oresgivesop.sapphire_guardian": "Sapphire Guardian"
+  "entity.oresgivesop.sapphire_guardian": "Sapphire Guardian",
+
+  "item.oresgivesop.emerald_helmet": "Emerald Helmet",
+  "item.oresgivesop.emerald_chestplate": "Emerald Chestplate",
+  "item.oresgivesop.emerald_leggings": "Emerald Leggings",
+  "item.oresgivesop.emerald_boots": "Emerald Boots",
+  "item.oresgivesop.emerald_sword": "Emerald Sword",
+  "item.oresgivesop.emerald_pickaxe": "Emerald Pickaxe",
+  "item.oresgivesop.emerald_axe": "Emerald Axe",
+  "item.oresgivesop.emerald_hoe": "Emerald Hoe",
+  "item.oresgivesop.emerald_shovel": "Emerald Shovel",
+  "item.oresgivesop.emerald_spear": "Emerald Spear",
+  "item.oresgivesop.emerald_shield": "Emerald Shield",
+  "item.oresgivesop.emerald_mace": "Emerald Mace",
+  "item.oresgivesop.emerald_totem": "Emerald Totem",
+  "item.oresgivesop.verdant_wind_charge": "Verdant Wind Charge",
+  "item.oresgivesop.emerald_blessing_fruit": "Emerald Blessing Fruit",
+  "item.oresgivesop.emerald_bone": "Emerald Bone",
+  "entity.oresgivesop.emerald_dog": "Emerald Dog",
+  "entity.oresgivesop.emerald_zealot": "Emerald Zealot",
+  "entity.oresgivesop.trade_warden": "Trade Warden",
+  "entity.oresgivesop.jade_ravager": "Jade Ravager"
 }
