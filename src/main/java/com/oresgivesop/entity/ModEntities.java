@@ -265,6 +265,38 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<QuartzDogEntity> QUARTZ_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "quartz_dog"),
+            EntityType.Builder.of(QuartzDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 0.85f)
+                    .build(null)
+    );
+
+    public static final EntityType<RiftLurkerEntity> RIFT_LURKER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "rift_lurker"),
+            EntityType.Builder.of(RiftLurkerEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<QuartzReaverEntity> QUARTZ_REAVER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "quartz_reaver"),
+            EntityType.Builder.of(QuartzReaverEntity::new, MobCategory.MONSTER)
+                    .sized(0.75f, 2.1f)
+                    .build(null)
+    );
+
+    public static final EntityType<SoulWraithEntity> SOUL_WRAITH = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "soul_wraith"),
+            EntityType.Builder.of(SoulWraithEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
@@ -305,6 +337,11 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(DIAMOND_STALKER, DiamondStalkerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(FACET_WARDEN, FacetWardenEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(PRISM_COLOSSUS, PrismColossusEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(QUARTZ_DOG, QuartzDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(RIFT_LURKER, RiftLurkerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(QUARTZ_REAVER, QuartzReaverEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SOUL_WRAITH, SoulWraithEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
