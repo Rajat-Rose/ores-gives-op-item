@@ -25,9 +25,27 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<CinderBruteEntity> CINDER_BRUTE = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "cinder_brute"),
+            EntityType.Builder.of(CinderBruteEntity::new, MobCategory.MONSTER)
+                    .sized(0.8f, 2.2f)
+                    .build(null)
+    );
+
+    public static final EntityType<AshSpitterEntity> ASH_SPITTER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "ash_spitter"),
+            EntityType.Builder.of(AshSpitterEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CINDER_BRUTE, CinderBruteEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ASH_SPITTER, AshSpitterEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
