@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
@@ -40,7 +40,7 @@ public class ModItems {
 
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
-            Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
             FabricItemGroup.builder()
                     .title(Component.translatable("itemGroup.oresgivesop.main"))
                     .icon(() -> new ItemStack(COAL_SWORD))
@@ -68,7 +68,7 @@ public class ModItems {
     private static Item register(String name, Item item) {
         return Registry.register(
                 BuiltInRegistries.ITEM,
-                Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
+                ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
                 item
         );
     }
