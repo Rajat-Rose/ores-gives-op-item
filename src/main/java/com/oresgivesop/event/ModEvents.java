@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,11 +25,14 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
 
 public class ModEvents {
+    private static boolean miningArea = false;
+
     public static void registerEvents() {
         registerCombatEvents();
         registerBlockBreakEvents();
@@ -61,6 +65,18 @@ public class ModEvents {
             } else if ((held.is(ModItems.COPPER_SPEAR) || held.is(ModItems.COPPER_MACE)) && entity instanceof LivingEntity target) {
                 target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
                 serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + 1.0, target.getZ(), 14, 0.4, 0.4, 0.4, 0.05);
+            } else if (held.is(ModItems.IRON_SWORD) && entity instanceof LivingEntity target) {
+                target.hurt(serverLevel.damageSources().playerAttack(player), 3.0f);
+                Vec3 push = target.position().subtract(player.position()).normalize().scale(0.85);
+                target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.2, push.z));
+            } else if (held.is(ModItems.IRON_MACE) && entity instanceof LivingEntity target) {
+                target.hurt(serverLevel.damageSources().playerAttack(player), 5.0f);
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
+                Vec3 push = target.position().subtract(player.position()).normalize().scale(1.4);
+                target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.45, push.z));
+            } else if (held.is(ModItems.IRON_SPEAR) && entity instanceof LivingEntity target) {
+                Vec3 push = target.position().subtract(player.position()).normalize().scale(1.9);
+                target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.35, push.z));
             }
             return InteractionResult.PASS;
         });
@@ -90,8 +106,35 @@ public class ModEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 10, 1));
             } else if (tool.is(ModItems.COPPER_SHOVEL) && (block == Blocks.SAND || block == Blocks.RED_SAND || block == Blocks.GRAVEL)) {
                 serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.04);
+            } else if (tool.is(ModItems.IRON_PICKAXE) && !miningArea) {
+                breakArea(serverLevel, player, pos, 1, tool);
+            } else if (tool.is(ModItems.IRON_SHOVEL) && !miningArea && isSoftBlock(block)) {
+                breakArea(serverLevel, player, pos, 1, tool);
             }
         });
+    }
+
+    private static void breakArea(ServerLevel serverLevel, Player player, BlockPos center, int radius, ItemStack tool) {
+        miningArea = true;
+        try {
+            for (int dx = -radius; dx <= radius; dx++) {
+                for (int dy = -radius; dy <= radius; dy++) {
+                    for (int dz = -radius; dz <= radius; dz++) {
+                        if (dx == 0 && dy == 0 && dz == 0) {
+                            continue;
+                        }
+                        BlockPos targetPos = center.offset(dx, dy, dz);
+                        BlockState targetState = serverLevel.getBlockState(targetPos);
+                        if (!targetState.isAir() && targetState.getDestroySpeed(serverLevel, targetPos) >= 0.0f && targetState.getDestroySpeed(serverLevel, targetPos) <= 10.0f) {
+                            Block.dropResources(targetState, serverLevel, targetPos, null, player, tool);
+                            serverLevel.destroyBlock(targetPos, false);
+                        }
+                    }
+                }
+            }
+        } finally {
+            miningArea = false;
+        }
     }
 
     private static void registerUseItemEvents() {
@@ -104,6 +147,9 @@ public class ModEvents {
             } else if (stack.is(ModItems.CHARGED_COPPER_APPLE)) {
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 45, 1));
+            } else if (stack.is(ModItems.IRONCLAD_BERRY)) {
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 45, 0));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
@@ -144,6 +190,29 @@ public class ModEvents {
 
                     serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 30, 1.3, 0.7, 1.3, 0.06);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.2f);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.getCooldowns().addCooldown(stack, 25);
+                return InteractionResult.SUCCESS;
+            } else if (stack.is(ModItems.STEEL_WIND_CHARGE)) {
+                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                    Vec3 look = player.getLookAngle();
+                    player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.5, 0.85, look.z * 1.5));
+                    player.hurtMarked = true;
+
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 push = living.position().subtract(player.position()).normalize().scale(2.1);
+                            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.65, push.z));
+                            living.hurt(serverLevel.damageSources().playerAttack(player), 4.0f);
+                        }
+                    }
+
+                    serverLevel.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1.0, player.getZ(), 28, 1.3, 0.6, 1.3, 0.06);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 0.85f);
                 }
                 if (!player.isCreative()) {
                     stack.shrink(1);
@@ -210,6 +279,23 @@ public class ModEvents {
                 }
                 return false;
             }
+
+            ItemStack ironTotem = findItemInInventory(player, ModItems.IRON_TOTEM);
+            if (!ironTotem.isEmpty()) {
+                ironTotem.shrink(1);
+                player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.7f));
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 30, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 30, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 1));
+
+                Level level = player.level();
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 0.9f);
+                }
+                return false;
+            }
             return true;
         });
     }
@@ -241,6 +327,11 @@ public class ModEvents {
         return block == Blocks.OAK_LOG || block == Blocks.SPRUCE_LOG || block == Blocks.BIRCH_LOG
                 || block == Blocks.JUNGLE_LOG || block == Blocks.ACACIA_LOG || block == Blocks.DARK_OAK_LOG
                 || block == Blocks.MANGROVE_LOG || block == Blocks.CHERRY_LOG;
+    }
+
+    private static boolean isSoftBlock(Block block) {
+        return block == Blocks.DIRT || block == Blocks.GRASS_BLOCK || block == Blocks.SAND
+                || block == Blocks.RED_SAND || block == Blocks.GRAVEL || block == Blocks.CLAY;
     }
 
     private static ItemStack getSmeltedSoftDrop(Block block) {
