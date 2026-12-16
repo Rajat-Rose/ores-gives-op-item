@@ -40,5 +40,26 @@
   "entity.oresgivesop.copper_dog": "Copper Dog",
   "entity.oresgivesop.spark_hound": "Spark Hound",
   "entity.oresgivesop.volt_golem": "Volt Golem",
-  "entity.oresgivesop.static_wisp": "Static Wisp"
+  "entity.oresgivesop.static_wisp": "Static Wisp",
+
+  "item.oresgivesop.iron_helmet": "Iron Helmet",
+  "item.oresgivesop.iron_chestplate": "Iron Chestplate",
+  "item.oresgivesop.iron_leggings": "Iron Leggings",
+  "item.oresgivesop.iron_boots": "Iron Boots",
+  "item.oresgivesop.iron_sword": "Iron Sword",
+  "item.oresgivesop.iron_pickaxe": "Iron Pickaxe",
+  "item.oresgivesop.iron_axe": "Iron Axe",
+  "item.oresgivesop.iron_hoe": "Iron Hoe",
+  "item.oresgivesop.iron_shovel": "Iron Shovel",
+  "item.oresgivesop.iron_spear": "Iron Spear",
+  "item.oresgivesop.iron_shield": "Iron Shield",
+  "item.oresgivesop.iron_mace": "Iron Mace",
+  "item.oresgivesop.iron_totem": "Iron Totem",
+  "item.oresgivesop.steel_wind_charge": "Steel Wind Charge",
+  "item.oresgivesop.ironclad_berry": "Ironclad Berry",
+  "item.oresgivesop.iron_bone": "Iron Bone",
+  "entity.oresgivesop.iron_dog": "Iron Dog",
+  "entity.oresgivesop.rivet_bruiser": "Rivet Bruiser",
+  "entity.oresgivesop.scrap_runner": "Scrap Runner",
+  "entity.oresgivesop.anvil_warden": "Anvil Warden"
 }
