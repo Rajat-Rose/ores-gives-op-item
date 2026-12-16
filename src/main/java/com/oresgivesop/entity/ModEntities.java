@@ -201,6 +201,38 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<EmeraldDogEntity> EMERALD_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "emerald_dog"),
+            EntityType.Builder.of(EmeraldDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 0.85f)
+                    .build(null)
+    );
+
+    public static final EntityType<EmeraldZealotEntity> EMERALD_ZEALOT = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "emerald_zealot"),
+            EntityType.Builder.of(EmeraldZealotEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<TradeWardenEntity> TRADE_WARDEN = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "trade_warden"),
+            EntityType.Builder.of(TradeWardenEntity::new, MobCategory.MONSTER)
+                    .sized(0.75f, 2.1f)
+                    .build(null)
+    );
+
+    public static final EntityType<JadeRavagerEntity> JADE_RAVAGER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "jade_ravager"),
+            EntityType.Builder.of(JadeRavagerEntity::new, MobCategory.MONSTER)
+                    .sized(0.95f, 2.2f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
@@ -231,6 +263,11 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(ARCANE_ACOLYTE, ArcaneAcolyteEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(RUNIC_STALKER, RunicStalkerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SAPPHIRE_GUARDIAN, SapphireGuardianEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(EMERALD_DOG, EmeraldDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(EMERALD_ZEALOT, EmeraldZealotEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(TRADE_WARDEN, TradeWardenEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(JADE_RAVAGER, JadeRavagerEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
