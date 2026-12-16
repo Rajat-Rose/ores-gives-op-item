@@ -35,6 +35,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties REDSTONE_ENERGY_CRYSTAL_FOOD = new FoodProperties.Builder()
+            .nutrition(6)
+            .saturationModifier(0.9f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -119,6 +125,27 @@ public class ModItems {
             new Item(new Item.Properties().food(GILDED_HONEY_BREAD_FOOD)));
     public static final Item GOLD_BONE = register("gold_bone", new Item(new Item.Properties()));
 
+    // Tier 5: Redstone Ore
+    public static final Item REDSTONE_HELMET = register("redstone_helmet", new Item(new Item.Properties()));
+    public static final Item REDSTONE_CHESTPLATE = register("redstone_chestplate", new Item(new Item.Properties()));
+    public static final Item REDSTONE_LEGGINGS = register("redstone_leggings", new Item(new Item.Properties()));
+    public static final Item REDSTONE_BOOTS = register("redstone_boots", new Item(new Item.Properties()));
+
+    public static final Item REDSTONE_SWORD = register("redstone_sword", new Item(new Item.Properties()));
+    public static final Item REDSTONE_PICKAXE = register("redstone_pickaxe", new Item(new Item.Properties()));
+    public static final Item REDSTONE_AXE = register("redstone_axe", new Item(new Item.Properties()));
+    public static final Item REDSTONE_HOE = register("redstone_hoe", new Item(new Item.Properties()));
+    public static final Item REDSTONE_SHOVEL = register("redstone_shovel", new Item(new Item.Properties()));
+    public static final Item REDSTONE_SPEAR = register("redstone_spear", new Item(new Item.Properties()));
+    public static final Item REDSTONE_SHIELD = register("redstone_shield", new Item(new Item.Properties()));
+    public static final Item REDSTONE_MACE = register("redstone_mace", new Item(new Item.Properties()));
+    public static final Item REDSTONE_TOTEM = register("redstone_totem", new Item(new Item.Properties()));
+    public static final Item PULSE_WIND_CHARGE = register("pulse_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item REDSTONE_ENERGY_CRYSTAL = register("redstone_energy_crystal",
+            new Item(new Item.Properties().food(REDSTONE_ENERGY_CRYSTAL_FOOD)));
+    public static final Item REDSTONE_BONE = register("redstone_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -193,6 +220,23 @@ public class ModItems {
                         output.accept(GILDED_WIND_CHARGE);
                         output.accept(GILDED_HONEY_BREAD);
                         output.accept(GOLD_BONE);
+
+                        output.accept(REDSTONE_HELMET);
+                        output.accept(REDSTONE_CHESTPLATE);
+                        output.accept(REDSTONE_LEGGINGS);
+                        output.accept(REDSTONE_BOOTS);
+                        output.accept(REDSTONE_SWORD);
+                        output.accept(REDSTONE_PICKAXE);
+                        output.accept(REDSTONE_AXE);
+                        output.accept(REDSTONE_HOE);
+                        output.accept(REDSTONE_SHOVEL);
+                        output.accept(REDSTONE_SPEAR);
+                        output.accept(REDSTONE_SHIELD);
+                        output.accept(REDSTONE_MACE);
+                        output.accept(REDSTONE_TOTEM);
+                        output.accept(PULSE_WIND_CHARGE);
+                        output.accept(REDSTONE_ENERGY_CRYSTAL);
+                        output.accept(REDSTONE_BONE);
                     })
                     .build()
     );
