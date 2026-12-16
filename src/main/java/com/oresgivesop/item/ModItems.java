@@ -1,0 +1,79 @@
+package com.oresgivesop.item;
+
+import com.oresgivesop.OresGivesOpMod;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+
+public class ModItems {
+    public static final FoodProperties SMOKED_COAL_STEAK_FOOD = new FoodProperties.Builder()
+            .nutrition(8)
+            .saturationModifier(0.8f)
+            .build();
+
+    // Tier 1: Coal Ore Gear, Tools, Weapons, Mace, Wind Charge, Food & Bone
+    public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
+    public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
+    public static final Item COAL_LEGGINGS = register("coal_leggings", new Item(new Item.Properties()));
+    public static final Item COAL_BOOTS = register("coal_boots", new Item(new Item.Properties()));
+
+    public static final Item COAL_SWORD = register("coal_sword", new Item(new Item.Properties()));
+    public static final Item COAL_PICKAXE = register("coal_pickaxe", new Item(new Item.Properties()));
+    public static final Item COAL_AXE = register("coal_axe", new Item(new Item.Properties()));
+    public static final Item COAL_HOE = register("coal_hoe", new Item(new Item.Properties()));
+    public static final Item COAL_SHOVEL = register("coal_shovel", new Item(new Item.Properties()));
+    public static final Item COAL_SPEAR = register("coal_spear", new Item(new Item.Properties()));
+    public static final Item COAL_SHIELD = register("coal_shield", new Item(new Item.Properties()));
+    public static final Item COAL_MACE = register("coal_mace", new Item(new Item.Properties()));
+    public static final Item COAL_TOTEM = register("coal_totem", new Item(new Item.Properties()));
+    public static final Item COAL_WIND_CHARGE = register("coal_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item SMOKED_COAL_STEAK = register("smoked_coal_steak",
+            new Item(new Item.Properties().food(SMOKED_COAL_STEAK_FOOD)));
+    public static final Item COAL_BONE = register("coal_bone", new Item(new Item.Properties()));
+
+    public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
+            BuiltInRegistries.CREATIVE_MODE_TAB,
+            Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
+            FabricItemGroup.builder()
+                    .title(Component.translatable("itemGroup.oresgivesop.main"))
+                    .icon(() -> new ItemStack(COAL_SWORD))
+                    .displayItems((parameters, output) -> {
+                        output.accept(COAL_HELMET);
+                        output.accept(COAL_CHESTPLATE);
+                        output.accept(COAL_LEGGINGS);
+                        output.accept(COAL_BOOTS);
+                        output.accept(COAL_SWORD);
+                        output.accept(COAL_PICKAXE);
+                        output.accept(COAL_AXE);
+                        output.accept(COAL_HOE);
+                        output.accept(COAL_SHOVEL);
+                        output.accept(COAL_SPEAR);
+                        output.accept(COAL_SHIELD);
+                        output.accept(COAL_MACE);
+                        output.accept(COAL_TOTEM);
+                        output.accept(COAL_WIND_CHARGE);
+                        output.accept(SMOKED_COAL_STEAK);
+                        output.accept(COAL_BONE);
+                    })
+                    .build()
+    );
+
+    private static Item register(String name, Item item) {
+        return Registry.register(
+                BuiltInRegistries.ITEM,
+                Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
+                item
+        );
+    }
+
+    public static void registerModItems() {
+        OresGivesOpMod.LOGGER.info("Registering Ores Gives OP items...");
+    }
+}
