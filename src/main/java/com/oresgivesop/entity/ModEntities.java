@@ -41,11 +41,48 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<CopperDogEntity> COPPER_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "copper_dog"),
+            EntityType.Builder.of(CopperDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 0.85f)
+                    .build(null)
+    );
+
+    public static final EntityType<SparkHoundEntity> SPARK_HOUND = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "spark_hound"),
+            EntityType.Builder.of(SparkHoundEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<VoltGolemEntity> VOLT_GOLEM = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "volt_golem"),
+            EntityType.Builder.of(VoltGolemEntity::new, MobCategory.MONSTER)
+                    .sized(0.85f, 2.3f)
+                    .build(null)
+    );
+
+    public static final EntityType<StaticWispEntity> STATIC_WISP = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "static_wisp"),
+            EntityType.Builder.of(StaticWispEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(CINDER_BRUTE, CinderBruteEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(ASH_SPITTER, AshSpitterEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(COPPER_DOG, CopperDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(SPARK_HOUND, SparkHoundEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(VOLT_GOLEM, VoltGolemEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(STATIC_WISP, StaticWispEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
