@@ -5,6 +5,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.AgeableMob;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -17,7 +18,6 @@ import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.SitWhenOrderedToSitGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
@@ -28,6 +28,8 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 public class CoalDogEntity extends TamableAnimal {
+    private boolean sitting = false;
+
     public CoalDogEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
         this.setTame(false, false);
@@ -44,12 +46,11 @@ public class CoalDogEntity extends TamableAnimal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new SitWhenOrderedToSitGoal(this));
-        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.25, true));
-        this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.15, 8.0f, 2.0f));
-        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
-        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0f));
-        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        this.goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.25, true));
+        this.goalSelector.addGoal(3, new FollowOwnerGoal(this, 1.15, 8.0f, 2.0f));
+        this.goalSelector.addGoal(4, new WaterAvoidingRandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0f));
+        this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
 
         this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
@@ -63,7 +64,7 @@ public class CoalDogEntity extends TamableAnimal {
 
     @Nullable
     @Override
-    public TamableAnimal getBreedOffspring(ServerLevel level, net.minecraft.world.entity.AgeableMob partner) {
+    public TamableAnimal getBreedOffspring(ServerLevel level, AgeableMob partner) {
         return null;
     }
 
@@ -79,7 +80,7 @@ public class CoalDogEntity extends TamableAnimal {
                     this.tame(player);
                     this.navigation.stop();
                     this.setTarget(null);
-                    this.setOrderedToSit(true);
+                    this.sitting = true;
                     this.level().broadcastEntityEvent(this, (byte) 7);
                 } else {
                     this.level().broadcastEntityEvent(this, (byte) 6);
@@ -90,7 +91,7 @@ public class CoalDogEntity extends TamableAnimal {
 
         if (this.isTame() && this.isOwnedBy(player)) {
             if (!this.level().isClientSide()) {
-                this.setOrderedToSit(!this.isOrderedToSit());
+                this.sitting = !this.sitting;
                 this.navigation.stop();
                 this.setTarget(null);
             }
@@ -113,16 +114,22 @@ public class CoalDogEntity extends TamableAnimal {
     @Override
     public void tick() {
         super.tick();
-        if (!this.level().isClientSide() && this.isTame() && this.tickCount % 20 == 0) {
-            LivingEntity owner = this.getOwner();
-            if (owner != null && owner.isAlive() && owner.getHealth() <= owner.getMaxHealth() * 0.45f) {
-                for (Entity nearby : this.level().getEntities(this, this.getBoundingBox().inflate(5.0))) {
-                    if (nearby instanceof LivingEntity host && host != this && host != owner) {
-                        host.setRemainingFireTicks(60);
+        if (!this.level().isClientSide()) {
+            if (this.sitting) {
+                this.navigation.stop();
+                this.setTarget(null);
+            }
+            if (this.isTame() && this.tickCount % 20 == 0) {
+                LivingEntity owner = this.getOwner();
+                if (owner != null && owner.isAlive() && owner.getHealth() <= owner.getMaxHealth() * 0.45f) {
+                    for (Entity nearby : this.level().getEntities(this, this.getBoundingBox().inflate(5.0))) {
+                        if (nearby instanceof LivingEntity host && host != this && host != owner) {
+                            host.setRemainingFireTicks(60);
+                        }
                     }
-                }
-                if (this.level() instanceof ServerLevel serverLevel) {
-                    serverLevel.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.6, this.getZ(), 8, 0.5, 0.3, 0.5, 0.02);
+                    if (this.level() instanceof ServerLevel serverLevel) {
+                        serverLevel.sendParticles(ParticleTypes.FLAME, this.getX(), this.getY() + 0.6, this.getZ(), 8, 0.5, 0.3, 0.5, 0.02);
+                    }
                 }
             }
         }
