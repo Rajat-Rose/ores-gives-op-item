@@ -8,23 +8,63 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.wolf.Wolf;
+import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.FollowOwnerGoal;
+import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
+import net.minecraft.world.entity.ai.goal.SitWhenOrderedToSitGoal;
+import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
+import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.Nullable;
 
-public class CoalDogEntity extends Wolf {
-    public CoalDogEntity(EntityType<? extends Wolf> entityType, Level level) {
+public class CoalDogEntity extends TamableAnimal {
+    public CoalDogEntity(EntityType<? extends TamableAnimal> entityType, Level level) {
         super(entityType, level);
+        this.setTame(false, false);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return Wolf.createAttributes()
+        return Mob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 36.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.36)
-                .add(Attributes.ATTACK_DAMAGE, 7.0);
+                .add(Attributes.ATTACK_DAMAGE, 7.0)
+                .add(Attributes.FOLLOW_RANGE, 24.0);
+    }
+
+    @Override
+    protected void registerGoals() {
+        this.goalSelector.addGoal(1, new FloatGoal(this));
+        this.goalSelector.addGoal(2, new SitWhenOrderedToSitGoal(this));
+        this.goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.25, true));
+        this.goalSelector.addGoal(4, new FollowOwnerGoal(this, 1.15, 8.0f, 2.0f));
+        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
+        this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0f));
+        this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+
+        this.targetSelector.addGoal(1, new OwnerHurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new OwnerHurtTargetGoal(this));
+        this.targetSelector.addGoal(3, new HurtByTargetGoal(this));
+    }
+
+    @Override
+    public boolean isFood(ItemStack stack) {
+        return stack.is(ModItems.COAL_BONE);
+    }
+
+    @Nullable
+    @Override
+    public TamableAnimal getBreedOffspring(ServerLevel level, net.minecraft.world.entity.AgeableMob partner) {
+        return null;
     }
 
     @Override
@@ -47,6 +87,16 @@ public class CoalDogEntity extends Wolf {
             }
             return InteractionResult.SUCCESS;
         }
+
+        if (this.isTame() && this.isOwnedBy(player)) {
+            if (!this.level().isClientSide()) {
+                this.setOrderedToSit(!this.isOrderedToSit());
+                this.navigation.stop();
+                this.setTarget(null);
+            }
+            return InteractionResult.SUCCESS;
+        }
+
         return super.mobInteract(player, hand);
     }
 
