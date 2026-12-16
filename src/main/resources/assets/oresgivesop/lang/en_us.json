@@ -17,5 +17,7 @@
   "item.oresgivesop.smoked_coal_steak": "Smoked Coal Steak",
   "item.oresgivesop.coal_bone": "Coal Bone",
   "entity.oresgivesop.coal_dog": "Coal Dog",
-  "entity.oresgivesop.ember_stalker": "Ember Stalker"
+  "entity.oresgivesop.ember_stalker": "Ember Stalker",
+  "entity.oresgivesop.cinder_brute": "Cinder Brute",
+  "entity.oresgivesop.ash_spitter": "Ash Spitter"
 }
