@@ -5,17 +5,17 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -38,7 +38,7 @@ public class ModEvents {
 
     private static void registerCombatEvents() {
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
-            if (world.isClientSide()) {
+            if (world.isClientSide() || !(world instanceof ServerLevel serverLevel)) {
                 return InteractionResult.PASS;
             }
             ItemStack held = player.getItemInHand(hand);
@@ -46,10 +46,21 @@ public class ModEvents {
                 boolean wasBurning = target.isOnFire();
                 target.setRemainingFireTicks(100);
                 if (wasBurning) {
-                    target.hurt(world.damageSources().playerAttack(player), 4.0f);
+                    target.hurt(serverLevel.damageSources().playerAttack(player), 4.0f);
                 }
             } else if (held.is(ModItems.COAL_SPEAR) && entity instanceof LivingEntity target) {
                 target.setRemainingFireTicks(120);
+            } else if (held.is(ModItems.COPPER_SWORD) && entity instanceof LivingEntity target) {
+                if (player.fallDistance > 0.0f || player.getRandom().nextFloat() < 0.35f) {
+                    LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+                    if (bolt != null) {
+                        bolt.moveTo(target.position());
+                        serverLevel.addFreshEntity(bolt);
+                    }
+                }
+            } else if ((held.is(ModItems.COPPER_SPEAR) || held.is(ModItems.COPPER_MACE)) && entity instanceof LivingEntity target) {
+                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+                serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + 1.0, target.getZ(), 14, 0.4, 0.4, 0.4, 0.05);
             }
             return InteractionResult.PASS;
         });
@@ -66,15 +77,19 @@ public class ModEvents {
             if (tool.is(ModItems.COAL_PICKAXE)) {
                 ItemStack drop = getSmeltedOreDrop(block);
                 if (!drop.isEmpty()) {
-                    Block.popResource(world, pos, drop);
+                    Block.popResource(serverLevel, pos, drop);
                 }
             } else if (tool.is(ModItems.COAL_AXE) && isLogBlock(block)) {
-                Block.popResource(world, pos, new ItemStack(Items.CHARCOAL));
+                Block.popResource(serverLevel, pos, new ItemStack(Items.CHARCOAL));
             } else if (tool.is(ModItems.COAL_SHOVEL)) {
                 ItemStack drop = getSmeltedSoftDrop(block);
                 if (!drop.isEmpty()) {
-                    Block.popResource(world, pos, drop);
+                    Block.popResource(serverLevel, pos, drop);
                 }
+            } else if (tool.is(ModItems.COPPER_PICKAXE)) {
+                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 10, 1));
+            } else if (tool.is(ModItems.COPPER_SHOVEL) && (block == Blocks.SAND || block == Blocks.RED_SAND || block == Blocks.GRAVEL)) {
+                serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.04);
             }
         });
     }
@@ -86,6 +101,9 @@ public class ModEvents {
             if (stack.is(ModItems.SMOKED_COAL_STEAK)) {
                 player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 45, 0));
                 player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 45, 0));
+            } else if (stack.is(ModItems.CHARGED_COPPER_APPLE)) {
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 45, 1));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
@@ -109,6 +127,29 @@ public class ModEvents {
                 }
                 player.getCooldowns().addCooldown(stack, 25);
                 return InteractionResult.SUCCESS;
+            } else if (stack.is(ModItems.STORM_WIND_CHARGE)) {
+                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                    Vec3 look = player.getLookAngle();
+                    player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.75, 1.15, look.z * 1.75));
+                    player.hurtMarked = true;
+
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.0));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 push = living.position().subtract(player.position()).normalize().scale(1.8);
+                            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.75, push.z));
+                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                        }
+                    }
+
+                    serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 30, 1.3, 0.7, 1.3, 0.06);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.2f);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.getCooldowns().addCooldown(stack, 25);
+                return InteractionResult.SUCCESS;
             }
 
             return InteractionResult.PASS;
@@ -120,9 +161,9 @@ public class ModEvents {
             if (!(entity instanceof ServerPlayer player)) {
                 return true;
             }
-            ItemStack totemStack = findItemInInventory(player, ModItems.COAL_TOTEM);
-            if (!totemStack.isEmpty()) {
-                totemStack.shrink(1);
+            ItemStack coalTotem = findItemInInventory(player, ModItems.COAL_TOTEM);
+            if (!coalTotem.isEmpty()) {
+                coalTotem.shrink(1);
                 player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.5f));
                 player.removeAllEffects();
                 player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 30, 0));
@@ -140,6 +181,32 @@ public class ModEvents {
                     }
                     serverLevel.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 40, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
+                }
+                return false;
+            }
+
+            ItemStack copperTotem = findItemInInventory(player, ModItems.COPPER_TOTEM);
+            if (!copperTotem.isEmpty()) {
+                copperTotem.shrink(1);
+                player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.6f));
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 1));
+
+                Level level = player.level();
+                if (level instanceof ServerLevel serverLevel) {
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.5));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+                            if (bolt != null) {
+                                bolt.moveTo(living.position());
+                                serverLevel.addFreshEntity(bolt);
+                            }
+                        }
+                    }
+                    serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.15f);
                 }
                 return false;
             }
