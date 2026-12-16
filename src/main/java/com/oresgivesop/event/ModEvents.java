@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -88,6 +89,14 @@ public class ModEvents {
                 }
             } else if (held.is(ModItems.GOLD_SPEAR) && entity instanceof LivingEntity target) {
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 80, 1));
+            } else if (held.is(ModItems.REDSTONE_SWORD) || held.is(ModItems.REDSTONE_MACE) || held.is(ModItems.REDSTONE_SPEAR)) {
+                if (entity instanceof LivingEntity target) {
+                    target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.REDSTONE_MACE) ? 6.5f : 4.5f);
+                    Vec3 pulse = target.position().subtract(player.position()).normalize().scale(1.5);
+                    target.setDeltaMovement(target.getDeltaMovement().add(pulse.x, 0.4, pulse.z));
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2));
+                    serverLevel.sendParticles(DustParticleOptions.REDSTONE, target.getX(), target.getY() + 1.0, target.getZ(), 18, 0.5, 0.5, 0.5, 0.05);
+                }
             }
             return InteractionResult.PASS;
         });
@@ -130,6 +139,9 @@ public class ModEvents {
                 if (player.getRandom().nextFloat() < 0.3f) {
                     Block.popResource(serverLevel, pos, new ItemStack(Items.GOLD_NUGGET));
                 }
+            } else if (tool.is(ModItems.REDSTONE_PICKAXE) || tool.is(ModItems.REDSTONE_AXE) || tool.is(ModItems.REDSTONE_SHOVEL)) {
+                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 12, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 8, 1));
             }
         });
     }
@@ -174,6 +186,9 @@ public class ModEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 45, 1));
+            } else if (stack.is(ModItems.REDSTONE_ENERGY_CRYSTAL)) {
+                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
@@ -266,6 +281,29 @@ public class ModEvents {
                     stack.shrink(1);
                 }
                 player.getCooldowns().addCooldown(stack, 25);
+                return InteractionResult.SUCCESS;
+            } else if (stack.is(ModItems.PULSE_WIND_CHARGE)) {
+                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                    Vec3 look = player.getLookAngle();
+                    player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.0, 1.1, look.z * 2.0));
+                    player.hurtMarked = true;
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 6, 2));
+
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 push = living.position().subtract(player.position()).normalize().scale(2.2);
+                            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.75, push.z));
+                        }
+                    }
+
+                    serverLevel.sendParticles(DustParticleOptions.REDSTONE, player.getX(), player.getY() + 1.0, player.getZ(), 30, 1.3, 0.7, 1.3, 0.06);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.45f);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.getCooldowns().addCooldown(stack, 15);
                 return InteractionResult.SUCCESS;
             }
 
@@ -360,6 +398,23 @@ public class ModEvents {
                     serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, player.getX(), player.getY() + 1.0, player.getZ(), 20));
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.25f);
+                }
+                return false;
+            }
+
+            ItemStack redstoneTotem = findItemInInventory(player, ModItems.REDSTONE_TOTEM);
+            if (!redstoneTotem.isEmpty()) {
+                redstoneTotem.shrink(1);
+                player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.75f));
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 35, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 35, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 1));
+
+                Level level = player.level();
+                if (level instanceof ServerLevel serverLevel) {
+                    serverLevel.sendParticles(DustParticleOptions.REDSTONE, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.4f);
                 }
                 return false;
             }
