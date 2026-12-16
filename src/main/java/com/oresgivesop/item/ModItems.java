@@ -41,6 +41,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties ARCANE_LAPIS_TART_FOOD = new FoodProperties.Builder()
+            .nutrition(8)
+            .saturationModifier(0.95f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -146,6 +152,27 @@ public class ModItems {
             new Item(new Item.Properties().food(REDSTONE_ENERGY_CRYSTAL_FOOD)));
     public static final Item REDSTONE_BONE = register("redstone_bone", new Item(new Item.Properties()));
 
+    // Tier 6: Lapis Lazuli Ore
+    public static final Item LAPIS_HELMET = register("lapis_helmet", new Item(new Item.Properties()));
+    public static final Item LAPIS_CHESTPLATE = register("lapis_chestplate", new Item(new Item.Properties()));
+    public static final Item LAPIS_LEGGINGS = register("lapis_leggings", new Item(new Item.Properties()));
+    public static final Item LAPIS_BOOTS = register("lapis_boots", new Item(new Item.Properties()));
+
+    public static final Item LAPIS_SWORD = register("lapis_sword", new Item(new Item.Properties()));
+    public static final Item LAPIS_PICKAXE = register("lapis_pickaxe", new Item(new Item.Properties()));
+    public static final Item LAPIS_AXE = register("lapis_axe", new Item(new Item.Properties()));
+    public static final Item LAPIS_HOE = register("lapis_hoe", new Item(new Item.Properties()));
+    public static final Item LAPIS_SHOVEL = register("lapis_shovel", new Item(new Item.Properties()));
+    public static final Item LAPIS_SPEAR = register("lapis_spear", new Item(new Item.Properties()));
+    public static final Item LAPIS_SHIELD = register("lapis_shield", new Item(new Item.Properties()));
+    public static final Item LAPIS_MACE = register("lapis_mace", new Item(new Item.Properties()));
+    public static final Item LAPIS_TOTEM = register("lapis_totem", new Item(new Item.Properties()));
+    public static final Item ARCANE_WIND_CHARGE = register("arcane_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item ARCANE_LAPIS_TART = register("arcane_lapis_tart",
+            new Item(new Item.Properties().food(ARCANE_LAPIS_TART_FOOD)));
+    public static final Item LAPIS_BONE = register("lapis_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -237,6 +264,23 @@ public class ModItems {
                         output.accept(PULSE_WIND_CHARGE);
                         output.accept(REDSTONE_ENERGY_CRYSTAL);
                         output.accept(REDSTONE_BONE);
+
+                        output.accept(LAPIS_HELMET);
+                        output.accept(LAPIS_CHESTPLATE);
+                        output.accept(LAPIS_LEGGINGS);
+                        output.accept(LAPIS_BOOTS);
+                        output.accept(LAPIS_SWORD);
+                        output.accept(LAPIS_PICKAXE);
+                        output.accept(LAPIS_AXE);
+                        output.accept(LAPIS_HOE);
+                        output.accept(LAPIS_SHOVEL);
+                        output.accept(LAPIS_SPEAR);
+                        output.accept(LAPIS_SHIELD);
+                        output.accept(LAPIS_MACE);
+                        output.accept(LAPIS_TOTEM);
+                        output.accept(ARCANE_WIND_CHARGE);
+                        output.accept(ARCANE_LAPIS_TART);
+                        output.accept(LAPIS_BONE);
                     })
                     .build()
     );
