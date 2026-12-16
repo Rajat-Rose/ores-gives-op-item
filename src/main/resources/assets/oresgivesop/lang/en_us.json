@@ -166,5 +166,26 @@
   "entity.oresgivesop.diamond_dog": "Diamond Dog",
   "entity.oresgivesop.diamond_stalker": "Diamond Stalker",
   "entity.oresgivesop.facet_warden": "Facet Warden",
-  "entity.oresgivesop.prism_colossus": "Prism Colossus"
+  "entity.oresgivesop.prism_colossus": "Prism Colossus",
+
+  "item.oresgivesop.quartz_helmet": "Quartz Helmet",
+  "item.oresgivesop.quartz_chestplate": "Quartz Chestplate",
+  "item.oresgivesop.quartz_leggings": "Quartz Leggings",
+  "item.oresgivesop.quartz_boots": "Quartz Boots",
+  "item.oresgivesop.quartz_sword": "Quartz Sword",
+  "item.oresgivesop.quartz_pickaxe": "Quartz Pickaxe",
+  "item.oresgivesop.quartz_axe": "Quartz Axe",
+  "item.oresgivesop.quartz_hoe": "Quartz Hoe",
+  "item.oresgivesop.quartz_shovel": "Quartz Shovel",
+  "item.oresgivesop.quartz_spear": "Quartz Spear",
+  "item.oresgivesop.quartz_shield": "Quartz Shield",
+  "item.oresgivesop.quartz_mace": "Quartz Mace",
+  "item.oresgivesop.quartz_totem": "Quartz Totem",
+  "item.oresgivesop.rift_wind_charge": "Rift Wind Charge",
+  "item.oresgivesop.quartz_soul_candy": "Quartz Soul Candy",
+  "item.oresgivesop.quartz_bone": "Quartz Bone",
+  "entity.oresgivesop.quartz_dog": "Quartz Dog",
+  "entity.oresgivesop.rift_lurker": "Rift Lurker",
+  "entity.oresgivesop.quartz_reaver": "Quartz Reaver",
+  "entity.oresgivesop.soul_wraith": "Soul Wraith"
 }
