@@ -105,6 +105,16 @@ public class ModEvents {
                     serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, target.getX(), target.getY() + 0.5, target.getZ(), 10));
                     serverLevel.sendParticles(ParticleTypes.ENCHANT, target.getX(), target.getY() + 1.0, target.getZ(), 22, 0.5, 0.5, 0.5, 0.08);
                 }
+            } else if (held.is(ModItems.EMERALD_SWORD) || held.is(ModItems.EMERALD_MACE) || held.is(ModItems.EMERALD_SPEAR)) {
+                if (entity instanceof LivingEntity target) {
+                    target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.EMERALD_MACE) ? 7.5f : 5.5f);
+                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 70, 1));
+                    if (player.getRandom().nextFloat() < 0.25f) {
+                        Block.popResource(serverLevel, target.blockPosition(), new ItemStack(Items.EMERALD));
+                    }
+                    serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, target.getX(), target.getY() + 0.5, target.getZ(), 8));
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + 1.0, target.getZ(), 18, 0.5, 0.5, 0.5, 0.05);
+                }
             }
             return InteractionResult.PASS;
         });
@@ -153,6 +163,11 @@ public class ModEvents {
             } else if (tool.is(ModItems.LAPIS_PICKAXE) || tool.is(ModItems.LAPIS_AXE) || tool.is(ModItems.LAPIS_SHOVEL) || tool.is(ModItems.LAPIS_HOE)) {
                 serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6));
                 serverLevel.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.04);
+            } else if (tool.is(ModItems.EMERALD_PICKAXE) || tool.is(ModItems.EMERALD_AXE) || tool.is(ModItems.EMERALD_SHOVEL) || tool.is(ModItems.EMERALD_HOE)) {
+                if (player.getRandom().nextFloat() < 0.15f) {
+                    Block.popResource(serverLevel, pos, new ItemStack(Items.EMERALD));
+                }
+                serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 5));
             }
         });
     }
@@ -203,6 +218,10 @@ public class ModEvents {
             } else if (stack.is(ModItems.ARCANE_LAPIS_TART)) {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
                 player.giveExperienceLevels(3);
+            } else if (stack.is(ModItems.EMERALD_BLESSING_FRUIT)) {
+                player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 20 * 60, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
@@ -344,6 +363,29 @@ public class ModEvents {
                 }
                 player.getCooldowns().addCooldown(stack, 20);
                 return InteractionResult.SUCCESS;
+            } else if (stack.is(ModItems.VERDANT_WIND_CHARGE)) {
+                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                    Vec3 look = player.getLookAngle();
+                    player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.8, 1.1, look.z * 1.8));
+                    player.hurtMarked = true;
+
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.0));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 push = living.position().subtract(player.position()).normalize().scale(2.1);
+                            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.75, push.z));
+                            living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
+                        }
+                    }
+
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 35, 1.4, 0.7, 1.4, 0.06);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.2f);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.getCooldowns().addCooldown(stack, 20);
+                return InteractionResult.SUCCESS;
             }
 
             return InteractionResult.PASS;
@@ -471,6 +513,24 @@ public class ModEvents {
                     serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, player.getX(), player.getY() + 1.0, player.getZ(), 35));
                     serverLevel.sendParticles(ParticleTypes.ENCHANT, player.getX(), player.getY() + 1.0, player.getZ(), 50, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.3f);
+                }
+                return false;
+            }
+
+            ItemStack emeraldTotem = findItemInInventory(player, ModItems.EMERALD_TOTEM);
+            if (!emeraldTotem.isEmpty()) {
+                emeraldTotem.shrink(1);
+                player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.8f));
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 20 * 60, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 25, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 35, 2));
+
+                Level level = player.level();
+                if (level instanceof ServerLevel serverLevel) {
+                    Block.popResource(serverLevel, player.blockPosition(), new ItemStack(Items.EMERALD, 2));
+                    serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 50, 2.0, 1.0, 2.0, 0.08);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.2f);
                 }
                 return false;
             }
