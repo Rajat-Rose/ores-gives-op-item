@@ -103,5 +103,26 @@
   "entity.oresgivesop.redstone_dog": "Redstone Dog",
   "entity.oresgivesop.overclock_charger": "Overclock Charger",
   "entity.oresgivesop.pulse_caster": "Pulse Caster",
-  "entity.oresgivesop.circuit_crawler": "Circuit Crawler"
+  "entity.oresgivesop.circuit_crawler": "Circuit Crawler",
+
+  "item.oresgivesop.lapis_helmet": "Lapis Helmet",
+  "item.oresgivesop.lapis_chestplate": "Lapis Chestplate",
+  "item.oresgivesop.lapis_leggings": "Lapis Leggings",
+  "item.oresgivesop.lapis_boots": "Lapis Boots",
+  "item.oresgivesop.lapis_sword": "Lapis Sword",
+  "item.oresgivesop.lapis_pickaxe": "Lapis Pickaxe",
+  "item.oresgivesop.lapis_axe": "Lapis Axe",
+  "item.oresgivesop.lapis_hoe": "Lapis Hoe",
+  "item.oresgivesop.lapis_shovel": "Lapis Shovel",
+  "item.oresgivesop.lapis_spear": "Lapis Spear",
+  "item.oresgivesop.lapis_shield": "Lapis Shield",
+  "item.oresgivesop.lapis_mace": "Lapis Mace",
+  "item.oresgivesop.lapis_totem": "Lapis Totem",
+  "item.oresgivesop.arcane_wind_charge": "Arcane Wind Charge",
+  "item.oresgivesop.arcane_lapis_tart": "Arcane Lapis Tart",
+  "item.oresgivesop.lapis_bone": "Lapis Bone",
+  "entity.oresgivesop.lapis_dog": "Lapis Dog",
+  "entity.oresgivesop.arcane_acolyte": "Arcane Acolyte",
+  "entity.oresgivesop.runic_stalker": "Runic Stalker",
+  "entity.oresgivesop.sapphire_guardian": "Sapphire Guardian"
 }
