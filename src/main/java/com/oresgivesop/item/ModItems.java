@@ -23,6 +23,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties IRONCLAD_BERRY_FOOD = new FoodProperties.Builder()
+            .nutrition(6)
+            .saturationModifier(0.85f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -65,6 +71,27 @@ public class ModItems {
             new Item(new Item.Properties().food(CHARGED_COPPER_APPLE_FOOD)));
     public static final Item COPPER_BONE = register("copper_bone", new Item(new Item.Properties()));
 
+    // Tier 3: Iron Ore
+    public static final Item IRON_HELMET = register("iron_helmet", new Item(new Item.Properties()));
+    public static final Item IRON_CHESTPLATE = register("iron_chestplate", new Item(new Item.Properties()));
+    public static final Item IRON_LEGGINGS = register("iron_leggings", new Item(new Item.Properties()));
+    public static final Item IRON_BOOTS = register("iron_boots", new Item(new Item.Properties()));
+
+    public static final Item IRON_SWORD = register("iron_sword", new Item(new Item.Properties()));
+    public static final Item IRON_PICKAXE = register("iron_pickaxe", new Item(new Item.Properties()));
+    public static final Item IRON_AXE = register("iron_axe", new Item(new Item.Properties()));
+    public static final Item IRON_HOE = register("iron_hoe", new Item(new Item.Properties()));
+    public static final Item IRON_SHOVEL = register("iron_shovel", new Item(new Item.Properties()));
+    public static final Item IRON_SPEAR = register("iron_spear", new Item(new Item.Properties()));
+    public static final Item IRON_SHIELD = register("iron_shield", new Item(new Item.Properties()));
+    public static final Item IRON_MACE = register("iron_mace", new Item(new Item.Properties()));
+    public static final Item IRON_TOTEM = register("iron_totem", new Item(new Item.Properties()));
+    public static final Item STEEL_WIND_CHARGE = register("steel_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item IRONCLAD_BERRY = register("ironclad_berry",
+            new Item(new Item.Properties().food(IRONCLAD_BERRY_FOOD)));
+    public static final Item IRON_BONE = register("iron_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -105,6 +132,23 @@ public class ModItems {
                         output.accept(STORM_WIND_CHARGE);
                         output.accept(CHARGED_COPPER_APPLE);
                         output.accept(COPPER_BONE);
+
+                        output.accept(IRON_HELMET);
+                        output.accept(IRON_CHESTPLATE);
+                        output.accept(IRON_LEGGINGS);
+                        output.accept(IRON_BOOTS);
+                        output.accept(IRON_SWORD);
+                        output.accept(IRON_PICKAXE);
+                        output.accept(IRON_AXE);
+                        output.accept(IRON_HOE);
+                        output.accept(IRON_SHOVEL);
+                        output.accept(IRON_SPEAR);
+                        output.accept(IRON_SHIELD);
+                        output.accept(IRON_MACE);
+                        output.accept(IRON_TOTEM);
+                        output.accept(STEEL_WIND_CHARGE);
+                        output.accept(IRONCLAD_BERRY);
+                        output.accept(IRON_BONE);
                     })
                     .build()
     );
