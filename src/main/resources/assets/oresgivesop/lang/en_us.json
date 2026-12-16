@@ -15,5 +15,7 @@
   "item.oresgivesop.coal_totem": "Coal Totem",
   "item.oresgivesop.coal_wind_charge": "Coal Wind Charge",
   "item.oresgivesop.smoked_coal_steak": "Smoked Coal Steak",
-  "item.oresgivesop.coal_bone": "Coal Bone"
+  "item.oresgivesop.coal_bone": "Coal Bone",
+  "entity.oresgivesop.coal_dog": "Coal Dog",
+  "entity.oresgivesop.ember_stalker": "Ember Stalker"
 }
