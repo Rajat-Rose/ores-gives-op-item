@@ -53,6 +53,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties BRILLIANT_DIAMOND_FRUIT_FOOD = new FoodProperties.Builder()
+            .nutrition(12)
+            .saturationModifier(1.1f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -200,6 +206,27 @@ public class ModItems {
             new Item(new Item.Properties().food(EMERALD_BLESSING_FRUIT_FOOD)));
     public static final Item EMERALD_BONE = register("emerald_bone", new Item(new Item.Properties()));
 
+    // Tier 8: Diamond Ore
+    public static final Item DIAMOND_HELMET = register("diamond_helmet", new Item(new Item.Properties()));
+    public static final Item DIAMOND_CHESTPLATE = register("diamond_chestplate", new Item(new Item.Properties()));
+    public static final Item DIAMOND_LEGGINGS = register("diamond_leggings", new Item(new Item.Properties()));
+    public static final Item DIAMOND_BOOTS = register("diamond_boots", new Item(new Item.Properties()));
+
+    public static final Item DIAMOND_SWORD = register("diamond_sword", new Item(new Item.Properties()));
+    public static final Item DIAMOND_PICKAXE = register("diamond_pickaxe", new Item(new Item.Properties()));
+    public static final Item DIAMOND_AXE = register("diamond_axe", new Item(new Item.Properties()));
+    public static final Item DIAMOND_HOE = register("diamond_hoe", new Item(new Item.Properties()));
+    public static final Item DIAMOND_SHOVEL = register("diamond_shovel", new Item(new Item.Properties()));
+    public static final Item DIAMOND_SPEAR = register("diamond_spear", new Item(new Item.Properties()));
+    public static final Item DIAMOND_SHIELD = register("diamond_shield", new Item(new Item.Properties()));
+    public static final Item DIAMOND_MACE = register("diamond_mace", new Item(new Item.Properties()));
+    public static final Item DIAMOND_TOTEM = register("diamond_totem", new Item(new Item.Properties()));
+    public static final Item DIAMOND_WIND_CHARGE = register("diamond_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item BRILLIANT_DIAMOND_FRUIT = register("brilliant_diamond_fruit",
+            new Item(new Item.Properties().food(BRILLIANT_DIAMOND_FRUIT_FOOD)));
+    public static final Item DIAMOND_BONE = register("diamond_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -325,6 +352,23 @@ public class ModItems {
                         output.accept(VERDANT_WIND_CHARGE);
                         output.accept(EMERALD_BLESSING_FRUIT);
                         output.accept(EMERALD_BONE);
+
+                        output.accept(DIAMOND_HELMET);
+                        output.accept(DIAMOND_CHESTPLATE);
+                        output.accept(DIAMOND_LEGGINGS);
+                        output.accept(DIAMOND_BOOTS);
+                        output.accept(DIAMOND_SWORD);
+                        output.accept(DIAMOND_PICKAXE);
+                        output.accept(DIAMOND_AXE);
+                        output.accept(DIAMOND_HOE);
+                        output.accept(DIAMOND_SHOVEL);
+                        output.accept(DIAMOND_SPEAR);
+                        output.accept(DIAMOND_SHIELD);
+                        output.accept(DIAMOND_MACE);
+                        output.accept(DIAMOND_TOTEM);
+                        output.accept(DIAMOND_WIND_CHARGE);
+                        output.accept(BRILLIANT_DIAMOND_FRUIT);
+                        output.accept(DIAMOND_BONE);
                     })
                     .build()
     );
