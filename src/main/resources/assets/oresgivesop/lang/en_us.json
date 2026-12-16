@@ -61,5 +61,26 @@
   "entity.oresgivesop.iron_dog": "Iron Dog",
   "entity.oresgivesop.rivet_bruiser": "Rivet Bruiser",
   "entity.oresgivesop.scrap_runner": "Scrap Runner",
-  "entity.oresgivesop.anvil_warden": "Anvil Warden"
+  "entity.oresgivesop.anvil_warden": "Anvil Warden",
+
+  "item.oresgivesop.gold_helmet": "Gold Helmet",
+  "item.oresgivesop.gold_chestplate": "Gold Chestplate",
+  "item.oresgivesop.gold_leggings": "Gold Leggings",
+  "item.oresgivesop.gold_boots": "Gold Boots",
+  "item.oresgivesop.gold_sword": "Gold Sword",
+  "item.oresgivesop.gold_pickaxe": "Gold Pickaxe",
+  "item.oresgivesop.gold_axe": "Gold Axe",
+  "item.oresgivesop.gold_hoe": "Gold Hoe",
+  "item.oresgivesop.gold_shovel": "Gold Shovel",
+  "item.oresgivesop.gold_spear": "Gold Spear",
+  "item.oresgivesop.gold_shield": "Gold Shield",
+  "item.oresgivesop.gold_mace": "Gold Mace",
+  "item.oresgivesop.gold_totem": "Gold Totem",
+  "item.oresgivesop.gilded_wind_charge": "Gilded Wind Charge",
+  "item.oresgivesop.gilded_honey_bread": "Gilded Honey Bread",
+  "item.oresgivesop.gold_bone": "Gold Bone",
+  "entity.oresgivesop.gold_dog": "Gold Dog",
+  "entity.oresgivesop.gilded_thief": "Gilded Thief",
+  "entity.oresgivesop.avarice_knight": "Avarice Knight",
+  "entity.oresgivesop.midas_phantom": "Midas Phantom"
 }
