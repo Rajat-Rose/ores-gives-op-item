@@ -137,6 +137,38 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<RedstoneDogEntity> REDSTONE_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "redstone_dog"),
+            EntityType.Builder.of(RedstoneDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 0.85f)
+                    .build(null)
+    );
+
+    public static final EntityType<OverclockChargerEntity> OVERCLOCK_CHARGER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "overclock_charger"),
+            EntityType.Builder.of(OverclockChargerEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<PulseCasterEntity> PULSE_CASTER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "pulse_caster"),
+            EntityType.Builder.of(PulseCasterEntity::new, MobCategory.MONSTER)
+                    .sized(0.6f, 1.95f)
+                    .build(null)
+    );
+
+    public static final EntityType<CircuitCrawlerEntity> CIRCUIT_CRAWLER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "circuit_crawler"),
+            EntityType.Builder.of(CircuitCrawlerEntity::new, MobCategory.MONSTER)
+                    .sized(0.55f, 1.5f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
@@ -157,6 +189,11 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(GILDED_THIEF, GildedThiefEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(AVARICE_KNIGHT, AvariceKnightEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(MIDAS_PHANTOM, MidasPhantomEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(REDSTONE_DOG, RedstoneDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(OVERCLOCK_CHARGER, OverclockChargerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(PULSE_CASTER, PulseCasterEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(CIRCUIT_CRAWLER, CircuitCrawlerEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
