@@ -1,6 +1,7 @@
 package com.oresgivesop;
 
 import com.oresgivesop.entity.ModEntities;
+import com.oresgivesop.event.ArmorPassiveEvents;
 import com.oresgivesop.event.ModEvents;
 import com.oresgivesop.item.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -16,6 +17,7 @@ public class OresGivesOpMod implements ModInitializer {
         ModItems.registerModItems();
         ModEntities.registerEntities();
         ModEvents.registerEvents();
+        ArmorPassiveEvents.register();
         LOGGER.info("Ores Gives OP Item initialized!");
     }
 }
