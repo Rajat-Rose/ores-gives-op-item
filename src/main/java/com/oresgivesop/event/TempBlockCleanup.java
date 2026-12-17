@@ -11,8 +11,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -40,26 +41,32 @@ public class TempBlockCleanup {
             if (TRACKED.isEmpty()) {
                 return;
             }
-            Iterator> it = TRACKED.entrySet().iterator();
-            while (it.hasNext()) {
-                Map.Entry<Long, TrackedBlock> entry = it.next();
-                TrackedBlock tb = entry.getValue();
-                if (worldTick >= tb.expireTick) {
-                    ServerLevel level = server.getLevel(tb.dimensionKey);
-                    if (level != null) {
-                        BlockPos pos = BlockPos.of(entry.getKey());
-                        if (level.getBlockState(pos).is(Blocks.SMOOTH_BASALT)) {
-                            level.setBlockAndUpdate(pos, tb.originalState);
-                        }
-                    }
-                    it.remove();
+            List<Long> expiredKeys = new ArrayList<>();
+            for (Long key : TRACKED.keySet()) {
+                TrackedBlock tb = TRACKED.get(key);
+                if (tb != null && worldTick >= tb.expireTick) {
+                    restoreIfMatches(server, key, tb);
+                    expiredKeys.add(key);
                 }
+            }
+            for (Long key : expiredKeys) {
+                TRACKED.remove(key);
             }
         });
 
         ServerPlayConnectionEvents.DISCONNECT.register((handler, server) -> {
             cleanupForPlayer(server, handler.player.getUUID());
         });
+    }
+
+    private static void restoreIfMatches(MinecraftServer server, long key, TrackedBlock tb) {
+        ServerLevel level = server.getLevel(tb.dimensionKey);
+        if (level != null) {
+            BlockPos pos = BlockPos.of(key);
+            if (level.getBlockState(pos).is(Blocks.SMOOTH_BASALT)) {
+                level.setBlockAndUpdate(pos, tb.originalState);
+            }
+        }
     }
 
     public static void placeTempBasalt(ServerLevel level, UUID ownerId, BlockPos pos, int durationTicks) {
@@ -87,20 +94,16 @@ public class TempBlockCleanup {
         if (playerId == null || TRACKED.isEmpty()) {
             return;
         }
-        Iterator> it = TRACKED.entrySet().iterator();
-        while (it.hasNext()) {
-            Map.Entry<Long, TrackedBlock> entry = it.next();
-            TrackedBlock tb = entry.getValue();
-            if (playerId.equals(tb.ownerId)) {
-                ServerLevel level = server.getLevel(tb.dimensionKey);
-                if (level != null) {
-                    BlockPos pos = BlockPos.of(entry.getKey());
-                    if (level.getBlockState(pos).is(Blocks.SMOOTH_BASALT)) {
-                        level.setBlockAndUpdate(pos, tb.originalState);
-                    }
-                }
-                it.remove();
+        List<Long> toRemove = new ArrayList<>();
+        for (Long key : TRACKED.keySet()) {
+            TrackedBlock tb = TRACKED.get(key);
+            if (tb != null && playerId.equals(tb.ownerId)) {
+                restoreIfMatches(server, key, tb);
+                toRemove.add(key);
             }
+        }
+        for (Long key : toRemove) {
+            TRACKED.remove(key);
         }
     }
 }
