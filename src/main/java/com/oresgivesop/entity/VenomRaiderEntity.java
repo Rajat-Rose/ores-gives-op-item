@@ -17,16 +17,17 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class EmeraldZealotEntity extends Zombie {
+public class VenomRaiderEntity extends Zombie {
+
     private final ServerBossEvent bossEvent = new ServerBossEvent(
-            Component.translatable("entity.oresgivesop.emerald_zealot"),
+            Component.translatable("entity.oresgivesop.venom_raider"),
             BossEvent.BossBarColor.GREEN,
             BossEvent.BossBarOverlay.PROGRESS
     );
 
-    public EmeraldZealotEntity(EntityType<? extends Zombie> entityType, Level level) {
+    public VenomRaiderEntity(EntityType<? extends Zombie> entityType, Level level) {
         super(entityType, level);
-        this.setCustomName(Component.translatable("entity.oresgivesop.emerald_zealot"));
+        this.setCustomName(Component.translatable("entity.oresgivesop.venom_raider"));
         this.setCustomNameVisible(true);
     }
 
@@ -41,22 +42,40 @@ public class EmeraldZealotEntity extends Zombie {
     @Override
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
+
         if (hurt && target instanceof LivingEntity living) {
             living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
         }
+
         return hurt;
     }
 
     @Override
     public void tick() {
         super.tick();
+
         if (!this.level().isClientSide() && this.level() instanceof ServerLevel serverLevel) {
-            this.bossEvent.setProgress(Math.max(0.0f, Math.min(1.0f, this.getHealth() / this.getMaxHealth())));
-            if (this.tickCount % 50 == 0 && this.getTarget() != null && this.getTarget().isAlive()) {
+            this.bossEvent.setProgress(
+                    Math.max(0.0f, Math.min(1.0f, this.getHealth() / this.getMaxHealth()))
+            );
+
+            if (this.tickCount % 50 == 0
+                    && this.getTarget() != null
+                    && this.getTarget().isAlive()) {
+
                 Vec3 dir = this.getTarget().position().subtract(this.position()).normalize();
-                this.setDeltaMovement(this.getDeltaMovement().add(dir.x * 1.0, 0.25, dir.z * 1.0));
+
+                this.setDeltaMovement(
+                        this.getDeltaMovement().add(dir.x * 1.0, 0.25, dir.z * 1.0)
+                );
+
                 this.hurtMarked = true;
-                serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, this.getX(), this.getY() + 1.0, this.getZ(), 14, 0.4, 0.4, 0.4, 0.05);
+
+                serverLevel.sendParticles(
+                        ParticleTypes.HAPPY_VILLAGER,
+                        this.getX(), this.getY() + 1.0, this.getZ(),
+                        14, 0.4, 0.4, 0.4, 0.05
+                );
             }
         }
     }
