@@ -123,6 +123,18 @@ public class ModEvents {
                     target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.45, push.z));
                     serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1.0, target.getZ(), 24, 0.5, 0.5, 0.5, 0.12);
                 }
+            } else if (held.is(ModItems.DEBRIS_SWORD) || held.is(ModItems.DEBRIS_MACE) || held.is(ModItems.DEBRIS_SPEAR)) {
+                if (entity instanceof LivingEntity target) {
+                    float damage = held.is(ModItems.DEBRIS_MACE) ? 12.0f : held.is(ModItems.DEBRIS_SPEAR) ? 9.0f : 10.0f;
+                    target.hurt(serverLevel.damageSources().playerAttack(player), damage);
+                    target.setRemainingFireTicks(20 * 12);
+                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 8, 2));
+                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 6, 2));
+                    Vec3 infernalPush = target.position().subtract(player.position()).normalize().scale(2.4);
+                    target.setDeltaMovement(target.getDeltaMovement().add(infernalPush.x, 0.85, infernalPush.z));
+                    serverLevel.sendParticles(ParticleTypes.LAVA, target.getX(), target.getY() + 0.8, target.getZ(), 12, 0.35, 0.35, 0.35, 0.02);
+                    serverLevel.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 1.0, target.getZ(), 30, 0.5, 0.6, 0.5, 0.08);
+                }
             } else if (held.is(ModItems.QUARTZ_SWORD) || held.is(ModItems.QUARTZ_MACE) || held.is(ModItems.QUARTZ_SPEAR)) {
                 if (entity instanceof LivingEntity target) {
                     target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.QUARTZ_MACE) ? 8.5f : 6.0f);
@@ -187,6 +199,23 @@ public class ModEvents {
             } else if (tool.is(ModItems.DIAMOND_PICKAXE) || tool.is(ModItems.DIAMOND_AXE) || tool.is(ModItems.DIAMOND_SHOVEL) || tool.is(ModItems.DIAMOND_HOE)) {
                 serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8));
                 serverLevel.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.06);
+            } else if (tool.is(ModItems.DEBRIS_PICKAXE) || tool.is(ModItems.DEBRIS_AXE) || tool.is(ModItems.DEBRIS_SHOVEL) || tool.is(ModItems.DEBRIS_HOE)) {
+                if (!miningArea && (tool.is(ModItems.DEBRIS_PICKAXE) || tool.is(ModItems.DEBRIS_AXE) || tool.is(ModItems.DEBRIS_HOE)
+                        || (tool.is(ModItems.DEBRIS_SHOVEL) && isSoftBlock(block)))) {
+                    breakArea(serverLevel, player, pos, 1, tool);
+                }
+                ItemStack smelted = getInfernalSmeltedDrop(block);
+                if (!smelted.isEmpty()) {
+                    Block.popResource(serverLevel, pos, smelted);
+                } else if (tool.is(ModItems.DEBRIS_AXE) && isLogBlock(block)) {
+                    Block.popResource(serverLevel, pos, new ItemStack(Items.CHARCOAL, 2));
+                } else if (tool.is(ModItems.DEBRIS_SHOVEL) && (block == Blocks.SAND || block == Blocks.RED_SAND)) {
+                    Block.popResource(serverLevel, pos, new ItemStack(Items.GLASS));
+                }
+                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 30, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 20, 1));
+                serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 15));
+                serverLevel.sendParticles(ParticleTypes.FLAME, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 18, 0.4, 0.4, 0.4, 0.06);
             } else if (tool.is(ModItems.QUARTZ_PICKAXE) || tool.is(ModItems.QUARTZ_AXE) || tool.is(ModItems.QUARTZ_SHOVEL) || tool.is(ModItems.QUARTZ_HOE)) {
                 player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 10, 1));
                 serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 7));
@@ -239,7 +268,7 @@ public class ModEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 45, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
             } else if (stack.is(ModItems.ARCANE_LAPIS_TART)) {
-                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
+                                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
                 player.giveExperienceLevels(3);
             } else if (stack.is(ModItems.EMERALD_BLESSING_FRUIT)) {
                 player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 20 * 60, 2));
@@ -253,6 +282,13 @@ public class ModEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20 * 45, 0));
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 45, 0));
+            } else if (stack.is(ModItems.MAGMA_CORE_AMBROSIA)) {
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 60, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 60, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 90, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 60, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 60, 3));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
@@ -463,13 +499,37 @@ public class ModEvents {
                 }
                 player.getCooldowns().addCooldown(stack, 20);
                 return InteractionResult.SUCCESS;
+            } else if (stack.is(ModItems.INFERNAL_WIND_CHARGE)) {
+                if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
+                    Vec3 look = player.getLookAngle();
+                    player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.5, 1.45, look.z * 2.5));
+                    player.hurtMarked = true;
+
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(8.0));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 push = living.position().subtract(player.position()).normalize().scale(3.0);
+                            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 1.0, push.z));
+                            living.setRemainingFireTicks(20 * 10);
+                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 4, 1));
+                        }
+                    }
+
+                    serverLevel.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 70, 2.0, 1.0, 2.0, 0.12);
+                    serverLevel.sendParticles(ParticleTypes.LAVA, player.getX(), player.getY() + 0.5, player.getZ(), 25, 1.8, 0.8, 1.8, 0.03);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.5f, 0.75f);
+                }
+                if (!player.isCreative()) {
+                    stack.shrink(1);
+                }
+                player.getCooldowns().addCooldown(stack, 30);
+                return InteractionResult.SUCCESS;
             }
 
             return InteractionResult.PASS;
         });
     }
-
-    private static void registerDeathSaveEvents() {
+        private static void registerDeathSaveEvents() {
         ServerLivingEntityEvents.ALLOW_DEATH.register((entity, damageSource, damageAmount) -> {
             if (!(entity instanceof ServerPlayer player)) {
                 return true;
@@ -629,6 +689,33 @@ public class ModEvents {
                 return false;
             }
 
+            ItemStack debrisTotem = findItemInInventory(player, ModItems.DEBRIS_TOTEM);
+            if (!debrisTotem.isEmpty()) {
+                debrisTotem.shrink(1);
+                player.setHealth(Math.max(1.0f, player.getMaxHealth()));
+                player.removeAllEffects();
+                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 45, 3));
+                player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 35, 3));
+                player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 60, 4));
+                player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 90, 0));
+
+                Level level = player.level();
+                if (level instanceof ServerLevel serverLevel) {
+                    List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(9.0));
+                    for (Entity e : nearby) {
+                        if (e instanceof LivingEntity living) {
+                            Vec3 infernalBlast = living.position().subtract(player.position()).normalize().scale(3.2);
+                            living.setDeltaMovement(living.getDeltaMovement().add(infernalBlast.x, 1.1, infernalBlast.z));
+                            living.setRemainingFireTicks(20 * 12);
+                        }
+                    }
+                    serverLevel.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 90, 2.5, 1.3, 2.5, 0.14);
+                    serverLevel.sendParticles(ParticleTypes.LAVA, player.getX(), player.getY() + 0.8, player.getZ(), 35, 2.0, 1.0, 2.0, 0.03);
+                    serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.5f, 0.7f);
+                }
+                return false;
+            }
+
             ItemStack quartzTotem = findItemInInventory(player, ModItems.QUARTZ_TOTEM);
             if (!quartzTotem.isEmpty()) {
                 quartzTotem.shrink(1);
@@ -672,6 +759,13 @@ public class ModEvents {
             return new ItemStack(Items.COPPER_INGOT);
         }
         return ItemStack.EMPTY;
+    }
+
+    private static ItemStack getInfernalSmeltedDrop(Block block) {
+        if (block == Blocks.ANCIENT_DEBRIS) {
+            return new ItemStack(Items.NETHERITE_SCRAP);
+        }
+        return getSmeltedOreDrop(block);
     }
 
     private static ItemStack getBonusOreDrop(Block block) {
