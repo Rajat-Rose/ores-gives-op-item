@@ -3,7 +3,6 @@ package com.oresgivesop.entity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.Entity;
@@ -15,16 +14,17 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class FacetWardenEntity extends Zombie {
+public class DiamondColossusEntity extends Zombie {
+
     private final ServerBossEvent bossEvent = new ServerBossEvent(
-            Component.translatable("entity.oresgivesop.facet_warden"),
+            Component.translatable("entity.oresgivesop.diamond_colossus"),
             BossEvent.BossBarColor.BLUE,
             BossEvent.BossBarOverlay.PROGRESS
     );
 
-    public FacetWardenEntity(EntityType<? extends Zombie> entityType, Level level) {
+    public DiamondColossusEntity(EntityType<? extends Zombie> entityType, Level level) {
         super(entityType, level);
-        this.setCustomName(Component.translatable("entity.oresgivesop.facet_warden"));
+        this.setCustomName(Component.translatable("entity.oresgivesop.diamond_colossus"));
         this.setCustomNameVisible(true);
     }
 
@@ -41,19 +41,32 @@ public class FacetWardenEntity extends Zombie {
     @Override
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
+
         if (hurt && target instanceof LivingEntity living) {
             Vec3 push = living.position().subtract(this.position()).normalize().scale(1.6);
-            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.45, push.z));
-            serverLevel.sendParticles(ParticleTypes.CRIT, living.getX(), living.getY() + 0.9, living.getZ(), 16, 0.4, 0.4, 0.4, 0.12);
+
+            living.setDeltaMovement(
+                    living.getDeltaMovement().add(push.x, 0.45, push.z)
+            );
+
+            serverLevel.sendParticles(
+                    ParticleTypes.CRIT,
+                    living.getX(), living.getY() + 0.9, living.getZ(),
+                    16, 0.4, 0.4, 0.4, 0.12
+            );
         }
+
         return hurt;
     }
 
     @Override
     public void tick() {
         super.tick();
+
         if (!this.level().isClientSide()) {
-            this.bossEvent.setProgress(Math.max(0.0f, Math.min(1.0f, this.getHealth() / this.getMaxHealth())));
+            this.bossEvent.setProgress(
+                    Math.max(0.0f, Math.min(1.0f, this.getHealth() / this.getMaxHealth()))
+            );
         }
     }
 
