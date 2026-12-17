@@ -10,6 +10,7 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -74,8 +75,8 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
-    private static Item wearableArmor(String name, ArmorMaterial material, ArmorType slotType, int durability) {
-        return register(name, new Item(new Item.Properties().humanoidArmor(material, slotType).durability(durability)));
+        private static Item wearableArmor(String name, ArmorMaterial material, ArmorType slotType, int durability) {
+        return register(name, new ArmorItem(material, slotType, new Item.Properties().durability(durability)));
     }
 
     // Tier 1: Coal Ore (Wearable Armor)
