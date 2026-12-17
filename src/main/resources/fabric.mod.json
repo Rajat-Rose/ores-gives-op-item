@@ -12,6 +12,9 @@
   "entrypoints": {
     "main": [
       "com.oresgivesop.OresGivesOpMod"
+    ],
+    "client": [
+      "com.oresgivesop.OresGivesOpClient"
     ]
   },
   "depends": {
