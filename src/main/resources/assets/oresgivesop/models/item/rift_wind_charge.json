@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "oresgivesop:item/rift_wind_charge"
+  }
+}
