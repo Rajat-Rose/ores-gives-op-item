@@ -2,18 +2,16 @@ package com.oresgivesop.event;
 
 import com.oresgivesop.item.ModItems;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 
 public class ArmorPassiveEvents {
+    private static final int TEMP_BASALT_DURATION_TICKS = 100;
+
     public static void register() {
         ServerTickEvents.END_SERVER_TICK.register(server -> {
             for (ServerPlayer player : server.getPlayerList().getPlayers()) {
@@ -43,7 +41,7 @@ public class ArmorPassiveEvents {
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 4, 0, true, false));
         }
         if (feet.is(ModItems.COAL_BOOTS)) {
-            placeTempBasaltStep(level, player.blockPosition().below());
+            TempBlockCleanup.placeTempBasalt(level, player.getUUID(), player.blockPosition().below(), TEMP_BASALT_DURATION_TICKS);
         }
 
         // Tier 2: Copper
@@ -131,15 +129,7 @@ public class ArmorPassiveEvents {
                 player.setDeltaMovement(player.getDeltaMovement().x, -1.1, player.getDeltaMovement().z);
                 player.hurtMarked = true;
             }
-            placeTempBasaltStep(level, player.blockPosition().below());
-        }
-    }
-
-    private static void placeTempBasaltStep(ServerLevel level, BlockPos below) {
-        BlockState belowState = level.getBlockState(below);
-        if (belowState.is(Blocks.LAVA) || belowState.is(Blocks.MAGMA_BLOCK)) {
-            level.setBlockAndUpdate(below, Blocks.SMOOTH_BASALT.defaultBlockState());
-            level.sendParticles(ParticleTypes.FLAME, below.getX() + 0.5, below.getY() + 1.05, below.getZ() + 0.5, 4, 0.25, 0.05, 0.25, 0.01);
+            TempBlockCleanup.placeTempBasalt(level, player.getUUID(), player.blockPosition().below(), TEMP_BASALT_DURATION_TICKS);
         }
     }
 }
