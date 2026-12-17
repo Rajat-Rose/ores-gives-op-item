@@ -65,6 +65,12 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
+    public static final FoodProperties MAGMA_CORE_AMBROSIA_FOOD = new FoodProperties.Builder()
+            .nutrition(14)
+            .saturationModifier(1.2f)
+            .alwaysEdible()
+            .build();
+
     // Tier 1: Coal Ore
     public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
     public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
@@ -254,6 +260,27 @@ public class ModItems {
             new Item(new Item.Properties().food(QUARTZ_SOUL_CANDY_FOOD)));
     public static final Item QUARTZ_BONE = register("quartz_bone", new Item(new Item.Properties()));
 
+    // Tier 10: Ancient Debris (Infernal God Tier)
+    public static final Item DEBRIS_HELMET = register("debris_helmet", new Item(new Item.Properties()));
+    public static final Item DEBRIS_CHESTPLATE = register("debris_chestplate", new Item(new Item.Properties()));
+    public static final Item DEBRIS_LEGGINGS = register("debris_leggings", new Item(new Item.Properties()));
+    public static final Item DEBRIS_BOOTS = register("debris_boots", new Item(new Item.Properties()));
+
+    public static final Item DEBRIS_SWORD = register("debris_sword", new Item(new Item.Properties()));
+    public static final Item DEBRIS_PICKAXE = register("debris_pickaxe", new Item(new Item.Properties()));
+    public static final Item DEBRIS_AXE = register("debris_axe", new Item(new Item.Properties()));
+    public static final Item DEBRIS_HOE = register("debris_hoe", new Item(new Item.Properties()));
+    public static final Item DEBRIS_SHOVEL = register("debris_shovel", new Item(new Item.Properties()));
+    public static final Item DEBRIS_SPEAR = register("debris_spear", new Item(new Item.Properties()));
+    public static final Item DEBRIS_SHIELD = register("debris_shield", new Item(new Item.Properties()));
+    public static final Item DEBRIS_MACE = register("debris_mace", new Item(new Item.Properties()));
+    public static final Item DEBRIS_TOTEM = register("debris_totem", new Item(new Item.Properties()));
+    public static final Item INFERNAL_WIND_CHARGE = register("infernal_wind_charge", new Item(new Item.Properties()));
+
+    public static final Item MAGMA_CORE_AMBROSIA = register("magma_core_ambrosia",
+            new Item(new Item.Properties().food(MAGMA_CORE_AMBROSIA_FOOD)));
+    public static final Item DEBRIS_BONE = register("debris_bone", new Item(new Item.Properties()));
+
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
@@ -413,6 +440,23 @@ public class ModItems {
                         output.accept(RIFT_WIND_CHARGE);
                         output.accept(QUARTZ_SOUL_CANDY);
                         output.accept(QUARTZ_BONE);
+
+                        output.accept(DEBRIS_HELMET);
+                        output.accept(DEBRIS_CHESTPLATE);
+                        output.accept(DEBRIS_LEGGINGS);
+                        output.accept(DEBRIS_BOOTS);
+                        output.accept(DEBRIS_SWORD);
+                        output.accept(DEBRIS_PICKAXE);
+                        output.accept(DEBRIS_AXE);
+                        output.accept(DEBRIS_HOE);
+                        output.accept(DEBRIS_SHOVEL);
+                        output.accept(DEBRIS_SPEAR);
+                        output.accept(DEBRIS_SHIELD);
+                        output.accept(DEBRIS_MACE);
+                        output.accept(DEBRIS_TOTEM);
+                        output.accept(INFERNAL_WIND_CHARGE);
+                        output.accept(MAGMA_CORE_AMBROSIA);
+                        output.accept(DEBRIS_BONE);
                     })
                     .build()
     );
