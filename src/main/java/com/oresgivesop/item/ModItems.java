@@ -10,6 +10,9 @@ import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorMaterials;
+import net.minecraft.world.item.equipment.ArmorType;
 
 public class ModItems {
     public static final FoodProperties SMOKED_COAL_STEAK_FOOD = new FoodProperties.Builder()
@@ -71,11 +74,15 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
-    // Tier 1: Coal Ore
-    public static final Item COAL_HELMET = register("coal_helmet", new Item(new Item.Properties()));
-    public static final Item COAL_CHESTPLATE = register("coal_chestplate", new Item(new Item.Properties()));
-    public static final Item COAL_LEGGINGS = register("coal_leggings", new Item(new Item.Properties()));
-    public static final Item COAL_BOOTS = register("coal_boots", new Item(new Item.Properties()));
+    private static Item wearableArmor(String name, ArmorMaterial material, ArmorType slotType, int durability) {
+        return register(name, new Item(new Item.Properties().humanoidArmor(material, slotType).durability(durability)));
+    }
+
+    // Tier 1: Coal Ore (Wearable Armor)
+    public static final Item COAL_HELMET = wearableArmor("coal_helmet", ArmorMaterials.LEATHER, ArmorType.HELMET, 120);
+    public static final Item COAL_CHESTPLATE = wearableArmor("coal_chestplate", ArmorMaterials.LEATHER, ArmorType.CHESTPLATE, 170);
+    public static final Item COAL_LEGGINGS = wearableArmor("coal_leggings", ArmorMaterials.LEATHER, ArmorType.LEGGINGS, 160);
+    public static final Item COAL_BOOTS = wearableArmor("coal_boots", ArmorMaterials.LEATHER, ArmorType.BOOTS, 135);
 
     public static final Item COAL_SWORD = register("coal_sword", new Item(new Item.Properties()));
     public static final Item COAL_PICKAXE = register("coal_pickaxe", new Item(new Item.Properties()));
@@ -92,11 +99,11 @@ public class ModItems {
             new Item(new Item.Properties().food(SMOKED_COAL_STEAK_FOOD)));
     public static final Item COAL_BONE = register("coal_bone", new Item(new Item.Properties()));
 
-    // Tier 2: Copper Ore
-    public static final Item COPPER_HELMET = register("copper_helmet", new Item(new Item.Properties()));
-    public static final Item COPPER_CHESTPLATE = register("copper_chestplate", new Item(new Item.Properties()));
-    public static final Item COPPER_LEGGINGS = register("copper_leggings", new Item(new Item.Properties()));
-    public static final Item COPPER_BOOTS = register("copper_boots", new Item(new Item.Properties()));
+    // Tier 2: Copper Ore (Wearable Armor)
+    public static final Item COPPER_HELMET = wearableArmor("copper_helmet", ArmorMaterials.CHAINMAIL, ArmorType.HELMET, 165);
+    public static final Item COPPER_CHESTPLATE = wearableArmor("copper_chestplate", ArmorMaterials.CHAINMAIL, ArmorType.CHESTPLATE, 240);
+    public static final Item COPPER_LEGGINGS = wearableArmor("copper_leggings", ArmorMaterials.CHAINMAIL, ArmorType.LEGGINGS, 225);
+    public static final Item COPPER_BOOTS = wearableArmor("copper_boots", ArmorMaterials.CHAINMAIL, ArmorType.BOOTS, 195);
 
     public static final Item COPPER_SWORD = register("copper_sword", new Item(new Item.Properties()));
     public static final Item COPPER_PICKAXE = register("copper_pickaxe", new Item(new Item.Properties()));
@@ -113,11 +120,11 @@ public class ModItems {
             new Item(new Item.Properties().food(CHARGED_COPPER_APPLE_FOOD)));
     public static final Item COPPER_BONE = register("copper_bone", new Item(new Item.Properties()));
 
-    // Tier 3: Iron Ore
-    public static final Item IRON_HELMET = register("iron_helmet", new Item(new Item.Properties()));
-    public static final Item IRON_CHESTPLATE = register("iron_chestplate", new Item(new Item.Properties()));
-    public static final Item IRON_LEGGINGS = register("iron_leggings", new Item(new Item.Properties()));
-    public static final Item IRON_BOOTS = register("iron_boots", new Item(new Item.Properties()));
+    // Tier 3: Iron Ore (Wearable Armor)
+    public static final Item IRON_HELMET = wearableArmor("iron_helmet", ArmorMaterials.IRON, ArmorType.HELMET, 220);
+    public static final Item IRON_CHESTPLATE = wearableArmor("iron_chestplate", ArmorMaterials.IRON, ArmorType.CHESTPLATE, 320);
+    public static final Item IRON_LEGGINGS = wearableArmor("iron_leggings", ArmorMaterials.IRON, ArmorType.LEGGINGS, 300);
+    public static final Item IRON_BOOTS = wearableArmor("iron_boots", ArmorMaterials.IRON, ArmorType.BOOTS, 260);
 
     public static final Item IRON_SWORD = register("iron_sword", new Item(new Item.Properties()));
     public static final Item IRON_PICKAXE = register("iron_pickaxe", new Item(new Item.Properties()));
@@ -134,11 +141,11 @@ public class ModItems {
             new Item(new Item.Properties().food(IRONCLAD_BERRY_FOOD)));
     public static final Item IRON_BONE = register("iron_bone", new Item(new Item.Properties()));
 
-    // Tier 4: Gold Ore
-    public static final Item GOLD_HELMET = register("gold_helmet", new Item(new Item.Properties()));
-    public static final Item GOLD_CHESTPLATE = register("gold_chestplate", new Item(new Item.Properties()));
-    public static final Item GOLD_LEGGINGS = register("gold_leggings", new Item(new Item.Properties()));
-    public static final Item GOLD_BOOTS = register("gold_boots", new Item(new Item.Properties()));
+    // Tier 4: Gold Ore (Wearable Armor)
+    public static final Item GOLD_HELMET = wearableArmor("gold_helmet", ArmorMaterials.GOLD, ArmorType.HELMET, 140);
+    public static final Item GOLD_CHESTPLATE = wearableArmor("gold_chestplate", ArmorMaterials.GOLD, ArmorType.CHESTPLATE, 200);
+    public static final Item GOLD_LEGGINGS = wearableArmor("gold_leggings", ArmorMaterials.GOLD, ArmorType.LEGGINGS, 185);
+    public static final Item GOLD_BOOTS = wearableArmor("gold_boots", ArmorMaterials.GOLD, ArmorType.BOOTS, 160);
 
     public static final Item GOLD_SWORD = register("gold_sword", new Item(new Item.Properties()));
     public static final Item GOLD_PICKAXE = register("gold_pickaxe", new Item(new Item.Properties()));
@@ -155,11 +162,11 @@ public class ModItems {
             new Item(new Item.Properties().food(GILDED_HONEY_BREAD_FOOD)));
     public static final Item GOLD_BONE = register("gold_bone", new Item(new Item.Properties()));
 
-    // Tier 5: Redstone Ore
-    public static final Item REDSTONE_HELMET = register("redstone_helmet", new Item(new Item.Properties()));
-    public static final Item REDSTONE_CHESTPLATE = register("redstone_chestplate", new Item(new Item.Properties()));
-    public static final Item REDSTONE_LEGGINGS = register("redstone_leggings", new Item(new Item.Properties()));
-    public static final Item REDSTONE_BOOTS = register("redstone_boots", new Item(new Item.Properties()));
+    // Tier 5: Redstone Ore (Wearable Armor)
+    public static final Item REDSTONE_HELMET = wearableArmor("redstone_helmet", ArmorMaterials.IRON, ArmorType.HELMET, 240);
+    public static final Item REDSTONE_CHESTPLATE = wearableArmor("redstone_chestplate", ArmorMaterials.IRON, ArmorType.CHESTPLATE, 350);
+    public static final Item REDSTONE_LEGGINGS = wearableArmor("redstone_leggings", ArmorMaterials.IRON, ArmorType.LEGGINGS, 325);
+    public static final Item REDSTONE_BOOTS = wearableArmor("redstone_boots", ArmorMaterials.IRON, ArmorType.BOOTS, 285);
 
     public static final Item REDSTONE_SWORD = register("redstone_sword", new Item(new Item.Properties()));
     public static final Item REDSTONE_PICKAXE = register("redstone_pickaxe", new Item(new Item.Properties()));
