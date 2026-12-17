@@ -3,7 +3,6 @@ package com.oresgivesop.entity;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -17,16 +16,17 @@ import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
-public class JadeRavagerEntity extends Zombie {
+public class ShardSpitterEntity extends Zombie {
+
     private final ServerBossEvent bossEvent = new ServerBossEvent(
-            Component.translatable("entity.oresgivesop.jade_ravager"),
+            Component.translatable("entity.oresgivesop.shard_spitter"),
             BossEvent.BossBarColor.GREEN,
             BossEvent.BossBarOverlay.PROGRESS
     );
 
-    public JadeRavagerEntity(EntityType<? extends Zombie> entityType, Level level) {
+    public ShardSpitterEntity(EntityType<? extends Zombie> entityType, Level level) {
         super(entityType, level);
-        this.setCustomName(Component.translatable("entity.oresgivesop.jade_ravager"));
+        this.setCustomName(Component.translatable("entity.oresgivesop.shard_spitter"));
         this.setCustomNameVisible(true);
     }
 
@@ -43,20 +43,34 @@ public class JadeRavagerEntity extends Zombie {
     @Override
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
+
         if (hurt && target instanceof LivingEntity living) {
             living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+
             Vec3 push = living.position().subtract(this.position()).normalize().scale(1.7);
-            living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.5, push.z));
-            serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, living.getX(), living.getY() + 1.0, living.getZ(), 16, 0.5, 0.5, 0.5, 0.05);
+
+            living.setDeltaMovement(
+                    living.getDeltaMovement().add(push.x, 0.5, push.z)
+            );
+
+            serverLevel.sendParticles(
+                    ParticleTypes.HAPPY_VILLAGER,
+                    living.getX(), living.getY() + 1.0, living.getZ(),
+                    16, 0.5, 0.5, 0.5, 0.05
+            );
         }
+
         return hurt;
     }
 
     @Override
     public void tick() {
         super.tick();
+
         if (!this.level().isClientSide()) {
-            this.bossEvent.setProgress(Math.max(0.0f, Math.min(1.0f, this.getHealth() / this.getMaxHealth())));
+            this.bossEvent.setProgress(
+                    Math.max(0.0f, Math.min(1.0f, this.getHealth() / this.getMaxHealth()))
+            );
         }
     }
 
