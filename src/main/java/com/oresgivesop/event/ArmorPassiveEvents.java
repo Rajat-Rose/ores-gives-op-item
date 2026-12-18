@@ -27,7 +27,7 @@ public class ArmorPassiveEvents {
         ServerLevel level = player.serverLevel();
         ItemStack head = player.getItemBySlot(EquipmentSlot.HEAD);
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGS);
+        ItemStack legs = player.getItemBySlot(EquipmentSlot.LEGGINGS);
         ItemStack feet = player.getItemBySlot(EquipmentSlot.FEET);
 
         // Tier 1: Coal
@@ -55,6 +55,34 @@ public class ArmorPassiveEvents {
             }
         }
 
+        // Tier 3: Iron
+        if (head.is(ModItems.IRON_HELMET) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 10, 0, true, false));
+        }
+        if (chest.is(ModItems.IRON_CHESTPLATE) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 5, 0, true, false));
+        }
+        if (legs.is(ModItems.IRON_LEGGINGS) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 5, 0, true, false));
+        }
+        if (feet.is(ModItems.IRON_BOOTS)) {
+            player.resetFallDistance();
+        }
+
+        // Tier 4: Gold
+        if (head.is(ModItems.GOLD_HELMET) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 10, 0, true, false));
+        }
+        if (chest.is(ModItems.GOLD_CHESTPLATE) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 10, 0, true, false));
+        }
+        if (legs.is(ModItems.GOLD_LEGGINGS) && player.tickCount % 30 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 0, true, false));
+        }
+        if (feet.is(ModItems.GOLD_BOOTS) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 10, 0, true, false));
+        }
+
         // Tier 5: Redstone
         if ((head.is(ModItems.REDSTONE_HELMET) || feet.is(ModItems.REDSTONE_BOOTS)) && player.tickCount % 30 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 5, 1, true, false));
@@ -62,6 +90,20 @@ public class ArmorPassiveEvents {
         if ((chest.is(ModItems.REDSTONE_CHESTPLATE) || legs.is(ModItems.REDSTONE_LEGGINGS) || feet.is(ModItems.REDSTONE_BOOTS))
                 && player.tickCount % 30 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, true, false));
+        }
+
+        // Tier 6: Lapis
+        if (head.is(ModItems.LAPIS_HELMET) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 20 * 10, 0, true, false));
+        }
+        if (chest.is(ModItems.LAPIS_CHESTPLATE) && player.tickCount % 40 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 5, 0, true, false));
+        }
+        if (legs.is(ModItems.LAPIS_LEGGINGS) && player.tickCount % 30 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 0, true, false));
+        }
+        if (feet.is(ModItems.LAPIS_BOOTS) && player.tickCount % 30 == 0) {
+            player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 20 * 6, 0, true, false));
         }
 
         // Tier 7: Emerald
