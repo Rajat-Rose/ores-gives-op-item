@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.TamableAnimal;
@@ -32,7 +33,7 @@ public class BoneSummonEvents {
                 return InteractionResult.SUCCESS;
             }
 
-            ServerLevel serverLevel = serverPlayer.serverLevel();
+            Wolf companion = EntityType.WOLF.create(serverLevel, EntitySpawnReason.EVENT);
             Wolf companion = EntityType.WOLF.create(serverLevel);
             if (companion == null) {
                 return InteractionResult.PASS;
