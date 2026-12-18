@@ -297,6 +297,38 @@ public class ModEntities {
                     .build(null)
     );
 
+    public static final EntityType<DebrisDogEntity> DEBRIS_DOG = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "debris_dog"),
+            EntityType.Builder.of(DebrisDogEntity::new, MobCategory.CREATURE)
+                    .sized(0.6f, 0.85f)
+                    .build(null)
+    );
+
+    public static final EntityType<InfernalJuggernautEntity> INFERNAL_JUGGERNAUT = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "infernal_juggernaut"),
+            EntityType.Builder.of(InfernalJuggernautEntity::new, MobCategory.MONSTER)
+                    .sized(1.2f, 2.8f)
+                    .build(null)
+    );
+
+    public static final EntityType<AbyssalRavagerEntity> ABYSSAL_RAVAGER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "abyssal_ravager"),
+            EntityType.Builder.of(AbyssalRavagerEntity::new, MobCategory.MONSTER)
+                    .sized(1.0f, 2.2f)
+                    .build(null)
+    );
+
+    public static final EntityType<MagmaPyromancerEntity> MAGMA_PYROMANCER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "magma_pyromancer"),
+            EntityType.Builder.of(MagmaPyromancerEntity::new, MobCategory.MONSTER)
+                    .sized(0.7f, 2.0f)
+                    .build(null)
+    );
+
     public static void registerEntities() {
         FabricDefaultAttributeRegistry.register(COAL_DOG, CoalDogEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(EMBER_STALKER, EmberStalkerEntity.createAttributes());
@@ -342,6 +374,11 @@ public class ModEntities {
         FabricDefaultAttributeRegistry.register(RIFT_LURKER, RiftLurkerEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(QUARTZ_REAVER, QuartzReaverEntity.createAttributes());
         FabricDefaultAttributeRegistry.register(SOUL_WRAITH, SoulWraithEntity.createAttributes());
+
+        FabricDefaultAttributeRegistry.register(DEBRIS_DOG, DebrisDogEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(INFERNAL_JUGGERNAUT, InfernalJuggernautEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(ABYSSAL_RAVAGER, AbyssalRavagerEntity.createAttributes());
+        FabricDefaultAttributeRegistry.register(MAGMA_PYROMANCER, MagmaPyromancerEntity.createAttributes());
         OresGivesOpMod.LOGGER.info("Registering Ores Gives OP entities...");
     }
 }
