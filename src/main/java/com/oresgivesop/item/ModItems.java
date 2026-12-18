@@ -12,7 +12,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.ArmorMaterial;
-import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
 
 public class ModItems {
@@ -80,10 +79,10 @@ public class ModItems {
     }
 
     // Tier 1: Coal Ore (Wearable Armor)
-    public static final Item COAL_HELMET = wearableArmor("coal_helmet", ArmorMaterials.LEATHER, ArmorType.HELMET, 120);
-    public static final Item COAL_CHESTPLATE = wearableArmor("coal_chestplate", ArmorMaterials.LEATHER, ArmorType.CHESTPLATE, 170);
-    public static final Item COAL_LEGGINGS = wearableArmor("coal_leggings", ArmorMaterials.LEATHER, ArmorType.LEGGINGS, 160);
-    public static final Item COAL_BOOTS = wearableArmor("coal_boots", ArmorMaterials.LEATHER, ArmorType.BOOTS, 135);
+    public static final Item COAL_HELMET = wearableArmor("coal_helmet", ModArmorMaterials.COAL, ArmorType.HELMET, 120);
+    public static final Item COAL_CHESTPLATE = wearableArmor("coal_chestplate", ModArmorMaterials.COAL, ArmorType.CHESTPLATE, 170);
+    public static final Item COAL_LEGGINGS = wearableArmor("coal_leggings", ModArmorMaterials.COAL, ArmorType.LEGGINGS, 160);
+    public static final Item COAL_BOOTS = wearableArmor("coal_boots", ModArmorMaterials.COAL, ArmorType.BOOTS, 135);
 
     public static final Item COAL_SWORD = register("coal_sword", new Item(new Item.Properties()));
     public static final Item COAL_PICKAXE = register("coal_pickaxe", new Item(new Item.Properties()));
@@ -101,10 +100,10 @@ public class ModItems {
     public static final Item COAL_BONE = register("coal_bone", new Item(new Item.Properties()));
 
     // Tier 2: Copper Ore (Wearable Armor)
-    public static final Item COPPER_HELMET = wearableArmor("copper_helmet", ArmorMaterials.CHAINMAIL, ArmorType.HELMET, 165);
-    public static final Item COPPER_CHESTPLATE = wearableArmor("copper_chestplate", ArmorMaterials.CHAINMAIL, ArmorType.CHESTPLATE, 240);
-    public static final Item COPPER_LEGGINGS = wearableArmor("copper_leggings", ArmorMaterials.CHAINMAIL, ArmorType.LEGGINGS, 225);
-    public static final Item COPPER_BOOTS = wearableArmor("copper_boots", ArmorMaterials.CHAINMAIL, ArmorType.BOOTS, 195);
+    public static final Item COPPER_HELMET = wearableArmor("copper_helmet", ModArmorMaterials.COPPER, ArmorType.HELMET, 165);
+    public static final Item COPPER_CHESTPLATE = wearableArmor("copper_chestplate", ModArmorMaterials.COPPER, ArmorType.CHESTPLATE, 240);
+    public static final Item COPPER_LEGGINGS = wearableArmor("copper_leggings", ModArmorMaterials.COPPER, ArmorType.LEGGINGS, 225);
+    public static final Item COPPER_BOOTS = wearableArmor("copper_boots", ModArmorMaterials.COPPER, ArmorType.BOOTS, 195);
 
     public static final Item COPPER_SWORD = register("copper_sword", new Item(new Item.Properties()));
     public static final Item COPPER_PICKAXE = register("copper_pickaxe", new Item(new Item.Properties()));
@@ -122,10 +121,10 @@ public class ModItems {
     public static final Item COPPER_BONE = register("copper_bone", new Item(new Item.Properties()));
 
     // Tier 3: Iron Ore (Wearable Armor)
-    public static final Item IRON_HELMET = wearableArmor("iron_helmet", ArmorMaterials.IRON, ArmorType.HELMET, 220);
-    public static final Item IRON_CHESTPLATE = wearableArmor("iron_chestplate", ArmorMaterials.IRON, ArmorType.CHESTPLATE, 320);
-    public static final Item IRON_LEGGINGS = wearableArmor("iron_leggings", ArmorMaterials.IRON, ArmorType.LEGGINGS, 300);
-    public static final Item IRON_BOOTS = wearableArmor("iron_boots", ArmorMaterials.IRON, ArmorType.BOOTS, 260);
+    public static final Item IRON_HELMET = wearableArmor("iron_helmet", ModArmorMaterials.IRON, ArmorType.HELMET, 220);
+    public static final Item IRON_CHESTPLATE = wearableArmor("iron_chestplate", ModArmorMaterials.IRON, ArmorType.CHESTPLATE, 320);
+    public static final Item IRON_LEGGINGS = wearableArmor("iron_leggings", ModArmorMaterials.IRON, ArmorType.LEGGINGS, 300);
+    public static final Item IRON_BOOTS = wearableArmor("iron_boots", ModArmorMaterials.IRON, ArmorType.BOOTS, 260);
 
     public static final Item IRON_SWORD = register("iron_sword", new Item(new Item.Properties()));
     public static final Item IRON_PICKAXE = register("iron_pickaxe", new Item(new Item.Properties()));
@@ -143,10 +142,10 @@ public class ModItems {
     public static final Item IRON_BONE = register("iron_bone", new Item(new Item.Properties()));
 
     // Tier 4: Gold Ore (Wearable Armor)
-    public static final Item GOLD_HELMET = wearableArmor("gold_helmet", ArmorMaterials.GOLD, ArmorType.HELMET, 140);
-    public static final Item GOLD_CHESTPLATE = wearableArmor("gold_chestplate", ArmorMaterials.GOLD, ArmorType.CHESTPLATE, 200);
-    public static final Item GOLD_LEGGINGS = wearableArmor("gold_leggings", ArmorMaterials.GOLD, ArmorType.LEGGINGS, 185);
-    public static final Item GOLD_BOOTS = wearableArmor("gold_boots", ArmorMaterials.GOLD, ArmorType.BOOTS, 160);
+    public static final Item GOLD_HELMET = wearableArmor("gold_helmet", ModArmorMaterials.GOLD, ArmorType.HELMET, 140);
+    public static final Item GOLD_CHESTPLATE = wearableArmor("gold_chestplate", ModArmorMaterials.GOLD, ArmorType.CHESTPLATE, 200);
+    public static final Item GOLD_LEGGINGS = wearableArmor("gold_leggings", ModArmorMaterials.GOLD, ArmorType.LEGGINGS, 185);
+    public static final Item GOLD_BOOTS = wearableArmor("gold_boots", ModArmorMaterials.GOLD, ArmorType.BOOTS, 160);
 
     public static final Item GOLD_SWORD = register("gold_sword", new Item(new Item.Properties()));
     public static final Item GOLD_PICKAXE = register("gold_pickaxe", new Item(new Item.Properties()));
@@ -164,10 +163,10 @@ public class ModItems {
     public static final Item GOLD_BONE = register("gold_bone", new Item(new Item.Properties()));
 
     // Tier 5: Redstone Ore (Wearable Armor)
-    public static final Item REDSTONE_HELMET = wearableArmor("redstone_helmet", ArmorMaterials.IRON, ArmorType.HELMET, 240);
-    public static final Item REDSTONE_CHESTPLATE = wearableArmor("redstone_chestplate", ArmorMaterials.IRON, ArmorType.CHESTPLATE, 350);
-    public static final Item REDSTONE_LEGGINGS = wearableArmor("redstone_leggings", ArmorMaterials.IRON, ArmorType.LEGGINGS, 325);
-    public static final Item REDSTONE_BOOTS = wearableArmor("redstone_boots", ArmorMaterials.IRON, ArmorType.BOOTS, 285);
+    public static final Item REDSTONE_HELMET = wearableArmor("redstone_helmet", ModArmorMaterials.REDSTONE, ArmorType.HELMET, 240);
+    public static final Item REDSTONE_CHESTPLATE = wearableArmor("redstone_chestplate", ModArmorMaterials.REDSTONE, ArmorType.CHESTPLATE, 350);
+    public static final Item REDSTONE_LEGGINGS = wearableArmor("redstone_leggings", ModArmorMaterials.REDSTONE, ArmorType.LEGGINGS, 325);
+    public static final Item REDSTONE_BOOTS = wearableArmor("redstone_boots", ModArmorMaterials.REDSTONE, ArmorType.BOOTS, 285);
 
     public static final Item REDSTONE_SWORD = register("redstone_sword", new Item(new Item.Properties()));
     public static final Item REDSTONE_PICKAXE = register("redstone_pickaxe", new Item(new Item.Properties()));
@@ -185,10 +184,10 @@ public class ModItems {
     public static final Item REDSTONE_BONE = register("redstone_bone", new Item(new Item.Properties()));
 
     // Tier 6: Lapis Lazuli Ore (Wearable Armor)
-    public static final Item LAPIS_HELMET = wearableArmor("lapis_helmet", ArmorMaterials.IRON, ArmorType.HELMET, 250);
-    public static final Item LAPIS_CHESTPLATE = wearableArmor("lapis_chestplate", ArmorMaterials.IRON, ArmorType.CHESTPLATE, 360);
-    public static final Item LAPIS_LEGGINGS = wearableArmor("lapis_leggings", ArmorMaterials.IRON, ArmorType.LEGGINGS, 340);
-    public static final Item LAPIS_BOOTS = wearableArmor("lapis_boots", ArmorMaterials.IRON, ArmorType.BOOTS, 295);
+    public static final Item LAPIS_HELMET = wearableArmor("lapis_helmet", ModArmorMaterials.LAPIS, ArmorType.HELMET, 250);
+    public static final Item LAPIS_CHESTPLATE = wearableArmor("lapis_chestplate", ModArmorMaterials.LAPIS, ArmorType.CHESTPLATE, 360);
+    public static final Item LAPIS_LEGGINGS = wearableArmor("lapis_leggings", ModArmorMaterials.LAPIS, ArmorType.LEGGINGS, 340);
+    public static final Item LAPIS_BOOTS = wearableArmor("lapis_boots", ModArmorMaterials.LAPIS, ArmorType.BOOTS, 295);
 
     public static final Item LAPIS_SWORD = register("lapis_sword", new Item(new Item.Properties()));
     public static final Item LAPIS_PICKAXE = register("lapis_pickaxe", new Item(new Item.Properties()));
@@ -206,10 +205,10 @@ public class ModItems {
     public static final Item LAPIS_BONE = register("lapis_bone", new Item(new Item.Properties()));
 
     // Tier 7: Emerald Ore (Wearable Armor)
-    public static final Item EMERALD_HELMET = wearableArmor("emerald_helmet", ArmorMaterials.DIAMOND, ArmorType.HELMET, 363);
-    public static final Item EMERALD_CHESTPLATE = wearableArmor("emerald_chestplate", ArmorMaterials.DIAMOND, ArmorType.CHESTPLATE, 528);
-    public static final Item EMERALD_LEGGINGS = wearableArmor("emerald_leggings", ArmorMaterials.DIAMOND, ArmorType.LEGGINGS, 495);
-    public static final Item EMERALD_BOOTS = wearableArmor("emerald_boots", ArmorMaterials.DIAMOND, ArmorType.BOOTS, 429);
+    public static final Item EMERALD_HELMET = wearableArmor("emerald_helmet", ModArmorMaterials.EMERALD, ArmorType.HELMET, 363);
+    public static final Item EMERALD_CHESTPLATE = wearableArmor("emerald_chestplate", ModArmorMaterials.EMERALD, ArmorType.CHESTPLATE, 528);
+    public static final Item EMERALD_LEGGINGS = wearableArmor("emerald_leggings", ModArmorMaterials.EMERALD, ArmorType.LEGGINGS, 495);
+    public static final Item EMERALD_BOOTS = wearableArmor("emerald_boots", ModArmorMaterials.EMERALD, ArmorType.BOOTS, 429);
 
     public static final Item EMERALD_SWORD = register("emerald_sword", new Item(new Item.Properties()));
     public static final Item EMERALD_PICKAXE = register("emerald_pickaxe", new Item(new Item.Properties()));
@@ -227,10 +226,10 @@ public class ModItems {
     public static final Item EMERALD_BONE = register("emerald_bone", new Item(new Item.Properties()));
 
     // Tier 8: Diamond Ore (Wearable Armor)
-    public static final Item DIAMOND_HELMET = wearableArmor("diamond_helmet", ArmorMaterials.DIAMOND, ArmorType.HELMET, 400);
-    public static final Item DIAMOND_CHESTPLATE = wearableArmor("diamond_chestplate", ArmorMaterials.DIAMOND, ArmorType.CHESTPLATE, 580);
-    public static final Item DIAMOND_LEGGINGS = wearableArmor("diamond_leggings", ArmorMaterials.DIAMOND, ArmorType.LEGGINGS, 540);
-    public static final Item DIAMOND_BOOTS = wearableArmor("diamond_boots", ArmorMaterials.DIAMOND, ArmorType.BOOTS, 470);
+    public static final Item DIAMOND_HELMET = wearableArmor("diamond_helmet", ModArmorMaterials.DIAMOND, ArmorType.HELMET, 400);
+    public static final Item DIAMOND_CHESTPLATE = wearableArmor("diamond_chestplate", ModArmorMaterials.DIAMOND, ArmorType.CHESTPLATE, 580);
+    public static final Item DIAMOND_LEGGINGS = wearableArmor("diamond_leggings", ModArmorMaterials.DIAMOND, ArmorType.LEGGINGS, 540);
+    public static final Item DIAMOND_BOOTS = wearableArmor("diamond_boots", ModArmorMaterials.DIAMOND, ArmorType.BOOTS, 470);
 
     public static final Item DIAMOND_SWORD = register("diamond_sword", new Item(new Item.Properties()));
     public static final Item DIAMOND_PICKAXE = register("diamond_pickaxe", new Item(new Item.Properties()));
@@ -248,10 +247,10 @@ public class ModItems {
     public static final Item DIAMOND_BONE = register("diamond_bone", new Item(new Item.Properties()));
 
     // Tier 9: Nether Quartz Ore (Wearable Armor)
-    public static final Item QUARTZ_HELMET = wearableArmor("quartz_helmet", ArmorMaterials.NETHERITE, ArmorType.HELMET, 430);
-    public static final Item QUARTZ_CHESTPLATE = wearableArmor("quartz_chestplate", ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE, 620);
-    public static final Item QUARTZ_LEGGINGS = wearableArmor("quartz_leggings", ArmorMaterials.NETHERITE, ArmorType.LEGGINGS, 580);
-    public static final Item QUARTZ_BOOTS = wearableArmor("quartz_boots", ArmorMaterials.NETHERITE, ArmorType.BOOTS, 510);
+    public static final Item QUARTZ_HELMET = wearableArmor("quartz_helmet", ModArmorMaterials.QUARTZ, ArmorType.HELMET, 430);
+    public static final Item QUARTZ_CHESTPLATE = wearableArmor("quartz_chestplate", ModArmorMaterials.QUARTZ, ArmorType.CHESTPLATE, 620);
+    public static final Item QUARTZ_LEGGINGS = wearableArmor("quartz_leggings", ModArmorMaterials.QUARTZ, ArmorType.LEGGINGS, 580);
+    public static final Item QUARTZ_BOOTS = wearableArmor("quartz_boots", ModArmorMaterials.QUARTZ, ArmorType.BOOTS, 510);
 
     public static final Item QUARTZ_SWORD = register("quartz_sword", new Item(new Item.Properties()));
     public static final Item QUARTZ_PICKAXE = register("quartz_pickaxe", new Item(new Item.Properties()));
@@ -269,10 +268,10 @@ public class ModItems {
     public static final Item QUARTZ_BONE = register("quartz_bone", new Item(new Item.Properties()));
 
     // Tier 10: Ancient Debris (Wearable Armor)
-    public static final Item DEBRIS_HELMET = wearableArmor("debris_helmet", ArmorMaterials.NETHERITE, ArmorType.HELMET, 520);
-    public static final Item DEBRIS_CHESTPLATE = wearableArmor("debris_chestplate", ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE, 760);
-    public static final Item DEBRIS_LEGGINGS = wearableArmor("debris_leggings", ArmorMaterials.NETHERITE, ArmorType.LEGGINGS, 710);
-    public static final Item DEBRIS_BOOTS = wearableArmor("debris_boots", ArmorMaterials.NETHERITE, ArmorType.BOOTS, 620);
+    public static final Item DEBRIS_HELMET = wearableArmor("debris_helmet", ModArmorMaterials.DEBRIS, ArmorType.HELMET, 520);
+    public static final Item DEBRIS_CHESTPLATE = wearableArmor("debris_chestplate", ModArmorMaterials.DEBRIS, ArmorType.CHESTPLATE, 760);
+    public static final Item DEBRIS_LEGGINGS = wearableArmor("debris_leggings", ModArmorMaterials.DEBRIS, ArmorType.LEGGINGS, 710);
+    public static final Item DEBRIS_BOOTS = wearableArmor("debris_boots", ModArmorMaterials.DEBRIS, ArmorType.BOOTS, 620);
 
     public static final Item DEBRIS_SWORD = register("debris_sword", new Item(new Item.Properties()));
     public static final Item DEBRIS_PICKAXE = register("debris_pickaxe", new Item(new Item.Properties()));
