@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "oresgivesop:coal_wind_charge",
+    "oresgivesop:storm_wind_charge",
+    "oresgivesop:steel_wind_charge",
+    "oresgivesop:gilded_wind_charge",
+    "oresgivesop:pulse_wind_charge",
+    "oresgivesop:arcane_wind_charge",
+    "oresgivesop:verdant_wind_charge",
+    "oresgivesop:diamond_wind_charge",
+    "oresgivesop:rift_wind_charge",
+    "oresgivesop:infernal_wind_charge"
+  ]
+}

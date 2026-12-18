@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "oresgivesop:coal_bone",
+    "oresgivesop:copper_bone",
+    "oresgivesop:iron_bone",
+    "oresgivesop:gold_bone",
+    "oresgivesop:redstone_bone",
+    "oresgivesop:lapis_bone",
+    "oresgivesop:emerald_bone",
+    "oresgivesop:diamond_bone",
+    "oresgivesop:quartz_bone",
+    "oresgivesop:debris_bone"
+  ]
+}
