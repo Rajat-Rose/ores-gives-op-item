@@ -107,6 +107,7 @@ public class CopperDogEntity extends TamableAnimal {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
+            living.hurt(serverLevel.damageSources().mobAttack(this), 2.0F);
             living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
             serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, living.getX(), living.getY() + 0.8, living.getZ(), 14, 0.4, 0.4, 0.4, 0.05);
         }
