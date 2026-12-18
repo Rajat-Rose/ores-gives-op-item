@@ -2,11 +2,11 @@ package com.oresgivesop;
 
 import com.oresgivesop.entity.ModEntities;
 import com.oresgivesop.event.ArmorPassiveEvents;
+import com.oresgivesop.event.BoneSummonEvents;
 import com.oresgivesop.event.CombatGearEvents;
 import com.oresgivesop.event.ModEvents;
 import com.oresgivesop.event.TempBlockCleanup;
 import com.oresgivesop.event.ToolFoodEvents;
-import com.oresgivesop.event.BoneSummonEvents;
 import com.oresgivesop.event.TotemEvents;
 import com.oresgivesop.item.ModItems;
 import net.fabricmc.api.ModInitializer;
@@ -24,10 +24,10 @@ public class OresGivesOpMod implements ModInitializer {
         ModEvents.registerEvents();
         ArmorPassiveEvents.register();
         TempBlockCleanup.register();
-        BoneSummonEvents.register();
         TotemEvents.register();
         CombatGearEvents.register();
         ToolFoodEvents.register();
+        BoneSummonEvents.register();
         LOGGER.info("Ores Gives OP Item initialized!");
     }
 }
