@@ -1,6 +1,7 @@
 package com.oresgivesop.event;
 
 import com.oresgivesop.item.ModItems;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -12,7 +13,13 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
+import java.util.Map;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 public class ToolFoodEvents {
+    private static final Map<UUID, ItemStack> ACTIVE_FOOD = new ConcurrentHashMap<>();
+
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
             if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
@@ -26,6 +33,38 @@ public class ToolFoodEvents {
                 handleShovelBreak(serverPlayer, item);
             } else if (isTierHoe(item)) {
                 handleHoeBreak((ServerLevel) level, pos, item);
+            }
+        });
+
+        registerFoodCompletionHook();
+    }
+
+    private static void registerFoodCompletionHook() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+                UUID id = player.getUUID();
+                ItemStack previous = ACTIVE_FOOD.get(id);
+
+                if (player.isUsingItem() && isCustomFood(player.getUseItem())) {
+                    ACTIVE_FOOD.put(id, player.getUseItem().copy());
+                    continue;
+                }
+
+                if (previous != null) {
+                    ACTIVE_FOOD.remove(id);
+                    if (player.getUseItemRemainingTicks() <= 0 && !player.isUsingItem()) {
+                        ItemStack currentMain = player.getMainHandItem();
+                        ItemStack currentOff = player.getOffhandItem();
+                        boolean consumed =
+                                (ItemStack.isSameItem(previous, currentMain) && currentMain.getCount() < previous.getCount())
+                                        || (ItemStack.isSameItem(previous, currentOff) && currentOff.getCount() < previous.getCount())
+                                        || (!currentMain.is(previous.getItem()) && !currentOff.is(previous.getItem()));
+
+                        if (consumed) {
+                            applyFoodBuffs(player, previous);
+                        }
+                    }
+                }
             }
         });
     }
@@ -94,6 +133,20 @@ public class ToolFoodEvents {
             player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 45, 2));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 2));
         }
+    }
+
+    private static boolean isCustomFood(ItemStack stack) {
+        Item item = stack.getItem();
+        return item == ModItems.SMOKED_COAL_STEAK
+                || item == ModItems.CHARGED_COPPER_APPLE
+                || item == ModItems.IRONCLAD_BERRY
+                || item == ModItems.GILDED_HONEY_BREAD
+                || item == ModItems.REDSTONE_ENERGY_CRYSTAL
+                || item == ModItems.ARCANE_LAPIS_TART
+                || item == ModItems.EMERALD_BLESSING_FRUIT
+                || item == ModItems.BRILLIANT_DIAMOND_FRUIT
+                || item == ModItems.QUARTZ_SOUL_CANDY
+                || item == ModItems.MAGMA_CORE_AMBROSIA;
     }
 
     private static boolean isTierPickaxe(Item item) {
