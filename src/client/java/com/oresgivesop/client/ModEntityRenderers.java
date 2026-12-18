@@ -1,71 +1,113 @@
 package com.oresgivesop.client;
 
-import com.oresgivesop.entity.ModEntities;
+import com.oresgivesop.OresGivesOpMod;
+import com.oresgivesop.client.model.OreDogModel;
+import com.oresgivesop.client.model.OreMobModel;
+import com.oresgivesop.client.renderer.OreDogRenderer;
+import com.oresgivesop.client.renderer.OreMobRenderer;
+import com.oresgivesop.entity.*;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.client.renderer.entity.SkeletonRenderer;
-import net.minecraft.client.renderer.entity.WolfRenderer;
-import net.minecraft.client.renderer.entity.ZombieRenderer;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.EntityType;
 
-public class ModEntityRenderers {
+/** Registers custom model layers and unique-texture renderers for all 40 Ore entities. */
+public final class ModEntityRenderers {
+    private ModEntityRenderers() {
+    }
+
     public static void register() {
         // Tier 1: Coal
-        EntityRenderers.register(ModEntities.COAL_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.EMBER_STALKER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.CINDER_BRUTE, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.ASH_SPITTER, ZombieRenderer::new);
+        registerDog(ModEntities.COAL_DOG, "coal_dog");
+        registerHostile(ModEntities.EMBER_STALKER, "ember_stalker");
+        registerHostile(ModEntities.CINDER_BRUTE, "cinder_brute");
+        registerHostile(ModEntities.ASH_SPITTER, "ash_spitter");
 
         // Tier 2: Copper
-        EntityRenderers.register(ModEntities.COPPER_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.SPARK_HOUND, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.VOLT_GOLEM, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.STATIC_WISP, SkeletonRenderer::new);
+        registerDog(ModEntities.COPPER_DOG, "copper_dog");
+        registerHostile(ModEntities.SPARK_HOUND, "spark_hound");
+        registerHostile(ModEntities.VOLT_GOLEM, "volt_golem");
+        registerHostile(ModEntities.STATIC_WISP, "static_wisp");
 
         // Tier 3: Iron
-        EntityRenderers.register(ModEntities.IRON_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.RIVET_BRUISER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.SCRAP_RUNNER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.ANVIL_WARDEN, ZombieRenderer::new);
+        registerDog(ModEntities.IRON_DOG, "iron_dog");
+        registerHostile(ModEntities.RIVET_BRUISER, "rivet_bruiser");
+        registerHostile(ModEntities.SCRAP_RUNNER, "scrap_runner");
+        registerHostile(ModEntities.ANVIL_WARDEN, "anvil_warden");
 
         // Tier 4: Gold
-        EntityRenderers.register(ModEntities.GOLD_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.GILDED_THIEF, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.AVARICE_KNIGHT, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.MIDAS_PHANTOM, ZombieRenderer::new);
+        registerDog(ModEntities.GOLD_DOG, "gold_dog");
+        registerHostile(ModEntities.GILDED_THIEF, "gilded_thief");
+        registerHostile(ModEntities.AVARICE_KNIGHT, "avarice_knight");
+        registerHostile(ModEntities.MIDAS_PHANTOM, "midas_phantom");
 
         // Tier 5: Redstone
-        EntityRenderers.register(ModEntities.REDSTONE_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.OVERCLOCK_CHARGER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.PULSE_CASTER, SkeletonRenderer::new);
-        EntityRenderers.register(ModEntities.CIRCUIT_CRAWLER, ZombieRenderer::new);
+        registerDog(ModEntities.REDSTONE_DOG, "redstone_dog");
+        registerHostile(ModEntities.OVERCLOCK_CHARGER, "overclock_charger");
+        registerHostile(ModEntities.PULSE_CASTER, "pulse_caster", "pulse_turret");
+        registerHostile(ModEntities.CIRCUIT_CRAWLER, "circuit_crawler");
 
         // Tier 6: Lapis
-        EntityRenderers.register(ModEntities.LAPIS_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.ARCANE_ACOLYTE, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.RUNIC_STALKER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.SAPPHIRE_GUARDIAN, ZombieRenderer::new);
+        registerDog(ModEntities.LAPIS_DOG, "lapis_dog");
+        registerHostile(ModEntities.ARCANE_ACOLYTE, "arcane_acolyte");
+        registerHostile(ModEntities.RUNIC_STALKER, "runic_stalker");
+        registerHostile(ModEntities.SAPPHIRE_GUARDIAN, "sapphire_guardian");
 
         // Tier 7: Emerald
-        EntityRenderers.register(ModEntities.EMERALD_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.EMERALD_ZEALOT, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.TRADE_WARDEN, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.JADE_RAVAGER, ZombieRenderer::new);
+        registerDog(ModEntities.EMERALD_DOG, "emerald_dog");
+        registerHostile(ModEntities.VENOM_RAIDER, "venom_raider");
+        registerHostile(ModEntities.BLIGHT_BRUTE, "blight_brute");
+        registerHostile(ModEntities.SHARD_SPITTER, "shard_spitter");
 
         // Tier 8: Diamond
-        EntityRenderers.register(ModEntities.DIAMOND_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.DIAMOND_STALKER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.FACET_WARDEN, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.PRISM_COLOSSUS, ZombieRenderer::new);
+        registerDog(ModEntities.DIAMOND_DOG, "diamond_dog");
+        registerHostile(ModEntities.CRYSTAL_STALKER, "crystal_stalker");
+        registerHostile(ModEntities.DIAMOND_COLOSSUS, "diamond_colossus");
+        registerHostile(ModEntities.PRISM_STRIKER, "prism_striker");
 
         // Tier 9: Quartz
-        EntityRenderers.register(ModEntities.QUARTZ_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.RIFT_LURKER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.QUARTZ_REAVER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.SOUL_WRAITH, ZombieRenderer::new);
+        registerDog(ModEntities.QUARTZ_DOG, "quartz_dog");
+        registerHostile(ModEntities.RIFT_LURKER, "rift_lurker");
+        registerHostile(ModEntities.QUARTZ_REAVER, "quartz_reaver");
+        registerHostile(ModEntities.SOUL_WRAITH, "soul_wraith");
 
         // Tier 10: Ancient Debris
-        EntityRenderers.register(ModEntities.DEBRIS_DOG, WolfRenderer::new);
-        EntityRenderers.register(ModEntities.INFERNAL_JUGGERNAUT, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.ABYSSAL_RAVAGER, ZombieRenderer::new);
-        EntityRenderers.register(ModEntities.MAGMA_PYROMANCER, SkeletonRenderer::new);
+        registerDog(ModEntities.DEBRIS_DOG, "debris_dog");
+        registerHostile(ModEntities.INFERNAL_JUGGERNAUT, "infernal_juggernaut");
+        registerHostile(ModEntities.ABYSSAL_RAVAGER, "abyssal_ravager");
+        registerHostile(ModEntities.MAGMA_PYROMANCER, "magma_pyromancer");
+    }
+
+    private static <T extends Mob> void registerHostile(EntityType<T> type, String name) {
+        registerHostile(type, name, name);
+    }
+
+    private static <T extends Mob> void registerHostile(EntityType<T> type, String entityName, String textureName) {
+        ModelLayerLocation layer = modelLayer(entityName);
+        EntityModelLayerRegistry.registerModelLayer(layer, OreMobModel::createBodyLayer);
+        EntityRenderers.register(type, context -> new OreMobRenderer<>(context, layer, texture(textureName)));
+    }
+
+    private static <T extends TamableAnimal> void registerDog(EntityType<T> type, String name) {
+        ModelLayerLocation layer = modelLayer(name);
+        EntityModelLayerRegistry.registerModelLayer(layer, OreDogModel::createBodyLayer);
+        EntityRenderers.register(type, context -> new OreDogRenderer<>(context, layer, texture(name)));
+    }
+
+    private static ModelLayerLocation modelLayer(String name) {
+        return new ModelLayerLocation(
+                ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
+                "main"
+        );
+    }
+
+    private static ResourceLocation texture(String name) {
+        return ResourceLocation.fromNamespaceAndPath(
+                OresGivesOpMod.MOD_ID,
+                "textures/entity/" + name + ".png"
+        );
     }
 }
