@@ -7,10 +7,10 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorMaterials;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -75,7 +75,7 @@ public class ModItems {
             .alwaysEdible()
             .build();
 
-        private static Item wearableArmor(String name, ArmorMaterial material, ArmorType slotType, int durability) {
+    private static Item wearableArmor(String name, ArmorMaterial material, ArmorType slotType, int durability) {
         return register(name, new ArmorItem(material, slotType, new Item.Properties().durability(durability)));
     }
 
@@ -184,11 +184,11 @@ public class ModItems {
             new Item(new Item.Properties().food(REDSTONE_ENERGY_CRYSTAL_FOOD)));
     public static final Item REDSTONE_BONE = register("redstone_bone", new Item(new Item.Properties()));
 
-    // Tier 6: Lapis Lazuli Ore
-    public static final Item LAPIS_HELMET = register("lapis_helmet", new Item(new Item.Properties()));
-    public static final Item LAPIS_CHESTPLATE = register("lapis_chestplate", new Item(new Item.Properties()));
-    public static final Item LAPIS_LEGGINGS = register("lapis_leggings", new Item(new Item.Properties()));
-    public static final Item LAPIS_BOOTS = register("lapis_boots", new Item(new Item.Properties()));
+    // Tier 6: Lapis Lazuli Ore (Wearable Armor)
+    public static final Item LAPIS_HELMET = wearableArmor("lapis_helmet", ArmorMaterials.IRON, ArmorType.HELMET, 250);
+    public static final Item LAPIS_CHESTPLATE = wearableArmor("lapis_chestplate", ArmorMaterials.IRON, ArmorType.CHESTPLATE, 360);
+    public static final Item LAPIS_LEGGINGS = wearableArmor("lapis_leggings", ArmorMaterials.IRON, ArmorType.LEGGINGS, 340);
+    public static final Item LAPIS_BOOTS = wearableArmor("lapis_boots", ArmorMaterials.IRON, ArmorType.BOOTS, 295);
 
     public static final Item LAPIS_SWORD = register("lapis_sword", new Item(new Item.Properties()));
     public static final Item LAPIS_PICKAXE = register("lapis_pickaxe", new Item(new Item.Properties()));
@@ -205,11 +205,11 @@ public class ModItems {
             new Item(new Item.Properties().food(ARCANE_LAPIS_TART_FOOD)));
     public static final Item LAPIS_BONE = register("lapis_bone", new Item(new Item.Properties()));
 
-    // Tier 7: Emerald Ore
-    public static final Item EMERALD_HELMET = register("emerald_helmet", new Item(new Item.Properties()));
-    public static final Item EMERALD_CHESTPLATE = register("emerald_chestplate", new Item(new Item.Properties()));
-    public static final Item EMERALD_LEGGINGS = register("emerald_leggings", new Item(new Item.Properties()));
-    public static final Item EMERALD_BOOTS = register("emerald_boots", new Item(new Item.Properties()));
+    // Tier 7: Emerald Ore (Wearable Armor)
+    public static final Item EMERALD_HELMET = wearableArmor("emerald_helmet", ArmorMaterials.DIAMOND, ArmorType.HELMET, 363);
+    public static final Item EMERALD_CHESTPLATE = wearableArmor("emerald_chestplate", ArmorMaterials.DIAMOND, ArmorType.CHESTPLATE, 528);
+    public static final Item EMERALD_LEGGINGS = wearableArmor("emerald_leggings", ArmorMaterials.DIAMOND, ArmorType.LEGGINGS, 495);
+    public static final Item EMERALD_BOOTS = wearableArmor("emerald_boots", ArmorMaterials.DIAMOND, ArmorType.BOOTS, 429);
 
     public static final Item EMERALD_SWORD = register("emerald_sword", new Item(new Item.Properties()));
     public static final Item EMERALD_PICKAXE = register("emerald_pickaxe", new Item(new Item.Properties()));
@@ -226,11 +226,11 @@ public class ModItems {
             new Item(new Item.Properties().food(EMERALD_BLESSING_FRUIT_FOOD)));
     public static final Item EMERALD_BONE = register("emerald_bone", new Item(new Item.Properties()));
 
-    // Tier 8: Diamond Ore
-    public static final Item DIAMOND_HELMET = register("diamond_helmet", new Item(new Item.Properties()));
-    public static final Item DIAMOND_CHESTPLATE = register("diamond_chestplate", new Item(new Item.Properties()));
-    public static final Item DIAMOND_LEGGINGS = register("diamond_leggings", new Item(new Item.Properties()));
-    public static final Item DIAMOND_BOOTS = register("diamond_boots", new Item(new Item.Properties()));
+    // Tier 8: Diamond Ore (Wearable Armor)
+    public static final Item DIAMOND_HELMET = wearableArmor("diamond_helmet", ArmorMaterials.DIAMOND, ArmorType.HELMET, 400);
+    public static final Item DIAMOND_CHESTPLATE = wearableArmor("diamond_chestplate", ArmorMaterials.DIAMOND, ArmorType.CHESTPLATE, 580);
+    public static final Item DIAMOND_LEGGINGS = wearableArmor("diamond_leggings", ArmorMaterials.DIAMOND, ArmorType.LEGGINGS, 540);
+    public static final Item DIAMOND_BOOTS = wearableArmor("diamond_boots", ArmorMaterials.DIAMOND, ArmorType.BOOTS, 470);
 
     public static final Item DIAMOND_SWORD = register("diamond_sword", new Item(new Item.Properties()));
     public static final Item DIAMOND_PICKAXE = register("diamond_pickaxe", new Item(new Item.Properties()));
@@ -247,11 +247,11 @@ public class ModItems {
             new Item(new Item.Properties().food(BRILLIANT_DIAMOND_FRUIT_FOOD)));
     public static final Item DIAMOND_BONE = register("diamond_bone", new Item(new Item.Properties()));
 
-    // Tier 9: Nether Quartz Ore
-    public static final Item QUARTZ_HELMET = register("quartz_helmet", new Item(new Item.Properties()));
-    public static final Item QUARTZ_CHESTPLATE = register("quartz_chestplate", new Item(new Item.Properties()));
-    public static final Item QUARTZ_LEGGINGS = register("quartz_leggings", new Item(new Item.Properties()));
-    public static final Item QUARTZ_BOOTS = register("quartz_boots", new Item(new Item.Properties()));
+    // Tier 9: Nether Quartz Ore (Wearable Armor)
+    public static final Item QUARTZ_HELMET = wearableArmor("quartz_helmet", ArmorMaterials.NETHERITE, ArmorType.HELMET, 430);
+    public static final Item QUARTZ_CHESTPLATE = wearableArmor("quartz_chestplate", ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE, 620);
+    public static final Item QUARTZ_LEGGINGS = wearableArmor("quartz_leggings", ArmorMaterials.NETHERITE, ArmorType.LEGGINGS, 580);
+    public static final Item QUARTZ_BOOTS = wearableArmor("quartz_boots", ArmorMaterials.NETHERITE, ArmorType.BOOTS, 510);
 
     public static final Item QUARTZ_SWORD = register("quartz_sword", new Item(new Item.Properties()));
     public static final Item QUARTZ_PICKAXE = register("quartz_pickaxe", new Item(new Item.Properties()));
@@ -268,11 +268,11 @@ public class ModItems {
             new Item(new Item.Properties().food(QUARTZ_SOUL_CANDY_FOOD)));
     public static final Item QUARTZ_BONE = register("quartz_bone", new Item(new Item.Properties()));
 
-    // Tier 10: Ancient Debris (Infernal God Tier)
-    public static final Item DEBRIS_HELMET = register("debris_helmet", new Item(new Item.Properties()));
-    public static final Item DEBRIS_CHESTPLATE = register("debris_chestplate", new Item(new Item.Properties()));
-    public static final Item DEBRIS_LEGGINGS = register("debris_leggings", new Item(new Item.Properties()));
-    public static final Item DEBRIS_BOOTS = register("debris_boots", new Item(new Item.Properties()));
+    // Tier 10: Ancient Debris (Wearable Armor)
+    public static final Item DEBRIS_HELMET = wearableArmor("debris_helmet", ArmorMaterials.NETHERITE, ArmorType.HELMET, 520);
+    public static final Item DEBRIS_CHESTPLATE = wearableArmor("debris_chestplate", ArmorMaterials.NETHERITE, ArmorType.CHESTPLATE, 760);
+    public static final Item DEBRIS_LEGGINGS = wearableArmor("debris_leggings", ArmorMaterials.NETHERITE, ArmorType.LEGGINGS, 710);
+    public static final Item DEBRIS_BOOTS = wearableArmor("debris_boots", ArmorMaterials.NETHERITE, ArmorType.BOOTS, 620);
 
     public static final Item DEBRIS_SWORD = register("debris_sword", new Item(new Item.Properties()));
     public static final Item DEBRIS_PICKAXE = register("debris_pickaxe", new Item(new Item.Properties()));
