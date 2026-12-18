@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "oresgivesop:ancient_debris"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "oresgivesop:ancient_debris"
+      }
+    ]
+  }
+}

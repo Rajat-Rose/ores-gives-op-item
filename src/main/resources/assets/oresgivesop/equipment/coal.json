@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "oresgivesop:coal"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "oresgivesop:coal"
+      }
+    ]
+  }
+}

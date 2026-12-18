@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "oresgivesop:diamond_ore"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "oresgivesop:diamond_ore"
+      }
+    ]
+  }
+}

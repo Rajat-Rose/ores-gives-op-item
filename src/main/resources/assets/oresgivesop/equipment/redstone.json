@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "oresgivesop:redstone"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "oresgivesop:redstone"
+      }
+    ]
+  }
+}
