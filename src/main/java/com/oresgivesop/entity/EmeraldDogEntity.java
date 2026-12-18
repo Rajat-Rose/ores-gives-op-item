@@ -107,7 +107,7 @@ public class EmeraldDogEntity extends TamableAnimal {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
             living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
             serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, living.getX(), living.getY() + 0.8, living.getZ(), 12, 0.4, 0.4, 0.4, 0.04);
         }
@@ -124,9 +124,10 @@ public class EmeraldDogEntity extends TamableAnimal {
             }
             if (this.isTame() && this.tickCount % 40 == 0) {
                 LivingEntity owner = this.getOwner();
+                this.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, true, false));
                 if (owner != null && owner.isAlive() && this.distanceTo(owner) <= 10.0f) {
-                    owner.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 60, 1));
-                    owner.addEffect(new MobEffectInstance(MobEffects.LUCK, 60, 1));
+                    owner.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, true, false));
+                    owner.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 60, 0));
                 }
             }
         }
