@@ -5,6 +5,7 @@ import com.oresgivesop.event.ArmorPassiveEvents;
 import com.oresgivesop.event.BoneSummonEvents;
 import com.oresgivesop.event.CombatGearEvents;
 import com.oresgivesop.event.ModEvents;
+import com.oresgivesop.event.OreDropEvents;
 import com.oresgivesop.event.TempBlockCleanup;
 import com.oresgivesop.event.ToolFoodEvents;
 import com.oresgivesop.event.TotemEvents;
@@ -24,10 +25,11 @@ public class OresGivesOpMod implements ModInitializer {
         ModEvents.registerEvents();
         ArmorPassiveEvents.register();
         TempBlockCleanup.register();
+        BoneSummonEvents.register();
         TotemEvents.register();
         CombatGearEvents.register();
         ToolFoodEvents.register();
-        BoneSummonEvents.register();
+        OreDropEvents.register();
         LOGGER.info("Ores Gives OP Item initialized!");
     }
 }
