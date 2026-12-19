@@ -46,7 +46,7 @@ public class BoneSummonEvents {
             companion.setCustomNameVisible(false);
             serverLevel.addFreshEntity(companion);
 
-            level.playSound(null, serverPlayer.blockPosition(), SoundEvents.WOLF_AMBIENT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.playSound(null, serverPlayer.blockPosition(), SoundEvents.WOLF_GROWL, SoundSource.PLAYERS, 1.0F, 1.0F);
             player.getCooldowns().addCooldown(stack, 20 * 10);
 
             if (!player.getAbilities().instabuild) {
