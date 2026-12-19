@@ -1,5 +1,7 @@
 package com.oresgivesop.entity;
 
+import java.util.UUID;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
@@ -7,16 +9,17 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Entity.RemovalReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 public class CinderBruteEntity extends Zombie {
-    private final ServerBossEvent bossEvent = new ServerBossEvent(
+    private final ServerBossEvent bossEvent = new ServerBossEvent(UUID.randomUUID(),
             Component.translatable("entity.oresgivesop.cinder_brute"),
             BossEvent.BossBarColor.RED,
             BossEvent.BossBarOverlay.PROGRESS
@@ -45,7 +48,6 @@ public class CinderBruteEntity extends Zombie {
             living.setRemainingFireTicks(100);
             Vec3 push = living.position().subtract(this.position()).normalize().scale(1.6);
             living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.55, push.z));
-            living.hurtMarked = true;
         }
         return hurt;
     }
