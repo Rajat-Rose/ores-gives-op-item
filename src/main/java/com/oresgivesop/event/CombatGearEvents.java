@@ -31,7 +31,7 @@ public class CombatGearEvents {
                 target.igniteForSeconds(item == ModItems.DEBRIS_SWORD ? 8 : 4);
             }
             if (item == ModItems.COPPER_SWORD || item == ModItems.REDSTONE_SWORD) {
-                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 20 * 3, 1));
+                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * 3, 1));
             }
             if (item == ModItems.IRON_SWORD || item == ModItems.DIAMOND_SWORD || item == ModItems.DEBRIS_SWORD) {
                 target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 4, item == ModItems.DEBRIS_SWORD ? 1 : 0));
@@ -45,12 +45,12 @@ public class CombatGearEvents {
                 Vec3 push = target.position().subtract(player.position()).normalize();
                 double strength = item == ModItems.DEBRIS_MACE ? 1.45 : (isTierMace(item) ? 0.95 : 0.75);
                 target.push(push.x * strength, 0.32, push.z * strength);
-                target.hurtMarked = true;
+                target.// hurtMarked = true;
             }
 
             // Axes: cleave pressure
             if (isTierAxe(item)) {
-                target.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 20 * 3, 0));
+                target.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 20 * 3, 0));
             }
 
             return InteractionResult.PASS;
@@ -73,7 +73,7 @@ public class CombatGearEvents {
 
             if (isTierShield(item)) {
                 if (!level.isClientSide()) {
-                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 3, item == ModItems.DEBRIS_SHIELD ? 2 : 1, true, false));
+                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 3, item == ModItems.DEBRIS_SHIELD ? 2 : 1, true, false));
                     player.getCooldowns().addCooldown(stack, 60);
                 }
                 return InteractionResult.SUCCESS;
@@ -87,7 +87,7 @@ public class CombatGearEvents {
         double power = item == ModItems.INFERNAL_WIND_CHARGE ? 1.85 : 1.25;
         Vec3 look = player.getLookAngle();
         player.setDeltaMovement(look.x * power, Math.max(0.55, look.y * power + 0.35), look.z * power);
-        player.hurtMarked = true;
+        player.// hurtMarked = true;
         player.resetFallDistance();
         level.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.0f);
     }

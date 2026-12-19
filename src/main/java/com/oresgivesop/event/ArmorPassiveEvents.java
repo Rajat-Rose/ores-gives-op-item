@@ -38,7 +38,7 @@ public class ArmorPassiveEvents {
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 12, 0, true, false));
         }
         if (legs.is(ModItems.COAL_LEGGINGS) && player.isSprinting() && player.tickCount % 20 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 4, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 4, 0, true, false));
         }
         if (feet.is(ModItems.COAL_BOOTS)) {
             TempBlockCleanup.placeTempBasalt(level, player.getUUID(), player.blockPosition().below(), TEMP_BASALT_DURATION_TICKS);
@@ -46,12 +46,12 @@ public class ArmorPassiveEvents {
 
         // Tier 2: Copper
         if (legs.is(ModItems.COPPER_LEGGINGS) && player.isSprinting() && player.tickCount % 20 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 4, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 4, 1, true, false));
         }
         if (feet.is(ModItems.COPPER_BOOTS)) {
             player.resetFallDistance();
             if (player.tickCount % 30 == 0) {
-                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 5, 1, true, false));
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 20 * 5, 1, true, false));
             }
         }
 
@@ -60,10 +60,10 @@ public class ArmorPassiveEvents {
             player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 20 * 10, 0, true, false));
         }
         if (chest.is(ModItems.IRON_CHESTPLATE) && player.tickCount % 40 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 5, 0, true, false));
         }
         if (legs.is(ModItems.IRON_LEGGINGS) && player.tickCount % 40 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 5, 0, true, false));
         }
         if (feet.is(ModItems.IRON_BOOTS)) {
             player.resetFallDistance();
@@ -77,7 +77,7 @@ public class ArmorPassiveEvents {
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 10, 0, true, false));
         }
         if (legs.is(ModItems.GOLD_LEGGINGS) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 5, 0, true, false));
         }
         if (feet.is(ModItems.GOLD_BOOTS) && player.tickCount % 40 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 10, 0, true, false));
@@ -85,11 +85,11 @@ public class ArmorPassiveEvents {
 
         // Tier 5: Redstone
         if ((head.is(ModItems.REDSTONE_HELMET) || feet.is(ModItems.REDSTONE_BOOTS)) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 5, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 5, 1, true, false));
         }
         if ((chest.is(ModItems.REDSTONE_CHESTPLATE) || legs.is(ModItems.REDSTONE_LEGGINGS) || feet.is(ModItems.REDSTONE_BOOTS))
                 && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 5, 1, true, false));
         }
 
         // Tier 6: Lapis
@@ -97,10 +97,10 @@ public class ArmorPassiveEvents {
             player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 20 * 10, 0, true, false));
         }
         if (chest.is(ModItems.LAPIS_CHESTPLATE) && player.tickCount % 40 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 5, 0, true, false));
         }
         if (legs.is(ModItems.LAPIS_LEGGINGS) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 5, 0, true, false));
         }
         if (feet.is(ModItems.LAPIS_BOOTS) && player.tickCount % 30 == 0) {
             player.addEffect(new MobEffectInstance(MobEffects.DOLPHINS_GRACE, 20 * 6, 0, true, false));
@@ -117,20 +117,20 @@ public class ArmorPassiveEvents {
 
         // Tier 8: Diamond (Safe Landing Shock Dampener & Feather-Light Descent - no Slow Falling)
         if (head.is(ModItems.DIAMOND_HELMET) && player.tickCount % 40 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 5, 0, true, false));
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 15, 0, true, false));
         }
         if (chest.is(ModItems.DIAMOND_CHESTPLATE) && player.tickCount % 40 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 5, 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 5, 0, true, false));
         }
         if (legs.is(ModItems.DIAMOND_LEGGINGS) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 5, 1, true, false));
         }
         if (feet.is(ModItems.DIAMOND_BOOTS)) {
             player.resetFallDistance();
             if (!player.onGround() && player.getDeltaMovement().y < -0.45) {
                 player.setDeltaMovement(player.getDeltaMovement().x, -0.45, player.getDeltaMovement().z);
-                player.hurtMarked = true;
+                player.// hurtMarked = true;
             }
         }
 
@@ -142,26 +142,26 @@ public class ArmorPassiveEvents {
             }
         }
         if (legs.is(ModItems.QUARTZ_LEGGINGS) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 5, 1, true, false));
         }
         if (feet.is(ModItems.QUARTZ_BOOTS)) {
             player.resetFallDistance();
             if (player.tickCount % 30 == 0) {
-                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 5, 1, true, false));
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 20 * 5, 1, true, false));
             }
         }
 
         // Tier 10: Ancient Debris (Infernal God Tier)
         if (head.is(ModItems.DEBRIS_HELMET) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 5, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 5, 1, true, false));
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 15, 0, true, false));
         }
         if (chest.is(ModItems.DEBRIS_CHESTPLATE) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 5, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 5, 1, true, false));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 5, 0, true, false));
         }
         if (legs.is(ModItems.DEBRIS_LEGGINGS) && player.tickCount % 30 == 0) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 5, 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 5, 1, true, false));
         }
         if (feet.is(ModItems.DEBRIS_BOOTS)) {
             // Magma-Step Grounding + Impact Nullification + Lava Walk
@@ -169,7 +169,7 @@ public class ArmorPassiveEvents {
             player.clearFire();
             if (!player.onGround() && player.getDeltaMovement().y < -1.1) {
                 player.setDeltaMovement(player.getDeltaMovement().x, -1.1, player.getDeltaMovement().z);
-                player.hurtMarked = true;
+                player.// hurtMarked = true;
             }
             TempBlockCleanup.placeTempBasalt(level, player.getUUID(), player.blockPosition().below(), TEMP_BASALT_DURATION_TICKS);
         }

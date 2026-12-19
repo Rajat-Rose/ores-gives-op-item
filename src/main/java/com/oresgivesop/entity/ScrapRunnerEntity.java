@@ -46,7 +46,7 @@ public class ScrapRunnerEntity extends Zombie {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 1));
         }
         return hurt;
     }

@@ -48,7 +48,7 @@ public class PrismStrikerEntity extends Zombie {
 
         if (hurt && target instanceof LivingEntity living) {
             living.addEffect(new net.minecraft.world.effect.MobEffectInstance(
-                    net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 60, 1
+                    net.minecraft.world.effect.MobEffects.SLOWNESS, 60, 1
             ));
 
             Vec3 push = living.position().subtract(this.position()).normalize().scale(1.8);

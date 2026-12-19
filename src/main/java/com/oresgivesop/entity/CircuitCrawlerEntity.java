@@ -44,7 +44,7 @@ public class CircuitCrawlerEntity extends Zombie {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1));
             serverLevel.sendParticles(DustParticleOptions.REDSTONE, living.getX(), living.getY() + 0.6, living.getZ(), 10, 0.3, 0.3, 0.3, 0.04);
         }
         return hurt;

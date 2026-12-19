@@ -44,7 +44,7 @@ public class SoulWraithEntity extends Zombie {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
             living.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 60, 0));
             serverLevel.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, living.getX(), living.getY() + 1.0, living.getZ(), 16, 0.4, 0.4, 0.4, 0.06);
         }

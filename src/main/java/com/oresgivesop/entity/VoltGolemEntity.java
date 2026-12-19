@@ -51,7 +51,7 @@ public class VoltGolemEntity extends Zombie {
             if (this.tickCount % 70 == 0 && this.getTarget() != null && this.getTarget().isAlive()) {
                 for (Entity e : serverLevel.getEntities(this, this.getBoundingBox().inflate(5.0))) {
                     if (e instanceof LivingEntity living && living != this) {
-                        living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                        living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
                         Vec3 push = living.position().subtract(this.position()).normalize().scale(1.5);
                         living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.45, push.z));
                     }

@@ -48,7 +48,7 @@ public class InfernalJuggernautEntity extends Zombie {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
             living.igniteForSeconds(6);
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 80, 1));
             Vec3 push = living.position().subtract(this.position()).normalize().scale(2.2);
             living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.6, push.z));
             serverLevel.sendParticles(ParticleTypes.LAVA, living.getX(), living.getY() + 1.0, living.getZ(), 20, 0.6, 0.6, 0.6, 0.12);

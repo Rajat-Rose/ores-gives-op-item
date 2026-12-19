@@ -34,7 +34,7 @@ public class BoneSummonEvents {
                 return InteractionResult.PASS;
             }
 
-            companion.moveTo(
+            companion.snapTo(
                     serverPlayer.getX() + 1.2,
                     serverPlayer.getY(),
                     serverPlayer.getZ() + 1.2,

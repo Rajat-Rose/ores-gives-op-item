@@ -92,7 +92,7 @@ public class OreDropEvents {
             return;
         }
 
-        mob.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
+        mob.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, random.nextFloat() * 360.0F, 0.0F);
         level.addFreshEntity(mob);
     }
 
@@ -102,7 +102,7 @@ public class OreDropEvents {
             return;
         }
 
-        dog.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, owner.getYRot(), 0.0F);
+        dog.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, owner.getYRot(), 0.0F);
         dog.tame(owner);
         dog.setCustomName(Component.literal(owner.getName().getString() + "'s Tier " + pool.tier() + " Ore Dog"));
         dog.setCustomNameVisible(false);

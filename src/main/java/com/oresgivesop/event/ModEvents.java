@@ -60,12 +60,12 @@ public class ModEvents {
                 if (player.fallDistance > 0.0f || player.getRandom().nextFloat() < 0.35f) {
                     LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
                     if (bolt != null) {
-                        bolt.moveTo(target.position());
+                        bolt.snapTo(target.position());
                         serverLevel.addFreshEntity(bolt);
                     }
                 }
             } else if ((held.is(ModItems.COPPER_SPEAR) || held.is(ModItems.COPPER_MACE)) && entity instanceof LivingEntity target) {
-                target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2));
                 serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, target.getX(), target.getY() + 1.0, target.getZ(), 14, 0.4, 0.4, 0.4, 0.05);
             } else if (held.is(ModItems.IRON_SWORD) && entity instanceof LivingEntity target) {
                 target.hurt(serverLevel.damageSources().playerAttack(player), 3.0f);
@@ -94,14 +94,14 @@ public class ModEvents {
                     target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.REDSTONE_MACE) ? 6.5f : 4.5f);
                     Vec3 pulse = target.position().subtract(player.position()).normalize().scale(1.5);
                     target.setDeltaMovement(target.getDeltaMovement().add(pulse.x, 0.4, pulse.z));
-                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 40, 2));
+                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 2));
                     serverLevel.sendParticles(DustParticleOptions.REDSTONE, target.getX(), target.getY() + 1.0, target.getZ(), 18, 0.5, 0.5, 0.5, 0.05);
                 }
             } else if (held.is(ModItems.LAPIS_SWORD) || held.is(ModItems.LAPIS_MACE) || held.is(ModItems.LAPIS_SPEAR)) {
                 if (entity instanceof LivingEntity target) {
                     target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.LAPIS_MACE) ? 7.0f : 5.0f);
                     target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
-                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 1));
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 70, 1));
                     serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, target.getX(), target.getY() + 0.5, target.getZ(), 10));
                     serverLevel.sendParticles(ParticleTypes.ENCHANT, target.getX(), target.getY() + 1.0, target.getZ(), 22, 0.5, 0.5, 0.5, 0.08);
                 }
@@ -126,7 +126,7 @@ public class ModEvents {
             } else if (held.is(ModItems.QUARTZ_SWORD) || held.is(ModItems.QUARTZ_MACE) || held.is(ModItems.QUARTZ_SPEAR)) {
                 if (entity instanceof LivingEntity target) {
                     target.hurt(serverLevel.damageSources().playerAttack(player), held.is(ModItems.QUARTZ_MACE) ? 8.5f : 6.0f);
-                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 1));
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 70, 1));
                     Vec3 blinkBehind = target.position().subtract(player.getLookAngle().scale(2.5));
                     player.teleportTo(blinkBehind.x, target.getY(), blinkBehind.z);
                     serverLevel.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.5, 0.5, 0.5, 0.1);
@@ -157,7 +157,7 @@ public class ModEvents {
                     Block.popResource(serverLevel, pos, drop);
                 }
             } else if (tool.is(ModItems.COPPER_PICKAXE)) {
-                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 10, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 10, 1));
             } else if (tool.is(ModItems.COPPER_SHOVEL) && (block == Blocks.SAND || block == Blocks.RED_SAND || block == Blocks.GRAVEL)) {
                 serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.04);
             } else if (tool.is(ModItems.IRON_PICKAXE) && !miningArea) {
@@ -174,8 +174,8 @@ public class ModEvents {
                     Block.popResource(serverLevel, pos, new ItemStack(Items.GOLD_NUGGET));
                 }
             } else if (tool.is(ModItems.REDSTONE_PICKAXE) || tool.is(ModItems.REDSTONE_AXE) || tool.is(ModItems.REDSTONE_SHOVEL)) {
-                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 12, 2));
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 8, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 12, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 8, 1));
             } else if (tool.is(ModItems.LAPIS_PICKAXE) || tool.is(ModItems.LAPIS_AXE) || tool.is(ModItems.LAPIS_SHOVEL) || tool.is(ModItems.LAPIS_HOE)) {
                 serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 6));
                 serverLevel.sendParticles(ParticleTypes.ENCHANT, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.04);
@@ -188,7 +188,7 @@ public class ModEvents {
                 serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 8));
                 serverLevel.sendParticles(ParticleTypes.CRIT, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 10, 0.3, 0.3, 0.3, 0.06);
             } else if (tool.is(ModItems.QUARTZ_PICKAXE) || tool.is(ModItems.QUARTZ_AXE) || tool.is(ModItems.QUARTZ_SHOVEL) || tool.is(ModItems.QUARTZ_HOE)) {
-                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 10, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 10, 1));
                 serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 7));
                 serverLevel.sendParticles(ParticleTypes.PORTAL, pos.getX() + 0.5, pos.getY() + 0.8, pos.getZ() + 0.5, 8, 0.3, 0.3, 0.3, 0.05);
             }
@@ -226,18 +226,18 @@ public class ModEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 45, 0));
                 player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 45, 0));
             } else if (stack.is(ModItems.CHARGED_COPPER_APPLE)) {
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
-                player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 45, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 20 * 45, 1));
             } else if (stack.is(ModItems.IRONCLAD_BERRY)) {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 1));
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 45, 0));
+                player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 45, 0));
             } else if (stack.is(ModItems.GILDED_HONEY_BREAD)) {
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.LUCK, 20 * 45, 1));
             } else if (stack.is(ModItems.REDSTONE_ENERGY_CRYSTAL)) {
-                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 45, 2));
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 45, 2));
             } else if (stack.is(ModItems.ARCANE_LAPIS_TART)) {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
                 player.giveExperienceLevels(3);
@@ -247,17 +247,17 @@ public class ModEvents {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
             } else if (stack.is(ModItems.BRILLIANT_DIAMOND_FRUIT)) {
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 60, 2));
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 45, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 45, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 1));
             } else if (stack.is(ModItems.QUARTZ_SOUL_CANDY)) {
                 player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20 * 45, 0));
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 45, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 45, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 45, 0));
             } else if (stack.is(ModItems.COAL_WIND_CHARGE)) {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.4, 0.95, look.z * 1.4));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(4.5));
                     for (Entity e : nearby) {
@@ -280,14 +280,14 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.75, 1.15, look.z * 1.75));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.0));
                     for (Entity e : nearby) {
                         if (e instanceof LivingEntity living) {
                             Vec3 push = living.position().subtract(player.position()).normalize().scale(1.8);
                             living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.75, push.z));
-                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
                         }
                     }
 
@@ -303,7 +303,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.5, 0.85, look.z * 1.5));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
                     for (Entity e : nearby) {
@@ -326,14 +326,14 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.65, 1.05, look.z * 1.65));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
                     for (Entity e : nearby) {
                         if (e instanceof LivingEntity living) {
                             Vec3 push = living.position().subtract(player.position()).normalize().scale(2.0);
                             living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.7, push.z));
-                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+                            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1));
                         }
                     }
 
@@ -350,8 +350,8 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.0, 1.1, look.z * 2.0));
-                    player.hurtMarked = true;
-                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 6, 2));
+                    player.// hurtMarked = true;
+                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 6, 2));
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
                     for (Entity e : nearby) {
@@ -373,7 +373,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.85, 1.15, look.z * 1.85));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.0));
                     for (Entity e : nearby) {
@@ -381,7 +381,7 @@ public class ModEvents {
                             Vec3 push = living.position().subtract(player.position()).normalize().scale(2.0);
                             living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.75, push.z));
                             living.addEffect(new MobEffectInstance(MobEffects.GLOWING, 80, 0));
-                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
                         }
                     }
 
@@ -398,7 +398,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.8, 1.1, look.z * 1.8));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.0));
                     for (Entity e : nearby) {
@@ -421,7 +421,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.0, 1.2, look.z * 2.0));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.5));
                     for (Entity e : nearby) {
@@ -444,14 +444,14 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.1, 1.15, look.z * 2.1));
-                    player.hurtMarked = true;
+                    player.// hurtMarked = true;
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.0));
                     for (Entity e : nearby) {
                         if (e instanceof LivingEntity living) {
                             Vec3 push = living.position().subtract(player.position()).normalize().scale(2.2);
                             living.setDeltaMovement(living.getDeltaMovement().add(push.x, 0.75, push.z));
-                            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
                         }
                     }
 
@@ -503,7 +503,7 @@ public class ModEvents {
                 copperTotem.shrink(1);
                 player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.6f));
                 player.removeAllEffects();
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 25, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 1));
 
                 Level level = player.level();
@@ -513,7 +513,7 @@ public class ModEvents {
                         if (e instanceof LivingEntity living) {
                             LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
                             if (bolt != null) {
-                                bolt.moveTo(living.position());
+                                bolt.snapTo(living.position());
                                 serverLevel.addFreshEntity(bolt);
                             }
                         }
@@ -529,7 +529,7 @@ public class ModEvents {
                 ironTotem.shrink(1);
                 player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.7f));
                 player.removeAllEffects();
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 30, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 30, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 30, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 1));
 
@@ -565,8 +565,8 @@ public class ModEvents {
                 redstoneTotem.shrink(1);
                 player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.75f));
                 player.removeAllEffects();
-                player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 35, 2));
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 35, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 35, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 35, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 1));
 
                 Level level = player.level();
@@ -617,8 +617,8 @@ public class ModEvents {
                 diamondTotem.shrink(1);
                 player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.85f));
                 player.removeAllEffects();
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 35, 1));
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 40, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 35, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 40, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 25, 1));
 
                 Level level = player.level();
@@ -635,7 +635,7 @@ public class ModEvents {
                 player.setHealth(Math.max(1.0f, player.getMaxHealth() * 0.85f));
                 player.removeAllEffects();
                 player.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 20 * 30, 0));
-                player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 30, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 30, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 25, 1));
 
                 Level level = player.level();
@@ -653,8 +653,8 @@ public class ModEvents {
                 debrisTotem.shrink(1);
                 player.setHealth(player.getMaxHealth());
                 player.removeAllEffects();
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 60, 2));
-                player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 60, 1));
+                player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 60, 2));
+                player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 60, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 60, 2));
 
                 Level level = player.level();

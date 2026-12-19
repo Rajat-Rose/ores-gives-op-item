@@ -49,7 +49,7 @@ public class ShardSpitterEntity extends Zombie {
         boolean hurt = super.doHurtTarget(serverLevel, target);
 
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
 
             Vec3 push = living.position().subtract(this.position()).normalize().scale(1.7);
 

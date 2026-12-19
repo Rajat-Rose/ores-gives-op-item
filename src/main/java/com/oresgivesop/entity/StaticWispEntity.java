@@ -51,7 +51,7 @@ public class StaticWispEntity extends Skeleton {
                         .subtract(this.position().add(0, this.getEyeHeight(), 0)).normalize();
                 serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, this.getX() + dir.x, this.getEyeY(), this.getZ() + dir.z, 12, 0.15, 0.15, 0.15, 0.03);
                 if (this.distanceTo(target) <= 7.0) {
-                    target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1));
                     target.hurt(serverLevel.damageSources().mobAttack(this), 6.0f);
                 }
             }

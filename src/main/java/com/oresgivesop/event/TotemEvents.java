@@ -70,7 +70,7 @@ public class TotemEvents {
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 15, 0));
         } else if (totem == ModItems.IRON_TOTEM) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 15, 1));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 15, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 15, 0));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 20, 0));
         } else if (totem == ModItems.GOLD_TOTEM) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 1));
@@ -78,8 +78,8 @@ public class TotemEvents {
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 30, 0));
         } else if (totem == ModItems.REDSTONE_TOTEM) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 18, 1));
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 1));
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 25, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 25, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 25, 1));
         } else if (totem == ModItems.LAPIS_TOTEM) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 1));
             player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 20 * 30, 0));
@@ -90,20 +90,20 @@ public class TotemEvents {
             player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 20 * 40, 1));
         } else if (totem == ModItems.DIAMOND_TOTEM) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 25, 2));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 25, 1));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 25, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 25, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 25, 1));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 40, 2));
         } else if (totem == ModItems.QUARTZ_TOTEM) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 2));
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 35, 2));
-            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 30, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 35, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 20 * 30, 1));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
         } else if (totem == ModItems.DEBRIS_TOTEM) {
             player.clearFire();
             player.resetFallDistance();
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 40, 3));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 40, 2));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 40, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 40, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 40, 2));
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 60, 0));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 60, 3));
         }

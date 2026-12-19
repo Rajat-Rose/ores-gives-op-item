@@ -71,7 +71,7 @@ public class ToolFoodEvents {
 
     private static void handlePickaxeBreak(ServerLevel level, ServerPlayer player, BlockPos pos, BlockState state, Item item) {
         if (item == ModItems.REDSTONE_PICKAXE || item == ModItems.DIAMOND_PICKAXE || item == ModItems.DEBRIS_PICKAXE) {
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 4, item == ModItems.DEBRIS_PICKAXE ? 2 : 1, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 4, item == ModItems.DEBRIS_PICKAXE ? 2 : 1, true, false));
         }
 
         if (item == ModItems.DEBRIS_PICKAXE && state.is(Blocks.OBSIDIAN)) {
@@ -87,7 +87,7 @@ public class ToolFoodEvents {
 
     private static void handleShovelBreak(ServerPlayer player, Item item) {
         if (item == ModItems.COPPER_SHOVEL || item == ModItems.GOLD_SHOVEL || item == ModItems.DEBRIS_SHOVEL) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 3, item == ModItems.DEBRIS_SHOVEL ? 1 : 0, true, false));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 3, item == ModItems.DEBRIS_SHOVEL ? 1 : 0, true, false));
         }
     }
 
@@ -106,14 +106,14 @@ public class ToolFoodEvents {
         if (item == ModItems.SMOKED_COAL_STEAK) {
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 20, 0));
         } else if (item == ModItems.CHARGED_COPPER_APPLE) {
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 25, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 25, 1));
         } else if (item == ModItems.IRONCLAD_BERRY) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 25, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 25, 0));
         } else if (item == ModItems.GILDED_HONEY_BREAD) {
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 40, 1));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 10, 1));
         } else if (item == ModItems.REDSTONE_ENERGY_CRYSTAL) {
-            player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 20 * 30, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 30, 2));
         } else if (item == ModItems.ARCANE_LAPIS_TART) {
             player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 20 * 60, 0));
             player.addEffect(new MobEffectInstance(MobEffects.CONDUIT_POWER, 20 * 30, 0));
@@ -121,16 +121,16 @@ public class ToolFoodEvents {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 2));
             player.addEffect(new MobEffectInstance(MobEffects.HERO_OF_THE_VILLAGE, 20 * 45, 1));
         } else if (item == ModItems.BRILLIANT_DIAMOND_FRUIT) {
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 35, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 35, 1));
             player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 45, 2));
         } else if (item == ModItems.QUARTZ_SOUL_CANDY) {
-            player.addEffect(new MobEffectInstance(MobEffects.JUMP, 20 * 35, 1));
-            player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 20 * 35, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 20 * 35, 1));
+            player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 35, 1));
         } else if (item == ModItems.MAGMA_CORE_AMBROSIA) {
             player.clearFire();
             player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 90, 0));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 20 * 45, 2));
-            player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 20 * 45, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 45, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 45, 2));
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 2));
         }
     }

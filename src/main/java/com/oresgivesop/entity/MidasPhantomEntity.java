@@ -46,7 +46,7 @@ public class MidasPhantomEntity extends Zombie {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
             living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
         }
         return hurt;
     }
