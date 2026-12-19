@@ -5,9 +5,8 @@ import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.food.FoodProperties;
-import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -75,10 +74,13 @@ public class ModItems {
             .build();
 
     private static Item wearableArmor(String name, ArmorMaterial material, ArmorType slotType, int durability) {
-        return register(name, new ArmorItem(material, slotType, new Item.Properties().durability(durability)));
+        Item.Properties props = new Item.Properties()
+                .humanoidArmor(material, slotType)
+                .durability(durability);
+        return register(name, new Item(props));
     }
 
-    // Tier 1: Coal Ore (Wearable Armor)
+    // Tier 1: Coal Ore
     public static final Item COAL_HELMET = wearableArmor("coal_helmet", ModArmorMaterials.COAL, ArmorType.HELMET, 120);
     public static final Item COAL_CHESTPLATE = wearableArmor("coal_chestplate", ModArmorMaterials.COAL, ArmorType.CHESTPLATE, 170);
     public static final Item COAL_LEGGINGS = wearableArmor("coal_leggings", ModArmorMaterials.COAL, ArmorType.LEGGINGS, 160);
@@ -94,12 +96,11 @@ public class ModItems {
     public static final Item COAL_MACE = register("coal_mace", new Item(new Item.Properties()));
     public static final Item COAL_TOTEM = register("coal_totem", new Item(new Item.Properties()));
     public static final Item COAL_WIND_CHARGE = register("coal_wind_charge", new Item(new Item.Properties()));
-
     public static final Item SMOKED_COAL_STEAK = register("smoked_coal_steak",
             new Item(new Item.Properties().food(SMOKED_COAL_STEAK_FOOD)));
     public static final Item COAL_BONE = register("coal_bone", new Item(new Item.Properties()));
 
-    // Tier 2: Copper Ore (Wearable Armor)
+    // Tier 2: Copper Ore
     public static final Item COPPER_HELMET = wearableArmor("copper_helmet", ModArmorMaterials.COPPER, ArmorType.HELMET, 165);
     public static final Item COPPER_CHESTPLATE = wearableArmor("copper_chestplate", ModArmorMaterials.COPPER, ArmorType.CHESTPLATE, 240);
     public static final Item COPPER_LEGGINGS = wearableArmor("copper_leggings", ModArmorMaterials.COPPER, ArmorType.LEGGINGS, 225);
@@ -115,12 +116,11 @@ public class ModItems {
     public static final Item COPPER_MACE = register("copper_mace", new Item(new Item.Properties()));
     public static final Item COPPER_TOTEM = register("copper_totem", new Item(new Item.Properties()));
     public static final Item STORM_WIND_CHARGE = register("storm_wind_charge", new Item(new Item.Properties()));
-
     public static final Item CHARGED_COPPER_APPLE = register("charged_copper_apple",
             new Item(new Item.Properties().food(CHARGED_COPPER_APPLE_FOOD)));
     public static final Item COPPER_BONE = register("copper_bone", new Item(new Item.Properties()));
 
-    // Tier 3: Iron Ore (Wearable Armor)
+    // Tier 3: Iron Ore
     public static final Item IRON_HELMET = wearableArmor("iron_helmet", ModArmorMaterials.IRON, ArmorType.HELMET, 220);
     public static final Item IRON_CHESTPLATE = wearableArmor("iron_chestplate", ModArmorMaterials.IRON, ArmorType.CHESTPLATE, 320);
     public static final Item IRON_LEGGINGS = wearableArmor("iron_leggings", ModArmorMaterials.IRON, ArmorType.LEGGINGS, 300);
@@ -136,12 +136,11 @@ public class ModItems {
     public static final Item IRON_MACE = register("iron_mace", new Item(new Item.Properties()));
     public static final Item IRON_TOTEM = register("iron_totem", new Item(new Item.Properties()));
     public static final Item STEEL_WIND_CHARGE = register("steel_wind_charge", new Item(new Item.Properties()));
-
     public static final Item IRONCLAD_BERRY = register("ironclad_berry",
             new Item(new Item.Properties().food(IRONCLAD_BERRY_FOOD)));
     public static final Item IRON_BONE = register("iron_bone", new Item(new Item.Properties()));
 
-    // Tier 4: Gold Ore (Wearable Armor)
+    // Tier 4: Gold Ore
     public static final Item GOLD_HELMET = wearableArmor("gold_helmet", ModArmorMaterials.GOLD, ArmorType.HELMET, 140);
     public static final Item GOLD_CHESTPLATE = wearableArmor("gold_chestplate", ModArmorMaterials.GOLD, ArmorType.CHESTPLATE, 200);
     public static final Item GOLD_LEGGINGS = wearableArmor("gold_leggings", ModArmorMaterials.GOLD, ArmorType.LEGGINGS, 185);
@@ -157,12 +156,11 @@ public class ModItems {
     public static final Item GOLD_MACE = register("gold_mace", new Item(new Item.Properties()));
     public static final Item GOLD_TOTEM = register("gold_totem", new Item(new Item.Properties()));
     public static final Item GILDED_WIND_CHARGE = register("gilded_wind_charge", new Item(new Item.Properties()));
-
     public static final Item GILDED_HONEY_BREAD = register("gilded_honey_bread",
             new Item(new Item.Properties().food(GILDED_HONEY_BREAD_FOOD)));
     public static final Item GOLD_BONE = register("gold_bone", new Item(new Item.Properties()));
 
-    // Tier 5: Redstone Ore (Wearable Armor)
+    // Tier 5: Redstone Ore
     public static final Item REDSTONE_HELMET = wearableArmor("redstone_helmet", ModArmorMaterials.REDSTONE, ArmorType.HELMET, 240);
     public static final Item REDSTONE_CHESTPLATE = wearableArmor("redstone_chestplate", ModArmorMaterials.REDSTONE, ArmorType.CHESTPLATE, 350);
     public static final Item REDSTONE_LEGGINGS = wearableArmor("redstone_leggings", ModArmorMaterials.REDSTONE, ArmorType.LEGGINGS, 325);
@@ -178,12 +176,11 @@ public class ModItems {
     public static final Item REDSTONE_MACE = register("redstone_mace", new Item(new Item.Properties()));
     public static final Item REDSTONE_TOTEM = register("redstone_totem", new Item(new Item.Properties()));
     public static final Item PULSE_WIND_CHARGE = register("pulse_wind_charge", new Item(new Item.Properties()));
-
     public static final Item REDSTONE_ENERGY_CRYSTAL = register("redstone_energy_crystal",
             new Item(new Item.Properties().food(REDSTONE_ENERGY_CRYSTAL_FOOD)));
     public static final Item REDSTONE_BONE = register("redstone_bone", new Item(new Item.Properties()));
 
-    // Tier 6: Lapis Lazuli Ore (Wearable Armor)
+    // Tier 6: Lapis Lazuli Ore
     public static final Item LAPIS_HELMET = wearableArmor("lapis_helmet", ModArmorMaterials.LAPIS, ArmorType.HELMET, 250);
     public static final Item LAPIS_CHESTPLATE = wearableArmor("lapis_chestplate", ModArmorMaterials.LAPIS, ArmorType.CHESTPLATE, 360);
     public static final Item LAPIS_LEGGINGS = wearableArmor("lapis_leggings", ModArmorMaterials.LAPIS, ArmorType.LEGGINGS, 340);
@@ -199,12 +196,11 @@ public class ModItems {
     public static final Item LAPIS_MACE = register("lapis_mace", new Item(new Item.Properties()));
     public static final Item LAPIS_TOTEM = register("lapis_totem", new Item(new Item.Properties()));
     public static final Item ARCANE_WIND_CHARGE = register("arcane_wind_charge", new Item(new Item.Properties()));
-
     public static final Item ARCANE_LAPIS_TART = register("arcane_lapis_tart",
             new Item(new Item.Properties().food(ARCANE_LAPIS_TART_FOOD)));
     public static final Item LAPIS_BONE = register("lapis_bone", new Item(new Item.Properties()));
 
-    // Tier 7: Emerald Ore (Wearable Armor)
+    // Tier 7: Emerald Ore
     public static final Item EMERALD_HELMET = wearableArmor("emerald_helmet", ModArmorMaterials.EMERALD, ArmorType.HELMET, 363);
     public static final Item EMERALD_CHESTPLATE = wearableArmor("emerald_chestplate", ModArmorMaterials.EMERALD, ArmorType.CHESTPLATE, 528);
     public static final Item EMERALD_LEGGINGS = wearableArmor("emerald_leggings", ModArmorMaterials.EMERALD, ArmorType.LEGGINGS, 495);
@@ -220,12 +216,11 @@ public class ModItems {
     public static final Item EMERALD_MACE = register("emerald_mace", new Item(new Item.Properties()));
     public static final Item EMERALD_TOTEM = register("emerald_totem", new Item(new Item.Properties()));
     public static final Item VERDANT_WIND_CHARGE = register("verdant_wind_charge", new Item(new Item.Properties()));
-
     public static final Item EMERALD_BLESSING_FRUIT = register("emerald_blessing_fruit",
             new Item(new Item.Properties().food(EMERALD_BLESSING_FRUIT_FOOD)));
     public static final Item EMERALD_BONE = register("emerald_bone", new Item(new Item.Properties()));
 
-    // Tier 8: Diamond Ore (Wearable Armor)
+    // Tier 8: Diamond Ore
     public static final Item DIAMOND_HELMET = wearableArmor("diamond_helmet", ModArmorMaterials.DIAMOND, ArmorType.HELMET, 400);
     public static final Item DIAMOND_CHESTPLATE = wearableArmor("diamond_chestplate", ModArmorMaterials.DIAMOND, ArmorType.CHESTPLATE, 580);
     public static final Item DIAMOND_LEGGINGS = wearableArmor("diamond_leggings", ModArmorMaterials.DIAMOND, ArmorType.LEGGINGS, 540);
@@ -241,12 +236,11 @@ public class ModItems {
     public static final Item DIAMOND_MACE = register("diamond_mace", new Item(new Item.Properties()));
     public static final Item DIAMOND_TOTEM = register("diamond_totem", new Item(new Item.Properties()));
     public static final Item DIAMOND_WIND_CHARGE = register("diamond_wind_charge", new Item(new Item.Properties()));
-
     public static final Item BRILLIANT_DIAMOND_FRUIT = register("brilliant_diamond_fruit",
             new Item(new Item.Properties().food(BRILLIANT_DIAMOND_FRUIT_FOOD)));
     public static final Item DIAMOND_BONE = register("diamond_bone", new Item(new Item.Properties()));
 
-    // Tier 9: Nether Quartz Ore (Wearable Armor)
+    // Tier 9: Nether Quartz Ore
     public static final Item QUARTZ_HELMET = wearableArmor("quartz_helmet", ModArmorMaterials.QUARTZ, ArmorType.HELMET, 430);
     public static final Item QUARTZ_CHESTPLATE = wearableArmor("quartz_chestplate", ModArmorMaterials.QUARTZ, ArmorType.CHESTPLATE, 620);
     public static final Item QUARTZ_LEGGINGS = wearableArmor("quartz_leggings", ModArmorMaterials.QUARTZ, ArmorType.LEGGINGS, 580);
@@ -262,12 +256,11 @@ public class ModItems {
     public static final Item QUARTZ_MACE = register("quartz_mace", new Item(new Item.Properties()));
     public static final Item QUARTZ_TOTEM = register("quartz_totem", new Item(new Item.Properties()));
     public static final Item RIFT_WIND_CHARGE = register("rift_wind_charge", new Item(new Item.Properties()));
-
     public static final Item QUARTZ_SOUL_CANDY = register("quartz_soul_candy",
             new Item(new Item.Properties().food(QUARTZ_SOUL_CANDY_FOOD)));
     public static final Item QUARTZ_BONE = register("quartz_bone", new Item(new Item.Properties()));
 
-    // Tier 10: Ancient Debris (Wearable Armor)
+    // Tier 10: Ancient Debris
     public static final Item DEBRIS_HELMET = wearableArmor("debris_helmet", ModArmorMaterials.DEBRIS, ArmorType.HELMET, 520);
     public static final Item DEBRIS_CHESTPLATE = wearableArmor("debris_chestplate", ModArmorMaterials.DEBRIS, ArmorType.CHESTPLATE, 760);
     public static final Item DEBRIS_LEGGINGS = wearableArmor("debris_leggings", ModArmorMaterials.DEBRIS, ArmorType.LEGGINGS, 710);
@@ -283,187 +276,62 @@ public class ModItems {
     public static final Item DEBRIS_MACE = register("debris_mace", new Item(new Item.Properties()));
     public static final Item DEBRIS_TOTEM = register("debris_totem", new Item(new Item.Properties()));
     public static final Item INFERNAL_WIND_CHARGE = register("infernal_wind_charge", new Item(new Item.Properties()));
-
     public static final Item MAGMA_CORE_AMBROSIA = register("magma_core_ambrosia",
             new Item(new Item.Properties().food(MAGMA_CORE_AMBROSIA_FOOD)));
     public static final Item DEBRIS_BONE = register("debris_bone", new Item(new Item.Properties()));
 
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
-            ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
+            Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
             FabricItemGroup.builder()
                     .title(Component.translatable("itemGroup.oresgivesop.main"))
                     .icon(() -> new ItemStack(COAL_SWORD))
                     .displayItems((parameters, output) -> {
-                        output.accept(COAL_HELMET);
-                        output.accept(COAL_CHESTPLATE);
-                        output.accept(COAL_LEGGINGS);
-                        output.accept(COAL_BOOTS);
-                        output.accept(COAL_SWORD);
-                        output.accept(COAL_PICKAXE);
-                        output.accept(COAL_AXE);
-                        output.accept(COAL_HOE);
-                        output.accept(COAL_SHOVEL);
-                        output.accept(COAL_SPEAR);
-                        output.accept(COAL_SHIELD);
-                        output.accept(COAL_MACE);
-                        output.accept(COAL_TOTEM);
-                        output.accept(COAL_WIND_CHARGE);
-                        output.accept(SMOKED_COAL_STEAK);
-                        output.accept(COAL_BONE);
-
-                        output.accept(COPPER_HELMET);
-                        output.accept(COPPER_CHESTPLATE);
-                        output.accept(COPPER_LEGGINGS);
-                        output.accept(COPPER_BOOTS);
-                        output.accept(COPPER_SWORD);
-                        output.accept(COPPER_PICKAXE);
-                        output.accept(COPPER_AXE);
-                        output.accept(COPPER_HOE);
-                        output.accept(COPPER_SHOVEL);
-                        output.accept(COPPER_SPEAR);
-                        output.accept(COPPER_SHIELD);
-                        output.accept(COPPER_MACE);
-                        output.accept(COPPER_TOTEM);
-                        output.accept(STORM_WIND_CHARGE);
-                        output.accept(CHARGED_COPPER_APPLE);
-                        output.accept(COPPER_BONE);
-
-                        output.accept(IRON_HELMET);
-                        output.accept(IRON_CHESTPLATE);
-                        output.accept(IRON_LEGGINGS);
-                        output.accept(IRON_BOOTS);
-                        output.accept(IRON_SWORD);
-                        output.accept(IRON_PICKAXE);
-                        output.accept(IRON_AXE);
-                        output.accept(IRON_HOE);
-                        output.accept(IRON_SHOVEL);
-                        output.accept(IRON_SPEAR);
-                        output.accept(IRON_SHIELD);
-                        output.accept(IRON_MACE);
-                        output.accept(IRON_TOTEM);
-                        output.accept(STEEL_WIND_CHARGE);
-                        output.accept(IRONCLAD_BERRY);
-                        output.accept(IRON_BONE);
-
-                        output.accept(GOLD_HELMET);
-                        output.accept(GOLD_CHESTPLATE);
-                        output.accept(GOLD_LEGGINGS);
-                        output.accept(GOLD_BOOTS);
-                        output.accept(GOLD_SWORD);
-                        output.accept(GOLD_PICKAXE);
-                        output.accept(GOLD_AXE);
-                        output.accept(GOLD_HOE);
-                        output.accept(GOLD_SHOVEL);
-                        output.accept(GOLD_SPEAR);
-                        output.accept(GOLD_SHIELD);
-                        output.accept(GOLD_MACE);
-                        output.accept(GOLD_TOTEM);
-                        output.accept(GILDED_WIND_CHARGE);
-                        output.accept(GILDED_HONEY_BREAD);
-                        output.accept(GOLD_BONE);
-
-                        output.accept(REDSTONE_HELMET);
-                        output.accept(REDSTONE_CHESTPLATE);
-                        output.accept(REDSTONE_LEGGINGS);
-                        output.accept(REDSTONE_BOOTS);
-                        output.accept(REDSTONE_SWORD);
-                        output.accept(REDSTONE_PICKAXE);
-                        output.accept(REDSTONE_AXE);
-                        output.accept(REDSTONE_HOE);
-                        output.accept(REDSTONE_SHOVEL);
-                        output.accept(REDSTONE_SPEAR);
-                        output.accept(REDSTONE_SHIELD);
-                        output.accept(REDSTONE_MACE);
-                        output.accept(REDSTONE_TOTEM);
-                        output.accept(PULSE_WIND_CHARGE);
-                        output.accept(REDSTONE_ENERGY_CRYSTAL);
-                        output.accept(REDSTONE_BONE);
-
-                        output.accept(LAPIS_HELMET);
-                        output.accept(LAPIS_CHESTPLATE);
-                        output.accept(LAPIS_LEGGINGS);
-                        output.accept(LAPIS_BOOTS);
-                        output.accept(LAPIS_SWORD);
-                        output.accept(LAPIS_PICKAXE);
-                        output.accept(LAPIS_AXE);
-                        output.accept(LAPIS_HOE);
-                        output.accept(LAPIS_SHOVEL);
-                        output.accept(LAPIS_SPEAR);
-                        output.accept(LAPIS_SHIELD);
-                        output.accept(LAPIS_MACE);
-                        output.accept(LAPIS_TOTEM);
-                        output.accept(ARCANE_WIND_CHARGE);
-                        output.accept(ARCANE_LAPIS_TART);
-                        output.accept(LAPIS_BONE);
-
-                        output.accept(EMERALD_HELMET);
-                        output.accept(EMERALD_CHESTPLATE);
-                        output.accept(EMERALD_LEGGINGS);
-                        output.accept(EMERALD_BOOTS);
-                        output.accept(EMERALD_SWORD);
-                        output.accept(EMERALD_PICKAXE);
-                        output.accept(EMERALD_AXE);
-                        output.accept(EMERALD_HOE);
-                        output.accept(EMERALD_SHOVEL);
-                        output.accept(EMERALD_SPEAR);
-                        output.accept(EMERALD_SHIELD);
-                        output.accept(EMERALD_MACE);
-                        output.accept(EMERALD_TOTEM);
-                        output.accept(VERDANT_WIND_CHARGE);
-                        output.accept(EMERALD_BLESSING_FRUIT);
-                        output.accept(EMERALD_BONE);
-
-                        output.accept(DIAMOND_HELMET);
-                        output.accept(DIAMOND_CHESTPLATE);
-                        output.accept(DIAMOND_LEGGINGS);
-                        output.accept(DIAMOND_BOOTS);
-                        output.accept(DIAMOND_SWORD);
-                        output.accept(DIAMOND_PICKAXE);
-                        output.accept(DIAMOND_AXE);
-                        output.accept(DIAMOND_HOE);
-                        output.accept(DIAMOND_SHOVEL);
-                        output.accept(DIAMOND_SPEAR);
-                        output.accept(DIAMOND_SHIELD);
-                        output.accept(DIAMOND_MACE);
-                        output.accept(DIAMOND_TOTEM);
-                        output.accept(DIAMOND_WIND_CHARGE);
-                        output.accept(BRILLIANT_DIAMOND_FRUIT);
-                        output.accept(DIAMOND_BONE);
-
-                        output.accept(QUARTZ_HELMET);
-                        output.accept(QUARTZ_CHESTPLATE);
-                        output.accept(QUARTZ_LEGGINGS);
-                        output.accept(QUARTZ_BOOTS);
-                        output.accept(QUARTZ_SWORD);
-                        output.accept(QUARTZ_PICKAXE);
-                        output.accept(QUARTZ_AXE);
-                        output.accept(QUARTZ_HOE);
-                        output.accept(QUARTZ_SHOVEL);
-                        output.accept(QUARTZ_SPEAR);
-                        output.accept(QUARTZ_SHIELD);
-                        output.accept(QUARTZ_MACE);
-                        output.accept(QUARTZ_TOTEM);
-                        output.accept(RIFT_WIND_CHARGE);
-                        output.accept(QUARTZ_SOUL_CANDY);
-                        output.accept(QUARTZ_BONE);
-
-                        output.accept(DEBRIS_HELMET);
-                        output.accept(DEBRIS_CHESTPLATE);
-                        output.accept(DEBRIS_LEGGINGS);
-                        output.accept(DEBRIS_BOOTS);
-                        output.accept(DEBRIS_SWORD);
-                        output.accept(DEBRIS_PICKAXE);
-                        output.accept(DEBRIS_AXE);
-                        output.accept(DEBRIS_HOE);
-                        output.accept(DEBRIS_SHOVEL);
-                        output.accept(DEBRIS_SPEAR);
-                        output.accept(DEBRIS_SHIELD);
-                        output.accept(DEBRIS_MACE);
-                        output.accept(DEBRIS_TOTEM);
-                        output.accept(INFERNAL_WIND_CHARGE);
-                        output.accept(MAGMA_CORE_AMBROSIA);
-                        output.accept(DEBRIS_BONE);
+                        Item[] items = {
+                                COAL_HELMET, COAL_CHESTPLATE, COAL_LEGGINGS, COAL_BOOTS,
+                                COAL_SWORD, COAL_PICKAXE, COAL_AXE, COAL_HOE, COAL_SHOVEL,
+                                COAL_SPEAR, COAL_SHIELD, COAL_MACE, COAL_TOTEM, COAL_WIND_CHARGE,
+                                SMOKED_COAL_STEAK, COAL_BONE,
+                                COPPER_HELMET, COPPER_CHESTPLATE, COPPER_LEGGINGS, COPPER_BOOTS,
+                                COPPER_SWORD, COPPER_PICKAXE, COPPER_AXE, COPPER_HOE, COPPER_SHOVEL,
+                                COPPER_SPEAR, COPPER_SHIELD, COPPER_MACE, COPPER_TOTEM, STORM_WIND_CHARGE,
+                                CHARGED_COPPER_APPLE, COPPER_BONE,
+                                IRON_HELMET, IRON_CHESTPLATE, IRON_LEGGINGS, IRON_BOOTS,
+                                IRON_SWORD, IRON_PICKAXE, IRON_AXE, IRON_HOE, IRON_SHOVEL,
+                                IRON_SPEAR, IRON_SHIELD, IRON_MACE, IRON_TOTEM, STEEL_WIND_CHARGE,
+                                IRONCLAD_BERRY, IRON_BONE,
+                                GOLD_HELMET, GOLD_CHESTPLATE, GOLD_LEGGINGS, GOLD_BOOTS,
+                                GOLD_SWORD, GOLD_PICKAXE, GOLD_AXE, GOLD_HOE, GOLD_SHOVEL,
+                                GOLD_SPEAR, GOLD_SHIELD, GOLD_MACE, GOLD_TOTEM, GILDED_WIND_CHARGE,
+                                GILDED_HONEY_BREAD, GOLD_BONE,
+                                REDSTONE_HELMET, REDSTONE_CHESTPLATE, REDSTONE_LEGGINGS, REDSTONE_BOOTS,
+                                REDSTONE_SWORD, REDSTONE_PICKAXE, REDSTONE_AXE, REDSTONE_HOE, REDSTONE_SHOVEL,
+                                REDSTONE_SPEAR, REDSTONE_SHIELD, REDSTONE_MACE, REDSTONE_TOTEM, PULSE_WIND_CHARGE,
+                                REDSTONE_ENERGY_CRYSTAL, REDSTONE_BONE,
+                                LAPIS_HELMET, LAPIS_CHESTPLATE, LAPIS_LEGGINGS, LAPIS_BOOTS,
+                                LAPIS_SWORD, LAPIS_PICKAXE, LAPIS_AXE, LAPIS_HOE, LAPIS_SHOVEL,
+                                LAPIS_SPEAR, LAPIS_SHIELD, LAPIS_MACE, LAPIS_TOTEM, ARCANE_WIND_CHARGE,
+                                ARCANE_LAPIS_TART, LAPIS_BONE,
+                                EMERALD_HELMET, EMERALD_CHESTPLATE, EMERALD_LEGGINGS, EMERALD_BOOTS,
+                                EMERALD_SWORD, EMERALD_PICKAXE, EMERALD_AXE, EMERALD_HOE, EMERALD_SHOVEL,
+                                EMERALD_SPEAR, EMERALD_SHIELD, EMERALD_MACE, EMERALD_TOTEM, VERDANT_WIND_CHARGE,
+                                EMERALD_BLESSING_FRUIT, EMERALD_BONE,
+                                DIAMOND_HELMET, DIAMOND_CHESTPLATE, DIAMOND_LEGGINGS, DIAMOND_BOOTS,
+                                DIAMOND_SWORD, DIAMOND_PICKAXE, DIAMOND_AXE, DIAMOND_HOE, DIAMOND_SHOVEL,
+                                DIAMOND_SPEAR, DIAMOND_SHIELD, DIAMOND_MACE, DIAMOND_TOTEM, DIAMOND_WIND_CHARGE,
+                                BRILLIANT_DIAMOND_FRUIT, DIAMOND_BONE,
+                                QUARTZ_HELMET, QUARTZ_CHESTPLATE, QUARTZ_LEGGINGS, QUARTZ_BOOTS,
+                                QUARTZ_SWORD, QUARTZ_PICKAXE, QUARTZ_AXE, QUARTZ_HOE, QUARTZ_SHOVEL,
+                                QUARTZ_SPEAR, QUARTZ_SHIELD, QUARTZ_MACE, QUARTZ_TOTEM, RIFT_WIND_CHARGE,
+                                QUARTZ_SOUL_CANDY, QUARTZ_BONE,
+                                DEBRIS_HELMET, DEBRIS_CHESTPLATE, DEBRIS_LEGGINGS, DEBRIS_BOOTS,
+                                DEBRIS_SWORD, DEBRIS_PICKAXE, DEBRIS_AXE, DEBRIS_HOE, DEBRIS_SHOVEL,
+                                DEBRIS_SPEAR, DEBRIS_SHIELD, DEBRIS_MACE, DEBRIS_TOTEM, INFERNAL_WIND_CHARGE,
+                                MAGMA_CORE_AMBROSIA, DEBRIS_BONE
+                        };
+                        for (Item item : items) {
+                            output.accept(item);
+                        }
                     })
                     .build()
     );
@@ -471,7 +339,7 @@ public class ModItems {
     private static Item register(String name, Item item) {
         return Registry.register(
                 BuiltInRegistries.ITEM,
-                ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
+                Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
                 item
         );
     }
