@@ -130,7 +130,7 @@ public class ArmorPassiveEvents {
             player.resetFallDistance();
             if (!player.onGround() && player.getDeltaMovement().y < -0.45) {
                 player.setDeltaMovement(player.getDeltaMovement().x, -0.45, player.getDeltaMovement().z);
-                player.// hurtMarked = true;
+                player.
             }
         }
 
@@ -169,7 +169,7 @@ public class ArmorPassiveEvents {
             player.clearFire();
             if (!player.onGround() && player.getDeltaMovement().y < -1.1) {
                 player.setDeltaMovement(player.getDeltaMovement().x, -1.1, player.getDeltaMovement().z);
-                player.// hurtMarked = true;
+                player.
             }
             TempBlockCleanup.placeTempBasalt(level, player.getUUID(), player.blockPosition().below(), TEMP_BASALT_DURATION_TICKS);
         }

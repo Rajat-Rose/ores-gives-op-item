@@ -257,7 +257,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.4, 0.95, look.z * 1.4));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(4.5));
                     for (Entity e : nearby) {
@@ -280,7 +280,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.75, 1.15, look.z * 1.75));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.0));
                     for (Entity e : nearby) {
@@ -303,7 +303,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.5, 0.85, look.z * 1.5));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
                     for (Entity e : nearby) {
@@ -326,7 +326,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.65, 1.05, look.z * 1.65));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
                     for (Entity e : nearby) {
@@ -350,7 +350,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.0, 1.1, look.z * 2.0));
-                    player.// hurtMarked = true;
+                    player.
                     player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 6, 2));
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(5.5));
@@ -373,7 +373,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.85, 1.15, look.z * 1.85));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.0));
                     for (Entity e : nearby) {
@@ -398,7 +398,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 1.8, 1.1, look.z * 1.8));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.0));
                     for (Entity e : nearby) {
@@ -421,7 +421,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.0, 1.2, look.z * 2.0));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.5));
                     for (Entity e : nearby) {
@@ -444,7 +444,7 @@ public class ModEvents {
                 if (!world.isClientSide() && world instanceof ServerLevel serverLevel) {
                     Vec3 look = player.getLookAngle();
                     player.setDeltaMovement(player.getDeltaMovement().add(look.x * 2.1, 1.15, look.z * 2.1));
-                    player.// hurtMarked = true;
+                    player.
 
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.0));
                     for (Entity e : nearby) {
