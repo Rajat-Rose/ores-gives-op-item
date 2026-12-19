@@ -45,7 +45,6 @@ public class CombatGearEvents {
                 Vec3 push = target.position().subtract(player.position()).normalize();
                 double strength = item == ModItems.DEBRIS_MACE ? 1.45 : (isTierMace(item) ? 0.95 : 0.75);
                 target.push(push.x * strength, 0.32, push.z * strength);
-                target.
             }
 
             // Axes: cleave pressure
@@ -87,7 +86,6 @@ public class CombatGearEvents {
         double power = item == ModItems.INFERNAL_WIND_CHARGE ? 1.85 : 1.25;
         Vec3 look = player.getLookAngle();
         player.setDeltaMovement(look.x * power, Math.max(0.55, look.y * power + 0.35), look.z * power);
-        player.
         player.resetFallDistance();
         level.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.0f);
     }
