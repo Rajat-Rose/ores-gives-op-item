@@ -28,7 +28,7 @@ public class BoneSummonEvents {
                 return InteractionResult.SUCCESS;
             }
 
-            ServerLevel serverLevel = serverPlayer.serverLevel();
+            ServerLevel serverLevel = serverPlayer.level();
             TamableAnimal companion = dogType.create(serverLevel, EntitySpawnReason.EVENT);
             if (companion == null) {
                 return InteractionResult.PASS;
