@@ -58,7 +58,7 @@ public class ModEvents {
                 target.setRemainingFireTicks(120);
             } else if (held.is(ModItems.COPPER_SWORD) && entity instanceof LivingEntity target) {
                 if (player.fallDistance > 0.0f || player.getRandom().nextFloat() < 0.35f) {
-                    LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+                   LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
                     if (bolt != null) {
                         bolt.snapTo(target.position());
                         serverLevel.addFreshEntity(bolt);
