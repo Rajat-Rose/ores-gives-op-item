@@ -282,7 +282,7 @@ public class ModItems {
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
-            CreativeModeTab.builder()
+            CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .title(Component.translatable("itemGroup.oresgivesop.main"))
                     .icon(() -> new ItemStack(COAL_SWORD))
                     .displayItems((parameters, output) -> {
