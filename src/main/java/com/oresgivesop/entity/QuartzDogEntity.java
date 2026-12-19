@@ -107,7 +107,7 @@ public class QuartzDogEntity extends TamableAnimal {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 70, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 70, 1));
             serverLevel.sendParticles(ParticleTypes.PORTAL, living.getX(), living.getY() + 0.8, living.getZ(), 16, 0.4, 0.4, 0.4, 0.1);
         }
         return hurt;
@@ -124,7 +124,7 @@ public class QuartzDogEntity extends TamableAnimal {
             }
             if (this.tickCount % 60 == 0 && this.getTarget() != null && this.getTarget().isAlive() && this.distanceTo(this.getTarget()) > 4.0f) {
                 LivingEntity target = this.getTarget();
-                this.teleportTo(target.getX(), target.getY(), target.getZ());
+                this.snapTo(target.getX(), target.getY(), target.getZ());
                 serverLevel.sendParticles(ParticleTypes.PORTAL, this.getX(), this.getY() + 0.8, this.getZ(), 14, 0.4, 0.4, 0.4, 0.08);
             }
         }

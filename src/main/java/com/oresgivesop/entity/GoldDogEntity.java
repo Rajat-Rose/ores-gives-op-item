@@ -109,7 +109,7 @@ public class GoldDogEntity extends TamableAnimal {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1));
             living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 50, 0));
             if (this.random.nextFloat() < 0.35f) {
                 Block.popResource(serverLevel, living.blockPosition(), new ItemStack(Items.GOLD_NUGGET));

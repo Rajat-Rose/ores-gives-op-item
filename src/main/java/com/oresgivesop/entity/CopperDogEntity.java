@@ -108,7 +108,7 @@ public class CopperDogEntity extends TamableAnimal {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
             living.hurt(serverLevel.damageSources().mobAttack(this), 2.0F);
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 50, 1));
             serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, living.getX(), living.getY() + 0.8, living.getZ(), 14, 0.4, 0.4, 0.4, 0.05);
         }
         return hurt;
@@ -125,7 +125,7 @@ public class CopperDogEntity extends TamableAnimal {
             if (this.isTame() && this.tickCount % 30 == 0) {
                 LivingEntity owner = this.getOwner();
                 if (owner != null && owner.isAlive() && this.distanceTo(owner) <= 10.0f) {
-                    owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 1));
+                    owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 50, 1));
                 }
             }
         }

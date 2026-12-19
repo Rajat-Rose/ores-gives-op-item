@@ -107,7 +107,6 @@ public class RedstoneDogEntity extends TamableAnimal {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.invulnerableTime = 5;
             serverLevel.sendParticles(DustParticleOptions.REDSTONE, living.getX(), living.getY() + 0.8, living.getZ(), 12, 0.4, 0.4, 0.4, 0.04);
         }
         return hurt;
@@ -124,8 +123,8 @@ public class RedstoneDogEntity extends TamableAnimal {
             if (this.isTame() && this.tickCount % 30 == 0) {
                 LivingEntity owner = this.getOwner();
                 if (owner != null && owner.isAlive() && this.distanceTo(owner) <= 10.0f) {
-                    owner.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 50, 1));
-                    owner.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 50, 1));
+                    owner.addEffect(new MobEffectInstance(MobEffects.HASTE, 50, 1));
+                    owner.addEffect(new MobEffectInstance(MobEffects.SPEED, 50, 1));
                 }
             }
         }

@@ -108,7 +108,7 @@ public class LapisDogEntity extends TamableAnimal {
     public boolean doHurtTarget(ServerLevel serverLevel, Entity target) {
         boolean hurt = super.doHurtTarget(serverLevel, target);
         if (hurt && target instanceof LivingEntity living) {
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+            living.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 1));
             living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1));
             serverLevel.addFreshEntity(new ExperienceOrb(serverLevel, living.getX(), living.getY() + 0.5, living.getZ(), 6));
             serverLevel.sendParticles(ParticleTypes.ENCHANT, living.getX(), living.getY() + 0.8, living.getZ(), 14, 0.4, 0.4, 0.4, 0.05);

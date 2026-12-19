@@ -125,8 +125,8 @@ public class DiamondDogEntity extends TamableAnimal {
             if (this.isTame() && this.tickCount % 35 == 0) {
                 LivingEntity owner = this.getOwner();
                 if (owner != null && owner.isAlive() && this.distanceTo(owner) <= 10.0f) {
-                    owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 55, 0));
-                    owner.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 55, 0));
+                    owner.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 55, 0));
+                    owner.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 55, 0));
                     owner.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 55, 1));
                 }
             }
