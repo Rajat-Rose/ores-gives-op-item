@@ -58,11 +58,11 @@ public class ModEvents {
                 target.setRemainingFireTicks(120);
             } else if (held.is(ModItems.COPPER_SWORD) && entity instanceof LivingEntity target) {
                 if (player.fallDistance > 0.0f || player.getRandom().nextFloat() < 0.35f) {
-                   LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-                    if (bolt != null) {
-                        bolt.snapTo(target.position());
-                        serverLevel.addFreshEntity(bolt);
-                    }
+        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+        if (bolt != null) {
+        bolt.snapTo(target.position());
+          serverLevel.addFreshEntity(bolt);
+                }
                 }
             } else if ((held.is(ModItems.COPPER_SPEAR) || held.is(ModItems.COPPER_MACE)) && entity instanceof LivingEntity target) {
                 target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2));
@@ -502,11 +502,11 @@ public class ModEvents {
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.5));
                     for (Entity e : nearby) {
                         if (e instanceof LivingEntity living) {
-                            LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-                            if (bolt != null) {
-                                bolt.snapTo(living.position());
-                                serverLevel.addFreshEntity(bolt);
-                            }
+                            LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+if (bolt != null) {
+    bolt.snapTo(living.position());
+    serverLevel.addFreshEntity(bolt);
+}
                         }
                     }
                     serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
