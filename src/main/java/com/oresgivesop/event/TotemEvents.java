@@ -30,7 +30,7 @@ public class TotemEvents {
             applyTotemEffects(player, totemItem);
 
             stack.shrink(1);
-            player.serverLevel().getChunkSource().broadcastAndSend(
+            player.level().getChunkSource().broadcastAndSend(
                     player,
                     new ClientboundEntityEventPacket(player, (byte) 35)
             );
