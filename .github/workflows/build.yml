@@ -1,13 +1,16 @@
+
 name: Build Fabric Mod
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -25,23 +28,27 @@ jobs:
       - name: Build mod jar
         run: |
           chmod +x gradlew
-          ./gradlew build --no-daemon
+          ./gradlew clean build --no-daemon
 
       - name: Verify distributable jars
         shell: bash
         run: |
           shopt -s nullglob
+
           jars=(build/libs/*.jar)
           distributable=()
+
           for jar in "${jars[@]}"; do
             [[ "$jar" == *-sources.jar ]] && continue
             distributable+=("$jar")
           done
+
           if (( ${#distributable[@]} == 0 )); then
             echo 'No distributable mod jar found.' >&2
             exit 1
           fi
-          printf 'Uploading: %s\\n' "${distributable[@]}"
+
+          printf 'Uploading: %s\n' "${distributable[@]}"
 
       - name: Upload built mod jar (exclude sources)
         uses: actions/upload-artifact@v4
