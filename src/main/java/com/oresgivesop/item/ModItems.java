@@ -1,7 +1,6 @@
 package com.oresgivesop.item;
 
 import com.oresgivesop.OresGivesOpMod;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -283,7 +282,7 @@ public class ModItems {
     public static final CreativeModeTab ORES_GIVES_OP_TAB = Registry.register(
             BuiltInRegistries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, "main"),
-            FabricItemGroup.builder()
+            CreativeModeTab.builder()
                     .title(Component.translatable("itemGroup.oresgivesop.main"))
                     .icon(() -> new ItemStack(COAL_SWORD))
                     .displayItems((parameters, output) -> {
