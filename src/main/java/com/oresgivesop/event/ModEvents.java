@@ -58,7 +58,7 @@ public class ModEvents {
                 target.setRemainingFireTicks(120);
             } else if (held.is(ModItems.COPPER_SWORD) && entity instanceof LivingEntity target) {
                 if (player.fallDistance > 0.0f || player.getRandom().nextFloat() < 0.35f) {
-        LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+        LightningBolt bolt = (LightningBolt) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("lightning_bolt")).create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
         if (bolt != null) {
         bolt.snapTo(target.position());
           serverLevel.addFreshEntity(bolt);
@@ -502,7 +502,7 @@ public class ModEvents {
                     List<Entity> nearby = serverLevel.getEntities(player, player.getBoundingBox().inflate(6.5));
                     for (Entity e : nearby) {
                         if (e instanceof LivingEntity living) {
-                            LightningBolt bolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+                            LightningBolt bolt = (LightningBolt) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("lightning_bolt")).create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
 if (bolt != null) {
     bolt.snapTo(living.position());
     serverLevel.addFreshEntity(bolt);
