@@ -6,13 +6,13 @@ import com.oresgivesop.client.model.OreMobModel;
 import com.oresgivesop.client.renderer.OreDogRenderer;
 import com.oresgivesop.client.renderer.OreMobRenderer;
 import com.oresgivesop.entity.*;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.EntityType;
 
 /** Registers custom model layers and unique-texture renderers for all 40 Ore entities. */
 public final class ModEntityRenderers {
@@ -85,27 +85,47 @@ public final class ModEntityRenderers {
         registerHostile(type, name, name);
     }
 
-    private static <T extends Mob> void registerHostile(EntityType<T> type, String entityName, String textureName) {
+    private static <T extends Mob> void registerHostile(
+            EntityType<T> type,
+            String entityName,
+            String textureName
+    ) {
         ModelLayerLocation layer = modelLayer(entityName);
-        EntityModelLayerRegistry.registerModelLayer(layer, OreMobModel::createBodyLayer);
-        EntityRenderers.register(type, context -> new OreMobRenderer<>(context, layer, texture(textureName)));
+
+        ModelLayerRegistry.registerModelLayer(
+                layer,
+                OreMobModel::createBodyLayer
+        );
+
+        EntityRenderers.register(
+                type,
+                context -> new OreMobRenderer<>(context, layer, texture(textureName))
+        );
     }
 
     private static <T extends TamableAnimal> void registerDog(EntityType<T> type, String name) {
         ModelLayerLocation layer = modelLayer(name);
-        EntityModelLayerRegistry.registerModelLayer(layer, OreDogModel::createBodyLayer);
-        EntityRenderers.register(type, context -> new OreDogRenderer<>(context, layer, texture(name)));
+
+        ModelLayerRegistry.registerModelLayer(
+                layer,
+                OreDogModel::createBodyLayer
+        );
+
+        EntityRenderers.register(
+                type,
+                context -> new OreDogRenderer<>(context, layer, texture(name))
+        );
     }
 
     private static ModelLayerLocation modelLayer(String name) {
         return new ModelLayerLocation(
-                ResourceLocation.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
+                Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name),
                 "main"
         );
     }
 
-    private static ResourceLocation texture(String name) {
-        return ResourceLocation.fromNamespaceAndPath(
+    private static Identifier texture(String name) {
+        return Identifier.fromNamespaceAndPath(
                 OresGivesOpMod.MOD_ID,
                 "textures/entity/" + name + ".png"
         );
