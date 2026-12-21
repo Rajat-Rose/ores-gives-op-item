@@ -32,7 +32,8 @@ public class OreDropEvents {
 
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-            if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
+            if (level.isClientSide() || ToolFoodEvents.isAreaBreakInProgress()
+                    || !(player instanceof ServerPlayer serverPlayer)) {
                 return;
             }
             if (serverPlayer.getAbilities().instabuild) {
