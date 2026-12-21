@@ -47,7 +47,9 @@ public class ModEvents {
             if (world.isClientSide() || !(world instanceof ServerLevel serverLevel)) {
                 return InteractionResult.PASS;
             }
+
             ItemStack held = player.getItemInHand(hand);
+
             if (held.is(ModItems.COAL_SWORD) && entity instanceof LivingEntity target) {
                 boolean wasBurning = target.isOnFire();
                 target.setRemainingFireTicks(100);
@@ -58,11 +60,11 @@ public class ModEvents {
                 target.setRemainingFireTicks(120);
             } else if (held.is(ModItems.COPPER_SWORD) && entity instanceof LivingEntity target) {
                 if (player.fallDistance > 0.0f || player.getRandom().nextFloat() < 0.35f) {
-        LightningBolt bolt = (LightningBolt) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("lightning_bolt")).create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-        if (bolt != null) {
-        bolt.snapTo(target.position());
-          serverLevel.addFreshEntity(bolt);
-                }
+                    LightningBolt bolt = (LightningBolt) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("lightning_bolt")).create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
+                    if (bolt != null) {
+                        bolt.snapTo(target.position());
+                        serverLevel.addFreshEntity(bolt);
+                    }
                 }
             } else if ((held.is(ModItems.COPPER_SPEAR) || held.is(ModItems.COPPER_MACE)) && entity instanceof LivingEntity target) {
                 target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 60, 2));
@@ -131,35 +133,205 @@ public class ModEvents {
                     player.teleportTo(blinkBehind.x, target.getY(), blinkBehind.z);
                     serverLevel.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.5, 0.5, 0.5, 0.1);
                 }
+            } else if (held.is(ModItems.DEBRIS_SWORD) && entity instanceof LivingEntity target) {
+                target.hurt(serverLevel.damageSources().playerAttack(player), 13.5f);
+                target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), 160));
+                Vec3 push = target.position().subtract(player.position()).normalize().scale(1.35);
+                target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.35, push.z));
+                serverLevel.sendParticles(ParticleTypes.FLAME, target.getX(), target.getY() + 1.0, target.getZ(), 18, 0.45, 0.45, 0.45, 0.04);
+            } else if (held.is(ModItems.DEBRIS_MACE) && entity instanceof LivingEntity target) {
+                target.hurt(serverLevel.damageSources().playerAttack(player), 18.0f);
+                target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
+                Vec3 push = target.position().subtract(player.position()).normalize().scale(2.2);
+                target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.75, push.z));
+                serverLevel.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 0.5, target.getZ(), 5, 0.35, 0.2, 0.35, 0.02);
+                serverLevel.playSound(null, target.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.2f, 0.65f);
+            } else if (held.is(ModItems.DEBRIS_SPEAR) && entity instanceof LivingEntity target) {
+                target.hurt(serverLevel.damageSources().playerAttack(player), 11.0f);
+                Vec3 push = target.position().subtract(player.position()).normalize().scale(2.35);
+                target.setDeltaMovement(target.getDeltaMovement().add(push.x, 0.5, push.z));
+                target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 40, 0));
+                serverLevel.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1.0, target.getZ(), 20, 0.4, 0.4, 0.4, 0.1);
             }
 
             // Consolidated effects formerly registered by CombatGearEvents.
             if (entity instanceof LivingEntity target) {
                 Item item = held.getItem();
+
                 if (item == ModItems.COAL_SWORD || item == ModItems.DEBRIS_SWORD) {
                     target.igniteForSeconds(item == ModItems.DEBRIS_SWORD ? 8 : 4);
                 }
+
                 if (item == ModItems.COPPER_SWORD || item == ModItems.REDSTONE_SWORD) {
                     target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * 3, 1));
                 }
+
                 if (item == ModItems.IRON_SWORD || item == ModItems.DIAMOND_SWORD || item == ModItems.DEBRIS_SWORD) {
                     target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 4, item == ModItems.DEBRIS_SWORD ? 1 : 0));
                 }
+
                 if (item == ModItems.LAPIS_SWORD || item == ModItems.QUARTZ_SWORD) {
                     target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 5, 0));
                 }
+
                 if (isTierAxe(item)) {
                     target.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 20 * 3, 0));
                 }
+
                 // Preserve the pre-existing mace/spear impulse from CombatGearEvents.
                 if (isTierMace(item) || isTierSpear(item)) {
                     Vec3 push = target.position().subtract(player.position()).normalize();
                     double strength = item == ModItems.DEBRIS_MACE ? 1.45 : (isTierMace(item) ? 0.95 : 0.75);
                     target.push(push.x * strength, 0.32, push.z * strength);
                 }
+
+                // Additional tier-scaled mace shockwave.
+                if (isTierMace(item)) {
+                    applyMaceShockwave(serverLevel, player, item);
+                }
             }
+
             return InteractionResult.PASS;
         });
+    }
+
+    /**
+     * Applies a radial windburst/slam shockwave for tier Maces.
+     * Damage, radius, and knockback increase monotonically with each tier.
+     * DEBRIS_MACE has the strongest shockwave.
+     */
+    private static void applyMaceShockwave(ServerLevel serverLevel, Player player, Item mace) {
+        double radius;
+        float damage;
+        double knockback;
+        double lift;
+
+        if (mace == ModItems.COAL_MACE) {
+            radius = 2.75;
+            damage = 1.5f;
+            knockback = 0.45;
+            lift = 0.18;
+        } else if (mace == ModItems.COPPER_MACE) {
+            radius = 3.0;
+            damage = 2.0f;
+            knockback = 0.55;
+            lift = 0.20;
+        } else if (mace == ModItems.IRON_MACE) {
+            radius = 3.25;
+            damage = 2.5f;
+            knockback = 0.65;
+            lift = 0.22;
+        } else if (mace == ModItems.GOLD_MACE) {
+            radius = 3.5;
+            damage = 3.0f;
+            knockback = 0.75;
+            lift = 0.24;
+        } else if (mace == ModItems.REDSTONE_MACE) {
+            radius = 3.75;
+            damage = 3.5f;
+            knockback = 0.9;
+            lift = 0.26;
+        } else if (mace == ModItems.LAPIS_MACE) {
+            radius = 4.0;
+            damage = 4.0f;
+            knockback = 1.05;
+            lift = 0.28;
+        } else if (mace == ModItems.EMERALD_MACE) {
+            radius = 4.25;
+            damage = 4.75f;
+            knockback = 1.2;
+            lift = 0.30;
+        } else if (mace == ModItems.DIAMOND_MACE) {
+            radius = 4.5;
+            damage = 5.5f;
+            knockback = 1.35;
+            lift = 0.32;
+        } else if (mace == ModItems.QUARTZ_MACE) {
+            radius = 4.9;
+            damage = 6.5f;
+            knockback = 1.5;
+            lift = 0.35;
+        } else if (mace == ModItems.DEBRIS_MACE) {
+            radius = 6.0;
+            damage = 9.0f;
+            knockback = 1.9;
+            lift = 0.42;
+        } else {
+            return;
+        }
+
+        double radiusSquared = radius * radius;
+
+        for (Entity entity : serverLevel.getEntities(player, player.getBoundingBox().inflate(radius))) {
+            if (!(entity instanceof LivingEntity living) || !living.isAlive()) {
+                continue;
+            }
+
+            Vec3 offset = living.position().subtract(player.position());
+            double distanceSquared = offset.lengthSqr();
+
+            if (distanceSquared < 1.0E-6 || distanceSquared > radiusSquared) {
+                continue;
+            }
+
+            double distance = Math.sqrt(distanceSquared);
+            double falloff = 1.0 - (distance / radius);
+
+            double damageScale = 0.65 + (0.35 * falloff);
+            double forceScale = 0.45 + (0.55 * falloff);
+
+            Vec3 direction = new Vec3(
+                    offset.x / distance,
+                    0.0,
+                    offset.z / distance
+            );
+
+            living.hurt(
+                    serverLevel.damageSources().playerAttack(player),
+                    damage * (float) damageScale
+            );
+
+            living.setDeltaMovement(
+                    living.getDeltaMovement().add(
+                            direction.x * knockback * forceScale,
+                            lift * forceScale,
+                            direction.z * knockback * forceScale
+                    )
+            );
+        }
+
+        serverLevel.sendParticles(
+                ParticleTypes.CLOUD,
+                player.getX(),
+                player.getY() + 0.15,
+                player.getZ(),
+                mace == ModItems.DEBRIS_MACE ? 55 : 28,
+                radius * 0.45,
+                0.15,
+                radius * 0.45,
+                0.08
+        );
+
+        serverLevel.sendParticles(
+                mace == ModItems.DEBRIS_MACE ? ParticleTypes.EXPLOSION : ParticleTypes.CRIT,
+                player.getX(),
+                player.getY() + 0.25,
+                player.getZ(),
+                mace == ModItems.DEBRIS_MACE ? 8 : 4,
+                radius * 0.25,
+                0.1,
+                radius * 0.25,
+                0.02
+        );
+
+        serverLevel.playSound(
+                null,
+                player.blockPosition(),
+                SoundEvents.WIND_CHARGE_BURST.value(),
+                SoundSource.PLAYERS,
+                mace == ModItems.DEBRIS_MACE ? 1.5f : 0.8f,
+                mace == ModItems.DEBRIS_MACE ? 0.65f : 1.0f
+        );
     }
 
     private static boolean isTierAxe(Item item) {
@@ -188,6 +360,7 @@ public class ModEvents {
             if (world.isClientSide() || !(world instanceof ServerLevel serverLevel)) {
                 return;
             }
+
             ItemStack tool = player.getMainHandItem();
             Block block = state.getBlock();
 
@@ -251,8 +424,10 @@ public class ModEvents {
                         if (dx == 0 && dy == 0 && dz == 0) {
                             continue;
                         }
+
                         BlockPos targetPos = center.offset(dx, dy, dz);
                         BlockState targetState = serverLevel.getBlockState(targetPos);
+
                         if (!targetState.isAir() && targetState.getDestroySpeed(serverLevel, targetPos) >= 0.0f && targetState.getDestroySpeed(serverLevel, targetPos) <= 10.0f) {
                             Block.dropResources(targetState, serverLevel, targetPos, null, player, tool);
                             serverLevel.destroyBlock(targetPos, false);
@@ -317,6 +492,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 25, 1.2, 0.6, 1.2, 0.05);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.0f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -339,6 +515,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 30, 1.3, 0.7, 1.3, 0.06);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.2f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -361,6 +538,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1.0, player.getZ(), 28, 1.3, 0.6, 1.3, 0.06);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 0.85f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -384,6 +562,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 25, 1.3, 0.7, 1.3, 0.05);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.3f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -406,6 +585,7 @@ public class ModEvents {
                     serverLevel.sendParticles(DustParticleOptions.REDSTONE, player.getX(), player.getY() + 1.0, player.getZ(), 30, 1.3, 0.7, 1.3, 0.06);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.45f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -430,6 +610,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.ENCHANT, player.getX(), player.getY() + 1.0, player.getZ(), 35, 1.5, 0.8, 1.5, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.25f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -452,6 +633,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 35, 1.4, 0.7, 1.4, 0.06);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.2f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -474,6 +656,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1.0, player.getZ(), 35, 1.5, 0.8, 1.5, 0.14);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.1f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -496,6 +679,7 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY() + 1.0, player.getZ(), 40, 1.5, 0.8, 1.5, 0.12);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.WIND_CHARGE_BURST.value(), SoundSource.PLAYERS, 1.0f, 1.35f);
                 }
+
                 if (!player.isCreative()) {
                     stack.shrink(1);
                 }
@@ -526,6 +710,7 @@ public class ModEvents {
             if (!(entity instanceof ServerPlayer player)) {
                 return true;
             }
+
             ItemStack coalTotem = findItemInInventory(player, ModItems.COAL_TOTEM);
             if (!coalTotem.isEmpty()) {
                 coalTotem.shrink(1);
@@ -544,9 +729,11 @@ public class ModEvents {
                             living.setRemainingFireTicks(100);
                         }
                     }
+
                     serverLevel.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 40, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.0f);
                 }
+
                 return false;
             }
 
@@ -564,15 +751,17 @@ public class ModEvents {
                     for (Entity e : nearby) {
                         if (e instanceof LivingEntity living) {
                             LightningBolt bolt = (LightningBolt) net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("lightning_bolt")).create(serverLevel, net.minecraft.world.entity.EntitySpawnReason.TRIGGERED);
-if (bolt != null) {
-    bolt.snapTo(living.position());
-    serverLevel.addFreshEntity(bolt);
-}
+                            if (bolt != null) {
+                                bolt.snapTo(living.position());
+                                serverLevel.addFreshEntity(bolt);
+                            }
                         }
                     }
+
                     serverLevel.sendParticles(ParticleTypes.ELECTRIC_SPARK, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.15f);
                 }
+
                 return false;
             }
 
@@ -590,6 +779,7 @@ if (bolt != null) {
                     serverLevel.sendParticles(ParticleTypes.CLOUD, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 0.9f);
                 }
+
                 return false;
             }
 
@@ -609,6 +799,7 @@ if (bolt != null) {
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.25f);
                 }
+
                 return false;
             }
 
@@ -626,6 +817,7 @@ if (bolt != null) {
                     serverLevel.sendParticles(DustParticleOptions.REDSTONE, player.getX(), player.getY() + 1.0, player.getZ(), 45, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.4f);
                 }
+
                 return false;
             }
 
@@ -643,6 +835,7 @@ if (bolt != null) {
                     serverLevel.sendParticles(ParticleTypes.ENCHANT, player.getX(), player.getY() + 1.0, player.getZ(), 50, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.3f);
                 }
+
                 return false;
             }
 
@@ -661,6 +854,7 @@ if (bolt != null) {
                     serverLevel.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1.0, player.getZ(), 50, 2.0, 1.0, 2.0, 0.08);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.2f);
                 }
+
                 return false;
             }
 
@@ -678,6 +872,7 @@ if (bolt != null) {
                     serverLevel.sendParticles(ParticleTypes.CRIT, player.getX(), player.getY() + 1.0, player.getZ(), 55, 2.0, 1.0, 2.0, 0.14);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.35f);
                 }
+
                 return false;
             }
 
@@ -697,6 +892,7 @@ if (bolt != null) {
                     serverLevel.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY() + 1.0, player.getZ(), 55, 2.0, 1.0, 2.0, 0.12);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 1.35f);
                 }
+
                 return false;
             }
 
@@ -714,8 +910,10 @@ if (bolt != null) {
                     serverLevel.sendParticles(ParticleTypes.FLAME, player.getX(), player.getY() + 1.0, player.getZ(), 70, 2.5, 1.2, 2.5, 0.12);
                     serverLevel.playSound(null, player.blockPosition(), SoundEvents.TOTEM_USE, SoundSource.PLAYERS, 1.0f, 0.75f);
                 }
+
                 return false;
             }
+
             return true;
         });
     }
