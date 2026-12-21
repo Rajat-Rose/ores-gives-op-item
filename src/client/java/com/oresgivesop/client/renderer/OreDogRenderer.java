@@ -1,3 +1,4 @@
+
 package com.oresgivesop.client.renderer;
 
 import com.oresgivesop.client.model.OreDogModel;
@@ -8,7 +9,10 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.TamableAnimal;
 
-/** Renderer used by each tameable Ore Dog; texture is supplied per registered dog. */
+/**
+ * Renderer used by each tameable Ore Dog.
+ * Each registered dog keeps its own tier texture.
+ */
 public final class OreDogRenderer<T extends TamableAnimal>
         extends MobRenderer<T, LivingEntityRenderState, OreDogModel> {
 
