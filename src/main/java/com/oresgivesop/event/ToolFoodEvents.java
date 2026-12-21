@@ -6,11 +6,15 @@ import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Map;
@@ -19,10 +23,12 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class ToolFoodEvents {
     private static final Map<UUID, ItemStack> ACTIVE_FOOD = new ConcurrentHashMap<>();
+    private static final ThreadLocal<Boolean> AREA_BREAK_ACTIVE = ThreadLocal.withInitial(() -> false);
 
     public static void register() {
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, blockEntity) -> {
-            if (level.isClientSide() || !(player instanceof ServerPlayer serverPlayer)) {
+            if (level.isClientSide() || AREA_BREAK_ACTIVE.get()
+                    || !(player instanceof ServerPlayer serverPlayer)) {
                 return;
             }
 
@@ -83,6 +89,85 @@ public class ToolFoodEvents {
         if (item == ModItems.QUARTZ_PICKAXE) {
             TempBlockCleanup.placeTempBasalt(level, player.getUUID(), pos.below(), 80);
         }
+
+        autoSmeltNearbyDrops(level, pos);
+        excavateMatchingBlocks(level, player, pos, state, item);
+    }
+
+    private static void autoSmeltNearbyDrops(ServerLevel level, BlockPos pos) {
+        AABB area = new AABB(pos).inflate(0.75);
+
+        for (ItemEntity drop : level.getEntitiesOfClass(ItemEntity.class, area)) {
+            ItemStack stack = drop.getItem();
+            ItemStack smelted = getSmeltedDrop(stack);
+
+            if (!smelted.isEmpty()) {
+                drop.setItem(smelted);
+            }
+        }
+    }
+
+    private static ItemStack getSmeltedDrop(ItemStack stack) {
+        Item result = null;
+
+        if (stack.is(Items.RAW_IRON)) {
+            result = Items.IRON_INGOT;
+        } else if (stack.is(Items.RAW_COPPER)) {
+            result = Items.COPPER_INGOT;
+        } else if (stack.is(Items.RAW_GOLD)) {
+            result = Items.GOLD_INGOT;
+        } else if (stack.is(Items.ANCIENT_DEBRIS)) {
+            result = Items.NETHERITE_SCRAP;
+        }
+
+        return result == null ? ItemStack.EMPTY : new ItemStack(result, stack.getCount());
+    }
+
+    private static void excavateMatchingBlocks(
+            ServerLevel level,
+            ServerPlayer player,
+            BlockPos origin,
+            BlockState originState,
+            Item pickaxe
+    ) {
+        int radius = pickaxe == ModItems.DEBRIS_PICKAXE ? 3 : 1;
+
+        AREA_BREAK_ACTIVE.set(true);
+        try {
+            for (BlockPos candidate : BlockPos.betweenClosed(
+                    origin.getX() - radius,
+                    origin.getY() - radius,
+                    origin.getZ() - radius,
+                    origin.getX() + radius,
+                    origin.getY() + radius,
+                    origin.getZ() + radius
+            )) {
+                BlockPos targetPos = candidate.immutable();
+
+                if (targetPos.equals(origin)) {
+                    continue;
+                }
+
+                BlockState targetState = level.getBlockState(targetPos);
+                if (targetState.isAir()
+                        || targetState.getBlock() != originState.getBlock()
+                        || !targetState.is(BlockTags.MINEABLE_WITH_PICKAXE)
+                        || targetState.getDestroySpeed(level, targetPos) < 0
+                        || level.getBlockEntity(targetPos) != null) {
+                    continue;
+                }
+
+                if (player.gameMode.destroyBlock(targetPos)) {
+                    autoSmeltNearbyDrops(level, targetPos);
+                }
+            }
+        } finally {
+            AREA_BREAK_ACTIVE.set(false);
+        }
+    }
+
+    public static boolean isAreaBreakInProgress() {
+        return AREA_BREAK_ACTIVE.get();
     }
 
     private static void handleShovelBreak(ServerPlayer player, Item item) {
@@ -128,10 +213,12 @@ public class ToolFoodEvents {
             player.addEffect(new MobEffectInstance(MobEffects.SPEED, 20 * 35, 1));
         } else if (item == ModItems.MAGMA_CORE_AMBROSIA) {
             player.clearFire();
-            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 90, 0));
-            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 45, 2));
-            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 45, 2));
-            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 30, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 20 * 180, 4));
+            player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 60, 3));
+            player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 90, 3));
+            player.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 20 * 360, 0));
+            player.addEffect(new MobEffectInstance(MobEffects.STRENGTH, 20 * 60, 2));
+            player.addEffect(new MobEffectInstance(MobEffects.HASTE, 20 * 60, 2));
         }
     }
 
