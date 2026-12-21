@@ -132,8 +132,55 @@ public class ModEvents {
                     serverLevel.sendParticles(ParticleTypes.PORTAL, player.getX(), player.getY() + 1.0, player.getZ(), 24, 0.5, 0.5, 0.5, 0.1);
                 }
             }
+
+            // Consolidated effects formerly registered by CombatGearEvents.
+            if (entity instanceof LivingEntity target) {
+                Item item = held.getItem();
+                if (item == ModItems.COAL_SWORD || item == ModItems.DEBRIS_SWORD) {
+                    target.igniteForSeconds(item == ModItems.DEBRIS_SWORD ? 8 : 4);
+                }
+                if (item == ModItems.COPPER_SWORD || item == ModItems.REDSTONE_SWORD) {
+                    target.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 20 * 3, 1));
+                }
+                if (item == ModItems.IRON_SWORD || item == ModItems.DIAMOND_SWORD || item == ModItems.DEBRIS_SWORD) {
+                    target.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 20 * 4, item == ModItems.DEBRIS_SWORD ? 1 : 0));
+                }
+                if (item == ModItems.LAPIS_SWORD || item == ModItems.QUARTZ_SWORD) {
+                    target.addEffect(new MobEffectInstance(MobEffects.GLOWING, 20 * 5, 0));
+                }
+                if (isTierAxe(item)) {
+                    target.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, 20 * 3, 0));
+                }
+                // Preserve the pre-existing mace/spear impulse from CombatGearEvents.
+                if (isTierMace(item) || isTierSpear(item)) {
+                    Vec3 push = target.position().subtract(player.position()).normalize();
+                    double strength = item == ModItems.DEBRIS_MACE ? 1.45 : (isTierMace(item) ? 0.95 : 0.75);
+                    target.push(push.x * strength, 0.32, push.z * strength);
+                }
+            }
             return InteractionResult.PASS;
         });
+    }
+
+    private static boolean isTierAxe(Item item) {
+        return item == ModItems.COAL_AXE || item == ModItems.COPPER_AXE || item == ModItems.IRON_AXE
+                || item == ModItems.GOLD_AXE || item == ModItems.REDSTONE_AXE || item == ModItems.LAPIS_AXE
+                || item == ModItems.EMERALD_AXE || item == ModItems.DIAMOND_AXE || item == ModItems.QUARTZ_AXE
+                || item == ModItems.DEBRIS_AXE;
+    }
+
+    private static boolean isTierSpear(Item item) {
+        return item == ModItems.COAL_SPEAR || item == ModItems.COPPER_SPEAR || item == ModItems.IRON_SPEAR
+                || item == ModItems.GOLD_SPEAR || item == ModItems.REDSTONE_SPEAR || item == ModItems.LAPIS_SPEAR
+                || item == ModItems.EMERALD_SPEAR || item == ModItems.DIAMOND_SPEAR || item == ModItems.QUARTZ_SPEAR
+                || item == ModItems.DEBRIS_SPEAR;
+    }
+
+    private static boolean isTierMace(Item item) {
+        return item == ModItems.COAL_MACE || item == ModItems.COPPER_MACE || item == ModItems.IRON_MACE
+                || item == ModItems.GOLD_MACE || item == ModItems.REDSTONE_MACE || item == ModItems.LAPIS_MACE
+                || item == ModItems.EMERALD_MACE || item == ModItems.DIAMOND_MACE || item == ModItems.QUARTZ_MACE
+                || item == ModItems.DEBRIS_MACE;
     }
 
     private static void registerBlockBreakEvents() {
@@ -454,10 +501,24 @@ public class ModEvents {
                 }
                 player.getCooldowns().addCooldown(stack, 20);
                 return InteractionResult.SUCCESS;
+            } else if (isTierShield(stack.getItem())) {
+                if (!world.isClientSide()) {
+                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 20 * 3,
+                            stack.is(ModItems.DEBRIS_SHIELD) ? 2 : 1, true, false));
+                    player.getCooldowns().addCooldown(stack, 60);
+                }
+                return InteractionResult.SUCCESS;
             }
 
             return InteractionResult.PASS;
         });
+    }
+
+    private static boolean isTierShield(Item item) {
+        return item == ModItems.COAL_SHIELD || item == ModItems.COPPER_SHIELD || item == ModItems.IRON_SHIELD
+                || item == ModItems.GOLD_SHIELD || item == ModItems.REDSTONE_SHIELD || item == ModItems.LAPIS_SHIELD
+                || item == ModItems.EMERALD_SHIELD || item == ModItems.DIAMOND_SHIELD || item == ModItems.QUARTZ_SHIELD
+                || item == ModItems.DEBRIS_SHIELD;
     }
 
     private static void registerDeathSaveEvents() {
