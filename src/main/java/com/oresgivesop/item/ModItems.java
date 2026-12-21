@@ -3,16 +3,21 @@ package com.oresgivesop.item;
 import com.oresgivesop.OresGivesOpMod;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
+
+import java.util.List;
 
 public class ModItems {
 
@@ -92,6 +97,24 @@ public class ModItems {
         return register(name, new Item(itemProperties(name).stacksTo(1)));
     }
 
+    private static Item tierPickaxe(String name, float miningSpeed, int durability) {
+        Tool tool = new Tool(
+                List.of(Tool.Rule.minesAndDrops(
+                        BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE),
+                        miningSpeed
+                )),
+                miningSpeed,
+                1,
+                true
+        );
+
+        Item.Properties properties = itemProperties(name)
+                .durability(durability)
+                .component(DataComponents.TOOL, tool);
+
+        return register(name, new Item(properties));
+    }
+
     private static Item wearableArmor(
             String name,
             ArmorMaterial material,
@@ -112,7 +135,7 @@ public class ModItems {
     public static final Item COAL_BOOTS = wearableArmor("coal_boots", ModArmorMaterials.COAL, ArmorType.BOOTS, 135);
 
     public static final Item COAL_SWORD = register("coal_sword", new Item(itemProperties("coal_sword")));
-    public static final Item COAL_PICKAXE = register("coal_pickaxe", new Item(itemProperties("coal_pickaxe")));
+    public static final Item COAL_PICKAXE = tierPickaxe("coal_pickaxe", 3.0f, 180);
     public static final Item COAL_AXE = register("coal_axe", new Item(itemProperties("coal_axe")));
     public static final Item COAL_HOE = register("coal_hoe", new Item(itemProperties("coal_hoe")));
     public static final Item COAL_SHOVEL = register("coal_shovel", new Item(itemProperties("coal_shovel")));
@@ -132,7 +155,7 @@ public class ModItems {
     public static final Item COPPER_BOOTS = wearableArmor("copper_boots", ModArmorMaterials.COPPER, ArmorType.BOOTS, 195);
 
     public static final Item COPPER_SWORD = register("copper_sword", new Item(itemProperties("copper_sword")));
-    public static final Item COPPER_PICKAXE = register("copper_pickaxe", new Item(itemProperties("copper_pickaxe")));
+    public static final Item COPPER_PICKAXE = tierPickaxe("copper_pickaxe", 4.0f, 250);
     public static final Item COPPER_AXE = register("copper_axe", new Item(itemProperties("copper_axe")));
     public static final Item COPPER_HOE = register("copper_hoe", new Item(itemProperties("copper_hoe")));
     public static final Item COPPER_SHOVEL = register("copper_shovel", new Item(itemProperties("copper_shovel")));
@@ -152,7 +175,7 @@ public class ModItems {
     public static final Item IRON_BOOTS = wearableArmor("iron_boots", ModArmorMaterials.IRON, ArmorType.BOOTS, 260);
 
     public static final Item IRON_SWORD = register("iron_sword", new Item(itemProperties("iron_sword")));
-    public static final Item IRON_PICKAXE = register("iron_pickaxe", new Item(itemProperties("iron_pickaxe")));
+    public static final Item IRON_PICKAXE = tierPickaxe("iron_pickaxe", 5.0f, 350);
     public static final Item IRON_AXE = register("iron_axe", new Item(itemProperties("iron_axe")));
     public static final Item IRON_HOE = register("iron_hoe", new Item(itemProperties("iron_hoe")));
     public static final Item IRON_SHOVEL = register("iron_shovel", new Item(itemProperties("iron_shovel")));
@@ -172,7 +195,7 @@ public class ModItems {
     public static final Item GOLD_BOOTS = wearableArmor("gold_boots", ModArmorMaterials.GOLD, ArmorType.BOOTS, 160);
 
     public static final Item GOLD_SWORD = register("gold_sword", new Item(itemProperties("gold_sword")));
-    public static final Item GOLD_PICKAXE = register("gold_pickaxe", new Item(itemProperties("gold_pickaxe")));
+    public static final Item GOLD_PICKAXE = tierPickaxe("gold_pickaxe", 7.0f, 160);
     public static final Item GOLD_AXE = register("gold_axe", new Item(itemProperties("gold_axe")));
     public static final Item GOLD_HOE = register("gold_hoe", new Item(itemProperties("gold_hoe")));
     public static final Item GOLD_SHOVEL = register("gold_shovel", new Item(itemProperties("gold_shovel")));
@@ -192,7 +215,7 @@ public class ModItems {
     public static final Item REDSTONE_BOOTS = wearableArmor("redstone_boots", ModArmorMaterials.REDSTONE, ArmorType.BOOTS, 285);
 
     public static final Item REDSTONE_SWORD = register("redstone_sword", new Item(itemProperties("redstone_sword")));
-    public static final Item REDSTONE_PICKAXE = register("redstone_pickaxe", new Item(itemProperties("redstone_pickaxe")));
+    public static final Item REDSTONE_PICKAXE = tierPickaxe("redstone_pickaxe", 6.0f, 400);
     public static final Item REDSTONE_AXE = register("redstone_axe", new Item(itemProperties("redstone_axe")));
     public static final Item REDSTONE_HOE = register("redstone_hoe", new Item(itemProperties("redstone_hoe")));
     public static final Item REDSTONE_SHOVEL = register("redstone_shovel", new Item(itemProperties("redstone_shovel")));
@@ -212,7 +235,7 @@ public class ModItems {
     public static final Item LAPIS_BOOTS = wearableArmor("lapis_boots", ModArmorMaterials.LAPIS, ArmorType.BOOTS, 295);
 
     public static final Item LAPIS_SWORD = register("lapis_sword", new Item(itemProperties("lapis_sword")));
-    public static final Item LAPIS_PICKAXE = register("lapis_pickaxe", new Item(itemProperties("lapis_pickaxe")));
+    public static final Item LAPIS_PICKAXE = tierPickaxe("lapis_pickaxe", 7.0f, 425);
     public static final Item LAPIS_AXE = register("lapis_axe", new Item(itemProperties("lapis_axe")));
     public static final Item LAPIS_HOE = register("lapis_hoe", new Item(itemProperties("lapis_hoe")));
     public static final Item LAPIS_SHOVEL = register("lapis_shovel", new Item(itemProperties("lapis_shovel")));
@@ -232,7 +255,7 @@ public class ModItems {
     public static final Item EMERALD_BOOTS = wearableArmor("emerald_boots", ModArmorMaterials.EMERALD, ArmorType.BOOTS, 429);
 
     public static final Item EMERALD_SWORD = register("emerald_sword", new Item(itemProperties("emerald_sword")));
-    public static final Item EMERALD_PICKAXE = register("emerald_pickaxe", new Item(itemProperties("emerald_pickaxe")));
+    public static final Item EMERALD_PICKAXE = tierPickaxe("emerald_pickaxe", 8.0f, 550);
     public static final Item EMERALD_AXE = register("emerald_axe", new Item(itemProperties("emerald_axe")));
     public static final Item EMERALD_HOE = register("emerald_hoe", new Item(itemProperties("emerald_hoe")));
     public static final Item EMERALD_SHOVEL = register("emerald_shovel", new Item(itemProperties("emerald_shovel")));
@@ -252,7 +275,7 @@ public class ModItems {
     public static final Item DIAMOND_BOOTS = wearableArmor("diamond_boots", ModArmorMaterials.DIAMOND, ArmorType.BOOTS, 470);
 
     public static final Item DIAMOND_SWORD = register("diamond_sword", new Item(itemProperties("diamond_sword")));
-    public static final Item DIAMOND_PICKAXE = register("diamond_pickaxe", new Item(itemProperties("diamond_pickaxe")));
+    public static final Item DIAMOND_PICKAXE = tierPickaxe("diamond_pickaxe", 9.0f, 650);
     public static final Item DIAMOND_AXE = register("diamond_axe", new Item(itemProperties("diamond_axe")));
     public static final Item DIAMOND_HOE = register("diamond_hoe", new Item(itemProperties("diamond_hoe")));
     public static final Item DIAMOND_SHOVEL = register("diamond_shovel", new Item(itemProperties("diamond_shovel")));
@@ -272,7 +295,7 @@ public class ModItems {
     public static final Item QUARTZ_BOOTS = wearableArmor("quartz_boots", ModArmorMaterials.QUARTZ, ArmorType.BOOTS, 510);
 
     public static final Item QUARTZ_SWORD = register("quartz_sword", new Item(itemProperties("quartz_sword")));
-    public static final Item QUARTZ_PICKAXE = register("quartz_pickaxe", new Item(itemProperties("quartz_pickaxe")));
+    public static final Item QUARTZ_PICKAXE = tierPickaxe("quartz_pickaxe", 10.0f, 700);
     public static final Item QUARTZ_AXE = register("quartz_axe", new Item(itemProperties("quartz_axe")));
     public static final Item QUARTZ_HOE = register("quartz_hoe", new Item(itemProperties("quartz_hoe")));
     public static final Item QUARTZ_SHOVEL = register("quartz_shovel", new Item(itemProperties("quartz_shovel")));
@@ -292,7 +315,7 @@ public class ModItems {
     public static final Item DEBRIS_BOOTS = wearableArmor("debris_boots", ModArmorMaterials.DEBRIS, ArmorType.BOOTS, 620);
 
     public static final Item DEBRIS_SWORD = register("debris_sword", new Item(itemProperties("debris_sword")));
-    public static final Item DEBRIS_PICKAXE = register("debris_pickaxe", new Item(itemProperties("debris_pickaxe")));
+    public static final Item DEBRIS_PICKAXE = tierPickaxe("debris_pickaxe", 12.0f, 900);
     public static final Item DEBRIS_AXE = register("debris_axe", new Item(itemProperties("debris_axe")));
     public static final Item DEBRIS_HOE = register("debris_hoe", new Item(itemProperties("debris_hoe")));
     public static final Item DEBRIS_SHOVEL = register("debris_shovel", new Item(itemProperties("debris_shovel")));
