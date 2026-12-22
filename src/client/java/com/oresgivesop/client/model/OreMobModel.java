@@ -1,3 +1,4 @@
+
 package com.oresgivesop.client.model;
 
 import net.minecraft.client.model.EntityModel;
@@ -43,7 +44,7 @@ public final class OreMobModel extends EntityModel<LivingEntityRenderState> {
         root.addOrReplaceChild("head",
                 CubeListBuilder.create()
                         .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F)
-                        .texOffs(32, 0).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 2.0F, 9.0F, armor)
+                        .texOffs(28, 0).addBox(-4.5F, -8.5F, -4.5F, 9.0F, 2.0F, 9.0F, armor)
                         .texOffs(0, 18).addBox(-1.5F, -10.0F, -4.0F, 3.0F, 2.0F, 2.0F, trim)
                         .texOffs(10, 18).addBox(-1.5F, -10.0F, 2.0F, 3.0F, 2.0F, 2.0F, trim),
                 PartPose.offset(0.0F, 0.0F, 0.0F));
@@ -60,14 +61,14 @@ public final class OreMobModel extends EntityModel<LivingEntityRenderState> {
         root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create()
                         .texOffs(48, 20).addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F)
-                        .texOffs(48, 36).addBox(-3.5F, -2.5F, -2.5F, 5.0F, 5.0F, 5.0F, armor)
+                        .texOffs(44, 36).addBox(-3.5F, -2.5F, -2.5F, 5.0F, 5.0F, 5.0F, armor)
                         .texOffs(0, 48).addBox(-3.25F, 5.0F, -2.25F, 4.5F, 4.0F, 4.5F, trim),
                 PartPose.offset(-5.0F, 2.0F, 0.0F));
 
         root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create()
                         .texOffs(48, 20).mirror().addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F)
-                        .texOffs(48, 36).mirror().addBox(-1.5F, -2.5F, -2.5F, 5.0F, 5.0F, 5.0F, armor)
+                        .texOffs(44, 36).mirror().addBox(-1.5F, -2.5F, -2.5F, 5.0F, 5.0F, 5.0F, armor)
                         .texOffs(0, 48).mirror().addBox(-1.25F, 5.0F, -2.25F, 4.5F, 4.0F, 4.5F, trim),
                 PartPose.offset(5.0F, 2.0F, 0.0F));
 
