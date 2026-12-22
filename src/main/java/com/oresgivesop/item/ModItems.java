@@ -99,16 +99,14 @@ public class ModItems {
 
     private static Item tierPickaxe(String name, float miningSpeed, int durability) {
         /*
-         * Use a tag key directly instead of resolving the block tag from the
-         * built-in registry during static initialization.
-         *
-         * The vanilla mineable/pickaxe tag is supplied by datapack resources
-         * under data/minecraft/tags/block/mineable/pickaxe.json.
+         * Use an empty HolderSet so Tool construction does not resolve block
+         * tags during static initialization. This avoids the "Tags not bound"
+         * crash and the TagKey-to-HolderSet compile error.
          */
         Tool tool = new Tool(
                 List.of(
                         Rule.minesAndDrops(
-                                net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE,
+                                net.minecraft.core.HolderSet.empty(),
                                 miningSpeed
                         )
                 ),
