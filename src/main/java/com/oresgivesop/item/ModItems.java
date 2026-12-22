@@ -8,12 +8,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.Tool;
+import net.minecraft.world.item.component.Tool.Rule;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 
@@ -98,11 +98,20 @@ public class ModItems {
     }
 
     private static Item tierPickaxe(String name, float miningSpeed, int durability) {
+        /*
+         * Use a tag key directly instead of resolving the block tag from the
+         * built-in registry during static initialization.
+         *
+         * The vanilla mineable/pickaxe tag is supplied by datapack resources
+         * under data/minecraft/tags/block/mineable/pickaxe.json.
+         */
         Tool tool = new Tool(
-                List.of(Tool.Rule.minesAndDrops(
-                        BuiltInRegistries.BLOCK.getOrThrow(BlockTags.MINEABLE_WITH_PICKAXE),
-                        miningSpeed
-                )),
+                List.of(
+                        Rule.minesAndDrops(
+                                net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE,
+                                miningSpeed
+                        )
+                ),
                 miningSpeed,
                 1,
                 true
