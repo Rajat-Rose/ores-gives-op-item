@@ -90,7 +90,28 @@ public class ModItems {
                 Identifier.fromNamespaceAndPath(OresGivesOpMod.MOD_ID, name)
         );
 
-        return new Item.Properties().setId(itemKey);
+        return new Item.Properties()
+                .setId(itemKey)
+                .stacksTo(isStackableItem(name) ? 64 : 1);
+    }
+
+    private static boolean isStackableItem(String name) {
+        return name.endsWith("_wind_charge")
+                || name.endsWith("_bone")
+                || switch (name) {
+                    case "smoked_coal_steak",
+                         "charged_copper_apple",
+                         "ironclad_berry",
+                         "gilded_honey_bread",
+                         "redstone_energy_crystal",
+                         "arcane_lapis_tart",
+                         "emerald_blessing_fruit",
+                         "brilliant_diamond_fruit",
+                         "quartz_soul_candy",
+                         "magma_core_ambrosia" -> true;
+                    default -> false;
+                };
+
     }
 
     private static Item tierTotem(String name) {
@@ -117,6 +138,7 @@ public class ModItems {
 
         Item.Properties properties = itemProperties(name)
                 .durability(durability)
+                .stacksTo(1)
                 .component(DataComponents.TOOL, tool);
 
         return register(name, new Item(properties));
@@ -130,7 +152,8 @@ public class ModItems {
     ) {
         Item.Properties props = itemProperties(name)
                 .humanoidArmor(material, slotType)
-                .durability(durability);
+                .durability(durability)
+                .stacksTo(1);
 
         return register(name, new Item(props));
     }
